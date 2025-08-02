@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_bbox
+=================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_bbox

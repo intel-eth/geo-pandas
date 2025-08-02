@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_segment\_between
+=============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_segment_between

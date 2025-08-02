@@ -1,0 +1,5 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.readthedocs.io	TRUE	/	FALSE	1999999999	_cfuvid	vr9eoOUGTWZxVnV6N5Fuxesmts3LVzkuv5Hv3bc5b6w-1754154494902-0.0.1.1-604800000
+movingpandas.readthedocs.io	TRUE	/	FALSE	1999999999	SameSite	None
+

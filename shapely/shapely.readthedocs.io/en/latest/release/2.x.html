@@ -1,0 +1,1375 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  
+<!-- Mirrored from shapely.readthedocs.io/en/latest/release/2.x.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:31 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Version 2.x &#8212; Shapely 2.1.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygmentsa032.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme1dc9.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options94a7.js?v=891ff365"></script>
+    <script src="../_static/doctoolsb5e9.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight7f57.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'release/2.x';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Version 1.x" href="1.x.html" />
+    <link rel="prev" title="Release notes" href="../release.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="shapely" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/release/2.x.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://shapely.readthedocs.io/en/latest/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Shapely 2.1.1 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../manual.html">User Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migrating to Shapely 1.8 / 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration_pygeos.html">Migrating from PyGEOS</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../release.html">Release notes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Version 2.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.x.html">Version 1.x</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../geometry.html">Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../properties.html">Geometry properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../creation.html">Geometry creation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../io.html">Input/Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../predicates.html">Predicates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../set_operations.html">Set operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../constructive.html">Constructive operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linear.html">Linestring operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coordinates.html">Coordinate operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../strtree.html">STRtree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plotting.html">Plotting</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/release/2.x.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Version 2.x</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-1-1-2025-05-19">Version 2.1.1 (2025-05-19)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgments">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-1-0-2025-04-03">Version 2.1.0 (2025-04-03)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#initial-support-for-geometries-with-m-or-zm-values">Initial support for geometries with M or ZM values</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#coverage-validation-and-simplification">Coverage validation and simplification</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-functions">New functions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-improvements">Other improvements</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-changes">API changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#packaging">Packaging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-7-2025-01-30">Version 2.0.7 (2025-01-30)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-6-2024-08-19">Version 2.0.6 (2024-08-19)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-5-2024-07-13">Version 2.0.5 (2024-07-13)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-4-2024-04-16">Version 2.0.4 (2024-04-16)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-3-2024-02-16">Version 2.0.3 (2024-02-16)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-2-2023-10-12">Version 2.0.2 (2023-10-12)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-1-2023-01-30">Version 2.0.1 (2023-01-30)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-0-2022-12-12">Version 2.0.0 (2022-12-12)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refactor-of-the-internals">Refactor of the internals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vectorized-element-wise-geometry-operations">Vectorized (element-wise) geometry operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely-2-0-api-changes-deprecated-in-1-8">Shapely 2.0 API changes (deprecated in 1.8)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-api-changes">Breaking API changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-subclasses-are-now-available-in-the-top-level-namespace">Geometry subclasses are now available in the top-level namespace</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#more-informative-repr-with-truncated-wkt">More informative repr with truncated WKT</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#support-for-fixed-precision-model-for-geometries-and-in-overlay-functions">Support for fixed precision model for geometries and in overlay functions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#releasing-the-gil-for-multithreaded-applications">Releasing the GIL for multithreaded applications</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#strtree-api-changes-and-improvements">STRtree API changes and improvements</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bindings-for-new-geos-functionalities">Bindings for new GEOS functionalities</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-information-parts-coordinates-from-geometries">Getting information / parts / coordinates from geometries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#prepared-geometries">Prepared geometries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-io-methods-geojson-ragged-arrays">New IO methods (GeoJSON, ragged arrays)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Other improvements</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Bug fixes</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Acknowledgments</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="version-2-x">
+<h1>Version 2.x<a class="headerlink" href="#version-2-x" title="Link to this heading">#</a></h1>
+<section id="version-2-1-1-2025-05-19">
+<span id="version-2-1-1"></span><h2>Version 2.1.1 (2025-05-19)<a class="headerlink" href="#version-2-1-1-2025-05-19" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix performance degradation calling shapely functions (caused by deprecation
+of certain positional arguments) (#2283).</p></li>
+<li><p>Fix crash caused by <cite>from_ragged_array()</cite> (#2291).</p></li>
+<li><p>Fix compilation error building with recent LLVM toolchain (#2293).</p></li>
+</ul>
+<section id="acknowledgments">
+<h3>Acknowledgments<a class="headerlink" href="#acknowledgments" title="Link to this heading">#</a></h3>
+<p>Thanks to everyone who contributed to this release!
+People with a “+” by their names contributed a patch for the first time.</p>
+<p>A total of 5 people contributed patches to this release.  People with a
+“+” by their names contributed a patch for the first time.</p>
+<ul class="simple">
+<li><p>Joris Van den Bossche</p></li>
+<li><p>Kamil Monicz +</p></li>
+<li><p>Kurt Schwehr +</p></li>
+<li><p>Mike Taves</p></li>
+</ul>
+</section>
+</section>
+<section id="version-2-1-0-2025-04-03">
+<span id="version-2-1-0"></span><h2>Version 2.1.0 (2025-04-03)<a class="headerlink" href="#version-2-1-0-2025-04-03" title="Link to this heading">#</a></h2>
+<section id="new-features">
+<h3>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h3>
+<section id="initial-support-for-geometries-with-m-or-zm-values">
+<h4>Initial support for geometries with M or ZM values<a class="headerlink" href="#initial-support-for-geometries-with-m-or-zm-values" title="Link to this heading">#</a></h4>
+<p>Shapely geometries can now represent coordinates with M values (measure) in
+addition to X, Y, and Z (requires GEOS &gt;= 3.12).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_m</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">from_wkt</span><span class="p">(</span><span class="s2">&quot;POINT M (5.2 52.1 15.3)&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_m</span>
+<span class="go">&lt;POINT M (5.2 52.1 15.3)&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_m</span><span class="o">.</span><span class="n">has_m</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_m</span><span class="o">.</span><span class="n">m</span>
+<span class="go">15.3</span>
+</pre></div>
+</div>
+<p>The initial support includes:</p>
+<ul class="simple">
+<li><p>Creating geometries from WKT or WKB with M values will now preserve the M
+values.</p></li>
+<li><p>Exporting geometries to WKT and WKB will include the M values by default, if
+present (#1808).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Geometry</span></code> class now has a <code class="docutils literal notranslate"><span class="pre">.has_m</span></code> attribute to check if the
+geometry has M values (#2008). The Point subclass has a <code class="docutils literal notranslate"><span class="pre">.m</span></code> attribute to
+access the M value (#2019). The <code class="docutils literal notranslate"><span class="pre">.coords</span></code> attribute will include
+the M value, if present (#2238).</p></li>
+<li><p>Add an <code class="docutils literal notranslate"><span class="pre">include_m</span></code> keyword in <code class="docutils literal notranslate"><span class="pre">to_ragged_array</span></code> and <code class="docutils literal notranslate"><span class="pre">get_coordinates</span></code>
+(#2234, #2235).</p></li>
+</ul>
+</section>
+<section id="coverage-validation-and-simplification">
+<h4>Coverage validation and simplification<a class="headerlink" href="#coverage-validation-and-simplification" title="Link to this heading">#</a></h4>
+<p>Several functions have been added to work with coverages (requires GEOS &gt;=
+3.12), where a coverage is made up of a collection of valid (multi)polygons that
+do not overlap and are edge-matched (vertices along shared edges are identical).</p>
+<p>The <a class="reference internal" href="../reference/shapely.coverage_is_valid.html#shapely.coverage_is_valid" title="shapely.coverage_is_valid"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_is_valid()</span></code></a> and <a class="reference internal" href="../reference/shapely.coverage_invalid_edges.html#shapely.coverage_invalid_edges" title="shapely.coverage_invalid_edges"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_invalid_edges()</span></code></a> functions
+help to validate an array of geometries as a topological coverage and
+inspect invalid edges. The <a class="reference internal" href="../reference/shapely.coverage_simplify.html#shapely.coverage_simplify" title="shapely.coverage_simplify"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_simplify()</span></code></a> function then allows
+topological simplification of the coverage (in contrast to the existing
+<a class="reference internal" href="../reference/shapely.simplify.html#shapely.simplify" title="shapely.simplify"><code class="xref py py-func docutils literal notranslate"><span class="pre">simplify()</span></code></a> function, which simplifies an array of geometries one by one,
+independently).</p>
+<p>(<a class="reference download internal" download="" href="../_downloads/06b9efba80b62420936c0b7e4eb30f98/coverage_simplify.py"><code class="xref download docutils literal notranslate"><span class="pre">Source</span> <span class="pre">code</span></code></a>, <a class="reference download internal" download="" href="../_downloads/7f45b24df6da6ac1819a3aac3b5a6810/coverage_simplify.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/a80435728c07d3436c04f33422bf894a/coverage_simplify.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/473bc487d5ab2bcc05a2e2064bae18d7/coverage_simplify.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
+<figure class="align-default">
+<img alt="../_images/coverage_simplify.png" class="plot-directive" src="../_images/coverage_simplify.png" />
+</figure>
+</section>
+<section id="new-functions">
+<h4>New functions<a class="headerlink" href="#new-functions" title="Link to this heading">#</a></h4>
+<p>Several (new) functions from GEOS are now exposed in Shapely as top-level
+vectorized functions:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/shapely.minimum_clearance_line.html#shapely.minimum_clearance_line" title="shapely.minimum_clearance_line"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimum_clearance_line()</span></code></a> (#2106)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.maximum_inscribed_circle.html#shapely.maximum_inscribed_circle" title="shapely.maximum_inscribed_circle"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximum_inscribed_circle()</span></code></a> (polylabel) (#1307)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.orient_polygons.html#shapely.orient_polygons" title="shapely.orient_polygons"><code class="xref py py-func docutils literal notranslate"><span class="pre">orient_polygons()</span></code></a> (#2147)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.constrained_delaunay_triangles.html#shapely.constrained_delaunay_triangles" title="shapely.constrained_delaunay_triangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">constrained_delaunay_triangles()</span></code></a> (#1685) (requires GEOS &gt;= 3.10)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.equals_identical.html#shapely.equals_identical" title="shapely.equals_identical"><code class="xref py py-func docutils literal notranslate"><span class="pre">equals_identical()</span></code></a> (#1760)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.disjoint_subset_union.html#shapely.disjoint_subset_union" title="shapely.disjoint_subset_union"><code class="xref py py-func docutils literal notranslate"><span class="pre">disjoint_subset_union()</span></code></a> and <a class="reference internal" href="../reference/shapely.disjoint_subset_union_all.html#shapely.disjoint_subset_union_all" title="shapely.disjoint_subset_union_all"><code class="xref py py-func docutils literal notranslate"><span class="pre">disjoint_subset_union_all()</span></code></a> as an
+optimized version of <a class="reference internal" href="../reference/shapely.union.html#shapely.union" title="shapely.union"><code class="xref py py-func docutils literal notranslate"><span class="pre">union()</span></code></a> and <a class="reference internal" href="../reference/shapely.union_all.html#shapely.union_all" title="shapely.union_all"><code class="xref py py-func docutils literal notranslate"><span class="pre">union_all()</span></code></a>, assuming inputs
+can be divided into subsets that do not intersect. (requires GEOS &gt;= 3.12)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.coverage_simplify.html#shapely.coverage_simplify" title="shapely.coverage_simplify"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_simplify()</span></code></a> to allow topological simplification of polygonal
+coverages (#1969) (requires GEOS &gt;= 3.12)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.coverage_is_valid.html#shapely.coverage_is_valid" title="shapely.coverage_is_valid"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_is_valid()</span></code></a> and <a class="reference internal" href="../reference/shapely.coverage_invalid_edges.html#shapely.coverage_invalid_edges" title="shapely.coverage_invalid_edges"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_invalid_edges()</span></code></a> to validate an
+array of geometries as valid topological coverage (#2156) (requires
+GEOS &gt;= 3.12)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.has_m.html#shapely.has_m" title="shapely.has_m"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_m()</span></code></a> (#2008) (requires GEOS &gt;= 3.12)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_m.html#shapely.get_m" title="shapely.get_m"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_m()</span></code></a> (#2019) (requires GEOS &gt;= 3.12)</p></li>
+</ul>
+</section>
+<section id="other-improvements">
+<h4>Other improvements<a class="headerlink" href="#other-improvements" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">handle_nan</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">shapely.points()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">shapely.linestrings()</span></code> and <code class="docutils literal notranslate"><span class="pre">shapely.linearrings()</span></code> to allow, skip, or
+error on nonfinite (NaN / Inf) coordinates. The default behaviour (allow) is
+backwards compatible (#1594, #1811).</p></li>
+<li><p>Add an <code class="docutils literal notranslate"><span class="pre">interleaved</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">shapely.transform()</span></code> allowing a
+transposed call signature in the <code class="docutils literal notranslate"><span class="pre">transformation</span></code> function (#1849).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">include_z</span></code> in <code class="docutils literal notranslate"><span class="pre">shapely.transform()</span></code> now also allows <code class="docutils literal notranslate"><span class="pre">None</span></code>, which
+lets it automatically detect the dimensionality of each input geometry
+(#1849).</p></li>
+<li><p>Add parameters <code class="docutils literal notranslate"><span class="pre">method</span></code> and <code class="docutils literal notranslate"><span class="pre">keep_collapsed</span></code> to <code class="docutils literal notranslate"><span class="pre">shapely.make_valid()</span></code>
+(#1941)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">voronoi_polygons</span></code> now accepts the <code class="docutils literal notranslate"><span class="pre">ordered</span></code> keyword, optionally
+forcing the order of polygons within the GeometryCollection to follow the
+order of input coordinates. Requires at least GEOS 3.12. (#1968)</p></li>
+<li><p>Add option <code class="docutils literal notranslate"><span class="pre">on_invalid=&quot;fix&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">from_wkb</span></code> and <code class="docutils literal notranslate"><span class="pre">from_wkt</span></code> (#2094)</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">normalize</span></code> keyword to <code class="docutils literal notranslate"><span class="pre">equals_exact</span></code> to normalize the input
+geometries (#1231)</p></li>
+<li><p>Handle <code class="docutils literal notranslate"><span class="pre">Feature</span></code> type in <code class="docutils literal notranslate"><span class="pre">shapely.geometry.shape</span></code> (#1815)</p></li>
+<li><p>Add support to split polygons by multilinestrings (#2206)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">to_ragged_array()</span></code> function will now use int32 offsets instead of
+int64, when possible, reducing memory usage and improving compatibility with
+the Arrow ecosystem (#2223).</p></li>
+<li><p>Support sliced offsets in <code class="docutils literal notranslate"><span class="pre">from_ragged_array()</span></code> (#2255).</p></li>
+</ul>
+<p>Performance improvements:</p>
+<ul class="simple">
+<li><p>Single geometry input to <code class="docutils literal notranslate"><span class="pre">contains_xy</span></code> and <code class="docutils literal notranslate"><span class="pre">intersects_xy</span></code> now gets
+prepared automatically, providing a considerable speedup (#2146).</p></li>
+<li><p>Improved <code class="docutils literal notranslate"><span class="pre">from_ragged_array</span></code> performance (#2142, #2225).</p></li>
+<li><p>Improved <code class="docutils literal notranslate"><span class="pre">MultiPoint(..)</span></code> constructor from a numpy array of coordinates
+(#1961).</p></li>
+</ul>
+</section>
+</section>
+<section id="api-changes">
+<h3>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h3>
+<p>Breaking change:</p>
+<ul class="simple">
+<li><p>Equality of geometries (<code class="docutils literal notranslate"><span class="pre">geom1</span> <span class="pre">==</span> <span class="pre">geom2</span></code>) now considers NaN coordinate
+values in the same location to be equal (#1775). It is recommended however to
+ensure geometries don’t have NaN values in the first place, for which you can
+now use the <code class="docutils literal notranslate"><span class="pre">handle_nan</span></code> parameter in construction functions.</p></li>
+</ul>
+<p>Breaking changes in GEOS 3.12:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">oriented_envelope</span></code> / <code class="docutils literal notranslate"><span class="pre">minimum_rotated_rectangle</span></code> changed its
+implementation in GEOS 3.12. Be aware that results will change when updating
+GEOS. Coincidentally the implementation is similar to the shapely 1.x
+approach. (#1885)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_coordinate_dimension</span></code> / <code class="docutils literal notranslate"><span class="pre">has_z</span></code> now considers geometries three
+dimensional if they have a NaN z coordinate. (#1885)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">voronoi_polygons</span></code> changed its output from a LINESTRING to a
+MULTILINESTRING in case <code class="docutils literal notranslate"><span class="pre">only_edges=True</span></code>. (#1885)</p></li>
+<li><p>The WKT representation of a MULTIPOINT changed from for example
+“MULTIPOINT (0 0, 1 1)” to “MULTIPOINT ((0 0), (1 1))”. (#1885)</p></li>
+</ul>
+<p>Deprecations:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">shapely.geos</span></code> module is deprecated. All GEOS-version related
+attributes are available directly from the top-level <code class="docutils literal notranslate"><span class="pre">shapely</span></code> namespace
+as well (already since shapely 2.0) (#2145).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">shapely.vectorized</span></code> module is deprecated. The two functions
+(<code class="docutils literal notranslate"><span class="pre">contains</span></code> and <code class="docutils literal notranslate"><span class="pre">touches</span></code>) can be replaced by the top-level vectorized
+functions <code class="docutils literal notranslate"><span class="pre">contains_xy</span></code> and <code class="docutils literal notranslate"><span class="pre">intersects_xy</span></code> (#1630).</p></li>
+<li><p>Various parameters will be required to be passed as a keyword argument in the
+future, and specifying it as a positional argument is deprecated and raises a
+warning (for example, the <code class="docutils literal notranslate"><span class="pre">grid_size</span></code> keyword in set operations, boolean
+flags such as the <code class="docutils literal notranslate"><span class="pre">normalized</span></code> or <code class="docutils literal notranslate"><span class="pre">include_z</span></code> keywords, the <code class="docutils literal notranslate"><span class="pre">indices</span></code>
+keyword in geometry constructor functions, etc) (#2237)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">resolution</span></code> keyword in <code class="docutils literal notranslate"><span class="pre">Geometry.buffer()</span></code> is deprecated, use
+<code class="docutils literal notranslate"><span class="pre">quad_segs</span></code> instead (alraedy available since shapely 2.0) (#2243)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">symmetric_difference_all</span></code> function behaves incorrectly and will be
+removed in a future version. See
+<a class="github reference external" href="https://github.com/shapely/shapely/issues/2027">shapely/shapely#2027</a> for more details.</p></li>
+</ul>
+<p>Removals from previous deprecations:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">almost_equals</span></code> method on the Geometry class. Use <a class="reference internal" href="../reference/shapely.equals_exact.html#shapely.equals_exact" title="shapely.equals_exact"><code class="xref py py-func docutils literal notranslate"><span class="pre">equals_exact()</span></code></a>
+instead (#2244)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">shapely.ops.cascaded_union()</span></code> function has been removed. Use
+<a class="reference internal" href="../reference/shapely.unary_union.html#shapely.unary_union" title="shapely.unary_union"><code class="xref py py-func docutils literal notranslate"><span class="pre">unary_union()</span></code></a> instead (#2246).</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h3>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Prevent crash when serializing a number &gt; 1e100 to WKT with GEOS &lt; 3.13.
+(#1907)</p></li>
+<li><p>Ensure <code class="docutils literal notranslate"><span class="pre">plot_polygon</span></code> does not color the interiors of polygons (#1933).</p></li>
+<li><p>Fixes GeoJSON serialization of empty points (#2118)</p></li>
+<li><p>Fixes <cite>__geo_interface__</cite> handling of empty points (#2120)</p></li>
+<li><p>Fixes <code class="docutils literal notranslate"><span class="pre">GeometryCollection()</span></code> constructor accepting an array of geometries
+(#2017).</p></li>
+<li><p>Fixes the <code class="docutils literal notranslate"><span class="pre">MultiPolygon()</span></code> constructor from a numpy array of Polygons
+(#1880).</p></li>
+<li><p>Raise proper error message when trying to construct a MultiPolygon from a
+sequence of MultiPolygons (#1786).</p></li>
+<li><p>Fixes <code class="docutils literal notranslate"><span class="pre">shapely.ops.orient()</span></code> for empty polygons (#2214).</p></li>
+<li><p>Fixes <code class="docutils literal notranslate"><span class="pre">to_geojson()</span></code> with empty points (#2118).</p></li>
+</ul>
+</section>
+<section id="packaging">
+<h3>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Shapely 2.1.0 requires GEOS &gt;= 3.9, NumPy &gt;= 1.21, and Python &gt;= 3.10 (#1802,
+#1885, #2124)</p></li>
+<li><p>Binary wheels are now built for musllinux (Alpine) x86_64 platforms (#1996).</p></li>
+<li><p>Upgraded the GEOS version in the binary wheel distributions to 3.13.1.</p></li>
+<li><p>Initial support for free-threaded Python builds, with the extension module
+declaring free-threaded support and wheels for Python 3.13t being built
+(#2138).</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>Acknowledgments<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Thanks to everyone who contributed to this release!
+People with a “+” by their names contributed a patch for the first time.</p>
+<ul class="simple">
+<li><p>Adam J. Stewart</p></li>
+<li><p>Ali Hamdan +</p></li>
+<li><p>Andrea Giudiceandrea +</p></li>
+<li><p>Antoni Gołoś +</p></li>
+<li><p>Ben Beasley</p></li>
+<li><p>Bill Mill +</p></li>
+<li><p>Brendan Ward</p></li>
+<li><p>Casper van der Wel</p></li>
+<li><p>David Hoese +</p></li>
+<li><p>Erik Pettersson +</p></li>
+<li><p>Frédéric Junod</p></li>
+<li><p>Gabriel Homsi +</p></li>
+<li><p>Gareth Simons +</p></li>
+<li><p>Greg Lucas +</p></li>
+<li><p>Hood Chatham +</p></li>
+<li><p>Ian Williamson +</p></li>
+<li><p>Idan Miara +</p></li>
+<li><p>Joris Van den Bossche</p></li>
+<li><p>JuriaanSioux +</p></li>
+<li><p>Kyle Barron</p></li>
+<li><p>Luke Lashley +</p></li>
+<li><p>Lyle Cheatham +</p></li>
+<li><p>Marek Czaplicki +</p></li>
+<li><p>Martin Fleischmann</p></li>
+<li><p>Mathew Topper +</p></li>
+<li><p>Mathias Hauser +</p></li>
+<li><p>Michał Górny +</p></li>
+<li><p>Mike Taves</p></li>
+<li><p>Nicolas Hammje +</p></li>
+<li><p>Oreille +</p></li>
+<li><p>Paul Jurczak +</p></li>
+<li><p>Pieter Roggemans +</p></li>
+<li><p>Raja Gangopadhya</p></li>
+<li><p>Sean Gillies</p></li>
+<li><p>Sebastian Castro +</p></li>
+<li><p>Tetsuo Koyama +</p></li>
+<li><p>Tom Augspurger +</p></li>
+<li><p>Wentao Li +</p></li>
+<li><p>nobkd +</p></li>
+<li><p>quassy +</p></li>
+<li><p>tfardet +</p></li>
+<li><p>void-rooster +</p></li>
+</ul>
+</section>
+</section>
+<section id="version-2-0-7-2025-01-30">
+<span id="version-2-0-7"></span><h2>Version 2.0.7 (2025-01-30)<a class="headerlink" href="#version-2-0-7-2025-01-30" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix compilation error on certain Linux platforms, such as Alpine (#1945).</p></li>
+<li><p>Fixes crash when reading nonlinear geometry types (CircularString,
+CompoundCurve, MultiCurve, CurvePolygon, MultiSurface) from WKB/WKT with
+GEOS &gt;= 3.13; these types are not yet supported in Shapely and now raise a
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (#2160)</p></li>
+<li><p>Fix the <code class="docutils literal notranslate"><span class="pre">project</span></code> method to return a Python float (#2093).</p></li>
+</ul>
+</section>
+<section id="version-2-0-6-2024-08-19">
+<span id="version-2-0-6"></span><h2>Version 2.0.6 (2024-08-19)<a class="headerlink" href="#version-2-0-6-2024-08-19" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix compatibility with NumPy 2.1.0 (#2099).</p></li>
+</ul>
+<p>Wheels are available for Python 3.13 (and still include GEOS 3.11.4).</p>
+</section>
+<section id="version-2-0-5-2024-07-13">
+<span id="version-2-0-5"></span><h2>Version 2.0.5 (2024-07-13)<a class="headerlink" href="#version-2-0-5-2024-07-13" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix Point x/y/z attributes to return Python floats (#2074).</p></li>
+<li><p>Fix affinity for Apple silicon with NumPy 2.0 by reverting matmul, and
+use direct matrix multiplication instead (#2085).</p></li>
+</ul>
+<p>Packaging related:</p>
+<ul class="simple">
+<li><p>Binary wheels on PyPI include GEOS 3.11.4 from 2024-06-05 (#2086).</p></li>
+<li><p>universal2 wheels are removed for macOS since both x86_64 and arm64 wheels
+are provided (#1990).</p></li>
+<li><p>Replace pkg_resources, prepend numpy include dirs (#2071).</p></li>
+</ul>
+</section>
+<section id="version-2-0-4-2024-04-16">
+<span id="version-2-0-4"></span><h2>Version 2.0.4 (2024-04-16)<a class="headerlink" href="#version-2-0-4-2024-04-16" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix bug in <code class="docutils literal notranslate"><span class="pre">to_wkt</span></code> with multiple empty Z geometries (#2012).</p></li>
+<li><p>Fix bug in <code class="docutils literal notranslate"><span class="pre">to_ragged_array</span></code> for an array of Points with missing values
+(#2034).</p></li>
+</ul>
+<p>Wheels for Python versions &gt;= 3.9 will be compatible with the upcoming
+NumPy 2.0 release (as well as with supported NumPy 1.x versions).</p>
+</section>
+<section id="version-2-0-3-2024-02-16">
+<span id="version-2-0-3"></span><h2>Version 2.0.3 (2024-02-16)<a class="headerlink" href="#version-2-0-3-2024-02-16" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix regression in the <code class="docutils literal notranslate"><span class="pre">oriented_envelope</span></code> ufunc to accept array-like input
+in case of GEOS&lt;3.12 (#1929).</p></li>
+</ul>
+<p>Packaging related:</p>
+<ul class="simple">
+<li><p>The binary wheels are not yet compatible with a future NumPy 2.0 release,
+therefore a <code class="docutils literal notranslate"><span class="pre">numpy&lt;2</span></code> upper pin was added to the requirements (#1972).</p></li>
+<li><p>Upgraded the GEOS version in the binary wheel distributions to 3.11.3.</p></li>
+</ul>
+</section>
+<section id="version-2-0-2-2023-10-12">
+<span id="version-2-0-2"></span><h2>Version 2.0.2 (2023-10-12)<a class="headerlink" href="#version-2-0-2-2023-10-12" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix regression in the (in)equality comparison (<code class="docutils literal notranslate"><span class="pre">geom1</span> <span class="pre">==</span> <span class="pre">geom2</span></code>) using
+<code class="docutils literal notranslate"><span class="pre">__eq__</span></code> to not ignore the z-coordinates (#1732).</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">MultiPolygon()</span></code> constructor to accept polygons without holes (#1850).</p></li>
+<li><p>Fix <a class="reference internal" href="../reference/shapely.minimum_rotated_rectangle.html#shapely.minimum_rotated_rectangle" title="shapely.minimum_rotated_rectangle"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimum_rotated_rectangle()</span></code></a> (<a class="reference internal" href="../reference/shapely.oriented_envelope.html#shapely.oriented_envelope" title="shapely.oriented_envelope"><code class="xref py py-func docutils literal notranslate"><span class="pre">oriented_envelope()</span></code></a>) to always
+return the minimum area solution (instead of minimum width). In practice, it
+will use the GEOS implementation only for GEOS 3.12+, and for older GEOS
+versions fall back to the implementation that was included in Shapely &lt; 2
+(#1670).</p></li>
+<li><p>Fix <a class="reference internal" href="../reference/shapely.from_ragged_array.html#shapely.from_ragged_array" title="shapely.from_ragged_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_ragged_array()</span></code></a> to work with read-only array input (#1744).</p></li>
+<li><p>Fix the handling of z coordinates <a class="reference internal" href="../manual.html#shapely.ops.substring" title="shapely.ops.substring"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapely.ops.substring()</span></code></a> (#1699).</p></li>
+</ul>
+<p>Wheels are available for Python 3.12 (and still include GEOS 3.11.2). Building
+from source is now compatible with Cython 3.</p>
+<section id="id2">
+<h3>Acknowledgments<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>Thanks to everyone who contributed to this release!
+People with a “+” by their names contributed a patch for the first time.</p>
+<ul class="simple">
+<li><p>Casper van der Wel</p></li>
+<li><p>Gareth Simons +</p></li>
+<li><p>Idan Miara</p></li>
+<li><p>Joris Van den Bossche</p></li>
+<li><p>Kyle Barron</p></li>
+<li><p>Marek Czaplicki +</p></li>
+<li><p>Mike Taves</p></li>
+</ul>
+</section>
+</section>
+<section id="version-2-0-1-2023-01-30">
+<span id="version-2-0-1"></span><h2>Version 2.0.1 (2023-01-30)<a class="headerlink" href="#version-2-0-1-2023-01-30" title="Link to this heading">#</a></h2>
+<p>Bug fixes:</p>
+<ul class="simple">
+<li><p>Fix regression in the <code class="docutils literal notranslate"><span class="pre">Polygon()</span></code> constructor taking a sequence of Points
+(#1662).</p></li>
+<li><p>Fix regression in the geometry constructors when passing <code class="docutils literal notranslate"><span class="pre">decimal.Decimal</span></code>
+coordinate values (#1707).</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">STRtree()</span></code> to not make the passed geometry array immutable as
+side-effect of the constructor (#1714).</p></li>
+<li><p>Fix the <code class="docutils literal notranslate"><span class="pre">directed</span></code> keyword in <code class="docutils literal notranslate"><span class="pre">shapely.ops.linemerge()</span></code> (#1695).</p></li>
+</ul>
+<p>Improvements:</p>
+<ul class="simple">
+<li><p>Expose the function to get a matplotlib Patch object from a (Multi)Polygon
+(without already plotting it) publicly as
+<a class="reference internal" href="../reference/shapely.plotting.patch_from_polygon.html#shapely.plotting.patch_from_polygon" title="shapely.plotting.patch_from_polygon"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapely.plotting.patch_from_polygon()</span></code></a> (#1704).</p></li>
+</ul>
+<section id="id3">
+<h3>Acknowledgments<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Thanks to everyone who contributed to this release!
+People with a “+” by their names contributed a patch for the first time.</p>
+<ul class="simple">
+<li><p>Brendan Ward</p></li>
+<li><p>Erik Pettersson +</p></li>
+<li><p>Hood Chatham +</p></li>
+<li><p>Idan Miara +</p></li>
+<li><p>Joris Van den Bossche</p></li>
+<li><p>Martin Fleischmann</p></li>
+<li><p>Michał Górny +</p></li>
+<li><p>Sebastian Castro +</p></li>
+</ul>
+</section>
+</section>
+<section id="version-2-0-0-2022-12-12">
+<span id="version-2-0-0"></span><h2>Version 2.0.0 (2022-12-12)<a class="headerlink" href="#version-2-0-0-2022-12-12" title="Link to this heading">#</a></h2>
+<p>Shapely 2.0 version is a major release featuring a complete refactor of the
+internals and new vectorized (element-wise) array operations, providing
+considerable performance improvements (based on the developments in the
+<a class="reference external" href="https://github.com/pygeos/pygeos">PyGEOS</a> package), along with several
+breaking API changes and many feature improvements.</p>
+<p>For more background, see
+<a class="reference external" href="https://github.com/shapely/shapely-rfc/pull/1">RFC 1: Roadmap for Shapely 2.0</a>.</p>
+<section id="refactor-of-the-internals">
+<h3>Refactor of the internals<a class="headerlink" href="#refactor-of-the-internals" title="Link to this heading">#</a></h3>
+<p>Shapely wraps the GEOS C++ library for use in Python. Before 2.0, Shapely
+used <code class="docutils literal notranslate"><span class="pre">ctypes</span></code> to link to GEOS at runtime, but doing so resulted in extra
+overhead and installation challenges. With 2.0, the internals of Shapely have
+been refactored to expose GEOS functionality through a Python C extension
+module that is compiled in advance.</p>
+<p>The pointer to the actual GEOS Geometry object is stored in a lightweight
+<a class="reference external" href="https://docs.python.org/3/extending/newtypes_tutorial.html">Python extension type</a>.
+A single <cite>Geometry</cite> Python extension type is defined in C wrapping a
+<cite>GEOSGeometry</cite> pointer. This extension type is further subclassed in Python
+to provide the geometry type-specific classes from Shapely (Point,
+LineString, Polygon, etc).
+The GEOS pointer is accessible from C as a static attribute of the Python
+object (an attribute of the C struct that makes up a Python object), which
+enables using vectorized functions within C and thus avoiding Python overhead
+while looping over an array of geometries (see next section).</p>
+</section>
+<section id="vectorized-element-wise-geometry-operations">
+<h3>Vectorized (element-wise) geometry operations<a class="headerlink" href="#vectorized-element-wise-geometry-operations" title="Link to this heading">#</a></h3>
+<p>Before the 2.0 release, Shapely only provided an interface for scalar
+(individual) geometry objects. Users had to loop over individual geometries
+within an array of geometries and call scalar methods or properties, which is
+both more verbose to use and has a large performance overhead.</p>
+<p>Shapely 2.0 exposes GEOS operations as vectorized functions that operate
+on arrays of geometries using a familiar NumPy interface. Those functions are
+implemented as <a class="reference external" href="https://numpy.org/doc/stable/reference/ufuncs.html#ufuncs" title="(in NumPy v2.3)"><span class="xref std std-ref">NumPy universal functions</span></a>
+(or ufunc for short). A universal function is a function that operates on
+n-dimensional arrays in an element-by-element fashion and supports array
+broadcasting. All loops over geometries are implemented in C, which results
+in substantial performance improvements when performing operations using many
+geometries. This also allows operations to be less verbose.</p>
+<p>NumPy is now a required dependency.</p>
+<p>An example of this functionality using a small array of points and a single
+polygon:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span><span class="p">,</span> <span class="n">box</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">geoms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">polygon</span> <span class="o">=</span> <span class="n">box</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Before Shapely 2.0, a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop was required to operate over an array of
+geometries:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">polygon</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">point</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">geoms</span><span class="p">]</span>
+<span class="go">[False,  True, False]</span>
+</pre></div>
+</div>
+<p>In Shapely 2.0, we can now compute whether the points are contained in the
+polygon directly with one function call:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">shapely</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">geoms</span><span class="p">)</span>
+<span class="go">array([False,  True, False])</span>
+</pre></div>
+</div>
+<p>This results in a considerable speedup, especially for larger arrays of
+geometries, as well as a nicer user interface that avoids the need to write
+<code class="docutils literal notranslate"><span class="pre">for</span></code> loops. Depending on the operation, this can give a performance
+increase with factors of 4x to 100x. In general, the greatest speedups are
+for lightweight GEOS operations, such as <code class="docutils literal notranslate"><span class="pre">contains</span></code>, which would previously
+have been dominated by the high overhead of <code class="docutils literal notranslate"><span class="pre">for</span></code> loops in Python. See
+<a class="reference external" href="https://caspervdw.github.io/Introducing-Pygeos/">https://caspervdw.github.io/Introducing-Pygeos/</a> for more detailed examples.</p>
+<p>The new vectorized functions are available in the top-level <code class="docutils literal notranslate"><span class="pre">shapely</span></code>
+namespace. All the familiar geospatial methods and attributes from the
+geometry classes now have an equivalent as top-level function (with some
+small name deviations, such as the <code class="docutils literal notranslate"><span class="pre">.wkt</span></code> attribute being available as a
+<code class="docutils literal notranslate"><span class="pre">to_wkt()</span></code> function). Some methods from submodules (for example, several
+functions from the <code class="docutils literal notranslate"><span class="pre">shapely.ops</span></code> submodule such as <code class="docutils literal notranslate"><span class="pre">polygonize()</span></code>) are
+also made available in a vectorized version as top-level function.</p>
+<p>A full list of functions can be found in the API docs (see the pages listed
+under “API REFERENCE” in the left sidebar).</p>
+<ul class="simple">
+<li><p>Vectorized constructor functions</p></li>
+<li><p>Optionally output to a user-specified array (<code class="docutils literal notranslate"><span class="pre">out</span></code> keyword argument) when
+constructing geometries from <code class="docutils literal notranslate"><span class="pre">indices</span></code>.</p></li>
+<li><p>Enable bulk construction of geometries with different number of coordinates
+by optionally taking index arrays in all creation functions.</p></li>
+</ul>
+</section>
+<section id="shapely-2-0-api-changes-deprecated-in-1-8">
+<h3>Shapely 2.0 API changes (deprecated in 1.8)<a class="headerlink" href="#shapely-2-0-api-changes-deprecated-in-1-8" title="Link to this heading">#</a></h3>
+<p>The Shapely 1.8 release included several deprecation warnings about API
+changes that would happen in Shapely 2.0 and that can be fixed in your code
+(making it compatible with both &lt;=1.8 and &gt;=2.0). See <a class="reference internal" href="../migration.html#migration"><span class="std std-ref">Migrating to Shapely 1.8 / 2.0</span></a> for
+more details on how to update your code.</p>
+<p>It is highly recommended to first upgrade to Shapely 1.8 and resolve all
+deprecation warnings before upgrading to Shapely 2.0.</p>
+<p>Summary of changes:</p>
+<ul class="simple">
+<li><p>Geometries are now immutable and hashable.</p></li>
+<li><p>Multi-part geometries such as MultiPolygon no longer behave as “sequences”.
+This means that they no longer have a length, are not iterable, and are not
+indexable anymore. Use the <code class="docutils literal notranslate"><span class="pre">.geoms</span></code> attribute instead to access
+individual parts of a multi-part geometry.</p></li>
+<li><p>Geometry objects no longer directly implement the numpy array interface to
+expose their coordinates. To convert to an array of coordinates, use the
+<code class="docutils literal notranslate"><span class="pre">.coords</span></code> attribute instead (<code class="docutils literal notranslate"><span class="pre">np.asarray(geom.coords)</span></code>).</p></li>
+<li><p>The following attributes and methods on the Geometry classes were
+previously deprecated and are now removed from Shapely 2.0:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">array_interface()</span></code> and <code class="docutils literal notranslate"><span class="pre">ctypes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asShape()</span></code>, and the adapters classes to create geometry-like proxy
+objects (use <code class="docutils literal notranslate"><span class="pre">shape()</span></code> instead).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">empty()</span></code> method</p></li>
+</ul>
+</li>
+</ul>
+<p>Some new deprecations have been introduced in Shapely 2.0:</p>
+<ul class="simple">
+<li><p>Directly calling the base class <code class="docutils literal notranslate"><span class="pre">BaseGeometry()</span></code> constructor or the
+<code class="docutils literal notranslate"><span class="pre">EmptyGeometry()</span></code> constructor is deprecated and will raise an error in
+the future. To create an empty geometry, use one of the subclasses instead,
+for example <code class="docutils literal notranslate"><span class="pre">GeometryCollection()</span></code> (#1022).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">shapely.speedups</span></code> module (the <code class="docutils literal notranslate"><span class="pre">enable</span></code> and <code class="docutils literal notranslate"><span class="pre">disable</span></code> functions)
+is deprecated and will be removed in the future. The module no longer has
+any affect in Shapely &gt;=2.0.</p></li>
+</ul>
+</section>
+<section id="breaking-api-changes">
+<h3>Breaking API changes<a class="headerlink" href="#breaking-api-changes" title="Link to this heading">#</a></h3>
+<p>Some additional backwards incompatible API changes were included in Shapely
+2.0 that were not deprecated in Shapely 1.8:</p>
+<ul class="simple">
+<li><p>Consistent creation of empty geometries (for example <code class="docutils literal notranslate"><span class="pre">Polygon()</span></code> now
+actually creates an empty Polygon instead of an empty geometry collection).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">.bounds</span></code> attribute of an empty geometry now returns a tuple of NaNs
+instead of an empty tuple (#1023).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">preserve_topology</span></code> keyword of <code class="docutils literal notranslate"><span class="pre">simplify()</span></code> now defaults to
+<code class="docutils literal notranslate"><span class="pre">True</span></code> (#1392).</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">GeometryCollection</span></code> that consists of all empty sub-geometries now
+returns those empty geometries from its <code class="docutils literal notranslate"><span class="pre">.geoms</span></code> attribute instead of
+returning an empty list (#1420).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Point(..)</span></code> constructor no longer accepts a sequence of coordinates
+consisting of more than one coordinate pair (previously, subsequent
+coordinates were ignored) (#1600).</p></li>
+<li><p>The unused <code class="docutils literal notranslate"><span class="pre">shape_factory()</span></code> method and <code class="docutils literal notranslate"><span class="pre">HeterogeneousGeometrySequence</span></code>
+class are removed (#1421).</p></li>
+<li><p>The undocumented <code class="docutils literal notranslate"><span class="pre">__geom__</span></code> attribute has been removed. If necessary
+(although not recommended for use beyond experimentation), use the
+<code class="docutils literal notranslate"><span class="pre">_geom</span></code> attribute to access the raw GEOS pointer (#1417).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">logging</span></code> functionality has been removed. All error messages from
+GEOS are now raised as Python exceptions (#998).</p></li>
+<li><p>Several custom exception classes defined in <code class="docutils literal notranslate"><span class="pre">shapely.errors</span></code> that are no
+longer used internally have been removed. Errors from GEOS are now raised
+as <code class="docutils literal notranslate"><span class="pre">GEOSException</span></code> (#1306).</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">STRtree</span></code> interface has been substantially changed. See the section
+<a class="reference internal" href="#changelog-2-strtree"><span class="std std-ref">below</span></a> for more details.</p>
+<p>Additionally, starting with GEOS 3.11 (which is included in the binary wheels
+on PyPI), the behaviour of the <code class="docutils literal notranslate"><span class="pre">parallel_offset</span></code> (<code class="docutils literal notranslate"><span class="pre">offset_curve</span></code>) method
+changed regarding the orientation of the resulting line. With GEOS &lt; 3.11,
+the line retains the same direction for a left offset (positive distance) or
+has opposite direction for a right offset (negative distance), and this
+behaviour was documented as such in previous Shapely versions. Starting with
+GEOS 3.11, the function tries to preserve the orientation of the original
+line.</p>
+</section>
+<section id="id4">
+<h3>New features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="geometry-subclasses-are-now-available-in-the-top-level-namespace">
+<h4>Geometry subclasses are now available in the top-level namespace<a class="headerlink" href="#geometry-subclasses-are-now-available-in-the-top-level-namespace" title="Link to this heading">#</a></h4>
+<p>Following the new vectorized functions in the top-level <code class="docutils literal notranslate"><span class="pre">shapely</span></code>
+namespace, the Geometry subclasses (<code class="docutils literal notranslate"><span class="pre">Point</span></code>, <code class="docutils literal notranslate"><span class="pre">LineString</span></code>, <code class="docutils literal notranslate"><span class="pre">Polygon</span></code>,
+etc) are now available in the top-level namespace as well. Thus it is no
+longer needed to import those from the <code class="docutils literal notranslate"><span class="pre">shapely.geometry</span></code> submodule.</p>
+<p>The following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+</pre></div>
+</div>
+<p>can be replaced with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+</pre></div>
+</div>
+<p>or:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="n">shapely</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note: for backwards compatibility (and being able to write code that works
+for both &lt;=1.8 and &gt;2.0), those classes still remain accessible from the
+<code class="docutils literal notranslate"><span class="pre">shapely.geometry</span></code> submodule as well.</p>
+</section>
+<section id="more-informative-repr-with-truncated-wkt">
+<h4>More informative repr with truncated WKT<a class="headerlink" href="#more-informative-repr-with-truncated-wkt" title="Link to this heading">#</a></h4>
+<p>The repr (<code class="docutils literal notranslate"><span class="pre">__repr__</span></code>) of Geometry objects has been simplified and improved
+to include a descriptive Well-Known-Text (WKT) formatting. Instead of showing
+the class name and id:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">&lt;shapely.geometry.point.Point at 0x7f0b711f1310&gt;</span>
+</pre></div>
+</div>
+<p>we now get:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">&lt;POINT (0 0)&gt;</span>
+</pre></div>
+</div>
+<p>For large geometries with many coordinates, the output gets truncated to 80
+characters.</p>
+</section>
+<section id="support-for-fixed-precision-model-for-geometries-and-in-overlay-functions">
+<h4>Support for fixed precision model for geometries and in overlay functions<a class="headerlink" href="#support-for-fixed-precision-model-for-geometries-and-in-overlay-functions" title="Link to this heading">#</a></h4>
+<p>GEOS 3.9.0 overhauled the overlay operations (union, intersection,
+(symmetric) difference).  A complete rewrite, dubbed “OverlayNG”, provides a
+more robust implementation (no more TopologyExceptions even on valid input),
+the ability to specify the output precision model, and significant
+performance optimizations. When installing Shapely with GEOS &gt;= 3.9 (which is
+the case for PyPI wheels and conda-forge packages), you automatically get
+these improvements (also for previous versions of Shapely) when using
+the overlay operations.</p>
+<p>Shapely 2.0 also includes the ability to specify the precision model
+directly:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="../reference/shapely.set_precision.html#shapely.set_precision" title="shapely.set_precision"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_precision()</span></code></a> function can be used to conform a geometry to a
+certain grid size (may round and reduce coordinates), and this will then
+also be used by subsequent overlay methods. A <a class="reference internal" href="../reference/shapely.get_precision.html#shapely.get_precision" title="shapely.get_precision"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_precision()</span></code></a>
+function is also available to inspect the precision model of geometries.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">grid_size</span></code> keyword in the overlay methods can also be used to
+specify the precision model of the output geometry (without first
+conforming the input geometries).</p></li>
+</ul>
+</section>
+<section id="releasing-the-gil-for-multithreaded-applications">
+<h4>Releasing the GIL for multithreaded applications<a class="headerlink" href="#releasing-the-gil-for-multithreaded-applications" title="Link to this heading">#</a></h4>
+<p>Shapely itself is not multithreaded, but its functions generally allow for
+multithreading by releasing the Global Interpreter Lock (GIL) during
+execution. Normally in Python, the GIL prevents multiple threads from
+computing at the same time. Shapely functions internally release this
+constraint so that the heavy lifting done by GEOS can be done in parallel,
+from a single Python process.</p>
+</section>
+<section id="strtree-api-changes-and-improvements">
+<span id="changelog-2-strtree"></span><h4>STRtree API changes and improvements<a class="headerlink" href="#strtree-api-changes-and-improvements" title="Link to this heading">#</a></h4>
+<p>The biggest change in the <a class="reference internal" href="../strtree.html#shapely.STRtree" title="shapely.STRtree"><code class="xref py py-class docutils literal notranslate"><span class="pre">STRtree</span></code></a> interface is that all operations
+now return indices of the input tree or query geometries, instead of the
+geometries itself. These indices can be used to index into anything
+associated with the input geometries, including the input geometries
+themselves, or custom items stored in another object of the same length and
+order as the geometries.</p>
+<p>In addition, Shapely 2.0 includes several improvements to <code class="docutils literal notranslate"><span class="pre">STRtree</span></code>:</p>
+<ul class="simple">
+<li><p>Directly include predicate evaluation in <a class="reference internal" href="../strtree.html#shapely.STRtree.query" title="shapely.STRtree.query"><code class="xref py py-meth docutils literal notranslate"><span class="pre">STRtree.query()</span></code></a> by
+specifying the <code class="docutils literal notranslate"><span class="pre">predicate</span></code> keyword. If a predicate is provided, tree
+geometries with bounding boxes that overlap the bounding boxes of the input
+geometries are further filtered to those that meet the predicate (using
+prepared geometries under the hood for efficiency).</p></li>
+<li><p>Query multiple input geometries (spatial join style) with
+<a class="reference internal" href="../strtree.html#shapely.STRtree.query" title="shapely.STRtree.query"><code class="xref py py-meth docutils literal notranslate"><span class="pre">STRtree.query()</span></code></a> by passing an array of geometries. In this case, the
+return value is a 2D array with shape (2, n) where the subarrays correspond
+to the indices of the input geometries and indices of the tree geometries
+associated with each.</p></li>
+<li><p>A new <a class="reference internal" href="../strtree.html#shapely.STRtree.query_nearest" title="shapely.STRtree.query_nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">STRtree.query_nearest()</span></code></a> method was added, returning the index
+of the nearest geometries in the tree for each input geometry. Compared to
+<a class="reference internal" href="../strtree.html#shapely.STRtree.nearest" title="shapely.STRtree.nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">STRtree.nearest()</span></code></a>, which only returns the index of a single nearest
+geometry for each input geometry, this new methods allows for:</p>
+<ul>
+<li><p>returning all equidistant nearest geometries,</p></li>
+<li><p>excluding nearest geometries that are equal to the input,</p></li>
+<li><p>specifying an <code class="docutils literal notranslate"><span class="pre">max_distance</span></code> to limit the search radius, potentially
+increasing the performance,</p></li>
+<li><p>optionally returning the distance.</p></li>
+</ul>
+</li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">STRtree</span></code> creation to allow querying the tree in a multi-threaded
+context.</p></li>
+</ul>
+</section>
+<section id="bindings-for-new-geos-functionalities">
+<h4>Bindings for new GEOS functionalities<a class="headerlink" href="#bindings-for-new-geos-functionalities" title="Link to this heading">#</a></h4>
+<p>Several (new) functions from GEOS are now exposed in Shapely:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/shapely.hausdorff_distance.html#shapely.hausdorff_distance" title="shapely.hausdorff_distance"><code class="xref py py-func docutils literal notranslate"><span class="pre">hausdorff_distance()</span></code></a> and <a class="reference internal" href="../reference/shapely.frechet_distance.html#shapely.frechet_distance" title="shapely.frechet_distance"><code class="xref py py-func docutils literal notranslate"><span class="pre">frechet_distance()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.contains_properly.html#shapely.contains_properly" title="shapely.contains_properly"><code class="xref py py-func docutils literal notranslate"><span class="pre">contains_properly()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.extract_unique_points.html#shapely.extract_unique_points" title="shapely.extract_unique_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">extract_unique_points()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.reverse.html#shapely.reverse" title="shapely.reverse"><code class="xref py py-func docutils literal notranslate"><span class="pre">reverse()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.node.html#shapely.node" title="shapely.node"><code class="xref py py-func docutils literal notranslate"><span class="pre">node()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.contains_xy.html#shapely.contains_xy" title="shapely.contains_xy"><code class="xref py py-func docutils literal notranslate"><span class="pre">contains_xy()</span></code></a> and <a class="reference internal" href="../reference/shapely.intersects_xy.html#shapely.intersects_xy" title="shapely.intersects_xy"><code class="xref py py-func docutils literal notranslate"><span class="pre">intersects_xy()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.build_area.html#shapely.build_area" title="shapely.build_area"><code class="xref py py-func docutils literal notranslate"><span class="pre">build_area()</span></code></a> (GEOS &gt;= 3.8)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.minimum_bounding_circle.html#shapely.minimum_bounding_circle" title="shapely.minimum_bounding_circle"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimum_bounding_circle()</span></code></a> and <a class="reference internal" href="../reference/shapely.minimum_bounding_radius.html#shapely.minimum_bounding_radius" title="shapely.minimum_bounding_radius"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimum_bounding_radius()</span></code></a>
+(GEOS &gt;= 3.8)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.coverage_union.html#shapely.coverage_union" title="shapely.coverage_union"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_union()</span></code></a> and <a class="reference internal" href="../reference/shapely.coverage_union_all.html#shapely.coverage_union_all" title="shapely.coverage_union_all"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_union_all()</span></code></a> (GEOS &gt;= 3.8)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.segmentize.html#shapely.segmentize" title="shapely.segmentize"><code class="xref py py-func docutils literal notranslate"><span class="pre">segmentize()</span></code></a> (GEOS &gt;= 3.10)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.dwithin.html#shapely.dwithin" title="shapely.dwithin"><code class="xref py py-func docutils literal notranslate"><span class="pre">dwithin()</span></code></a> (GEOS &gt;= 3.10)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.remove_repeated_points.html#shapely.remove_repeated_points" title="shapely.remove_repeated_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">remove_repeated_points()</span></code></a> (GEOS &gt;= 3.11)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.line_merge.html#shapely.line_merge" title="shapely.line_merge"><code class="xref py py-func docutils literal notranslate"><span class="pre">line_merge()</span></code></a> added <cite>directed</cite> parameter (GEOS &gt; 3.11)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.concave_hull.html#shapely.concave_hull" title="shapely.concave_hull"><code class="xref py py-func docutils literal notranslate"><span class="pre">concave_hull()</span></code></a> (GEOS &gt;= 3.11)</p></li>
+</ul>
+<p>In addition some aliases for existing methods have been added to provide a
+method name consistent with GEOS or PostGIS:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/shapely.line_interpolate_point.html#shapely.line_interpolate_point" title="shapely.line_interpolate_point"><code class="xref py py-func docutils literal notranslate"><span class="pre">line_interpolate_point()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">interpolate</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.line_locate_point.html#shapely.line_locate_point" title="shapely.line_locate_point"><code class="xref py py-func docutils literal notranslate"><span class="pre">line_locate_point()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">project</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.offset_curve.html#shapely.offset_curve" title="shapely.offset_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">offset_curve()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">parallel_offset</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.point_on_surface.html#shapely.point_on_surface" title="shapely.point_on_surface"><code class="xref py py-func docutils literal notranslate"><span class="pre">point_on_surface()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">representative_point</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.oriented_envelope.html#shapely.oriented_envelope" title="shapely.oriented_envelope"><code class="xref py py-func docutils literal notranslate"><span class="pre">oriented_envelope()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">minimum_rotated_rectangle</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.delaunay_triangles.html#shapely.delaunay_triangles" title="shapely.delaunay_triangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">delaunay_triangles()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">ops.triangulate</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.voronoi_polygons.html#shapely.voronoi_polygons" title="shapely.voronoi_polygons"><code class="xref py py-func docutils literal notranslate"><span class="pre">voronoi_polygons()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">ops.voronoi_diagram</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.shortest_line.html#shapely.shortest_line" title="shapely.shortest_line"><code class="xref py py-func docutils literal notranslate"><span class="pre">shortest_line()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">ops.nearest_points</span></code>)</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.is_valid_reason.html#shapely.is_valid_reason" title="shapely.is_valid_reason"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_valid_reason()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">validation.explain_validity</span></code>)</p></li>
+</ul>
+</section>
+<section id="getting-information-parts-coordinates-from-geometries">
+<h4>Getting information / parts / coordinates from geometries<a class="headerlink" href="#getting-information-parts-coordinates-from-geometries" title="Link to this heading">#</a></h4>
+<p>A set of GEOS getter functions are now also exposed to inspect geometries:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/shapely.get_dimensions.html#shapely.get_dimensions" title="shapely.get_dimensions"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_dimensions()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_coordinate_dimension.html#shapely.get_coordinate_dimension" title="shapely.get_coordinate_dimension"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_coordinate_dimension()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_srid.html#shapely.get_srid" title="shapely.get_srid"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_srid()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_num_points.html#shapely.get_num_points" title="shapely.get_num_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_num_points()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_num_interior_rings.html#shapely.get_num_interior_rings" title="shapely.get_num_interior_rings"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_num_interior_rings()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_num_geometries.html#shapely.get_num_geometries" title="shapely.get_num_geometries"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_num_geometries()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_num_coordinates.html#shapely.get_num_coordinates" title="shapely.get_num_coordinates"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_num_coordinates()</span></code></a></p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_precision.html#shapely.get_precision" title="shapely.get_precision"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_precision()</span></code></a></p></li>
+</ul>
+<p>Several functions are added to extract parts:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/shapely.get_geometry.html#shapely.get_geometry" title="shapely.get_geometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_geometry()</span></code></a> to get a geometry from a GeometryCollection or
+Multi-part geometry.</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_exterior_ring.html#shapely.get_exterior_ring" title="shapely.get_exterior_ring"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_exterior_ring()</span></code></a> and <a class="reference internal" href="../reference/shapely.get_interior_ring.html#shapely.get_interior_ring" title="shapely.get_interior_ring"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_interior_ring()</span></code></a> to get one of the
+rings of a Polygon.</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_point.html#shapely.get_point" title="shapely.get_point"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_point()</span></code></a> to get a point (vertex) of a linestring or linearring.</p></li>
+<li><p><a class="reference internal" href="../reference/shapely.get_x.html#shapely.get_x" title="shapely.get_x"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_x()</span></code></a>, <a class="reference internal" href="../reference/shapely.get_y.html#shapely.get_y" title="shapely.get_y"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_y()</span></code></a> and <a class="reference internal" href="../reference/shapely.get_z.html#shapely.get_z" title="shapely.get_z"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_z()</span></code></a> to get the x/y/z
+coordinate of a Point.</p></li>
+</ul>
+<p>Methods to extract all parts or coordinates at once have been added:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="../reference/shapely.get_parts.html#shapely.get_parts" title="shapely.get_parts"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_parts()</span></code></a> function can be used to get individual parts of an
+array of multi-part geometries.</p></li>
+<li><p>The <a class="reference internal" href="../reference/shapely.get_rings.html#shapely.get_rings" title="shapely.get_rings"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_rings()</span></code></a> function, similar as <code class="docutils literal notranslate"><span class="pre">get_parts</span></code> but specifically
+to extract the rings of Polygon geometries.</p></li>
+<li><p>The <a class="reference internal" href="../reference/shapely.get_coordinates.html#shapely.get_coordinates" title="shapely.get_coordinates"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_coordinates()</span></code></a> function to get all coordinates from a
+geometry or array of geometries as an array of floats.</p></li>
+</ul>
+<p>Each of those three functions has an optional <code class="docutils literal notranslate"><span class="pre">return_index</span></code> keyword, which
+allows to also return the indexes of the original geometries in the source
+array.</p>
+</section>
+<section id="prepared-geometries">
+<h4>Prepared geometries<a class="headerlink" href="#prepared-geometries" title="Link to this heading">#</a></h4>
+<p>Prepared geometries are now no longer separate objects, but geometry objects
+themselves can be prepared (this makes the <code class="docutils literal notranslate"><span class="pre">shapely.prepared</span></code> module
+superfluous).</p>
+<p>The <a class="reference internal" href="../reference/shapely.prepare.html#shapely.prepare" title="shapely.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> function generates a GEOS prepared geometry which is
+stored on the Geometry object itself. All binary predicates (except
+<code class="docutils literal notranslate"><span class="pre">equals</span></code>) will make use of this if the input geometry has already been
+prepared. Helper functions <a class="reference internal" href="../reference/shapely.destroy_prepared.html#shapely.destroy_prepared" title="shapely.destroy_prepared"><code class="xref py py-func docutils literal notranslate"><span class="pre">destroy_prepared()</span></code></a> and <a class="reference internal" href="../reference/shapely.is_prepared.html#shapely.is_prepared" title="shapely.is_prepared"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_prepared()</span></code></a>
+are also available.</p>
+</section>
+<section id="new-io-methods-geojson-ragged-arrays">
+<h4>New IO methods (GeoJSON, ragged arrays)<a class="headerlink" href="#new-io-methods-geojson-ragged-arrays" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Added GeoJSON input/output capabilities <a class="reference internal" href="../reference/shapely.from_geojson.html#shapely.from_geojson" title="shapely.from_geojson"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_geojson()</span></code></a> and
+<a class="reference internal" href="../reference/shapely.to_geojson.html#shapely.to_geojson" title="shapely.to_geojson"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_geojson()</span></code></a> for GEOS &gt;= 3.10.</p></li>
+<li><p>Added conversion to/from ragged array representation using a contiguous array
+of coordinates and offset arrays: <a class="reference internal" href="../reference/shapely.to_ragged_array.html#shapely.to_ragged_array" title="shapely.to_ragged_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_ragged_array()</span></code></a> and
+<a class="reference internal" href="../reference/shapely.from_ragged_array.html#shapely.from_ragged_array" title="shapely.from_ragged_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_ragged_array()</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="id5">
+<h4>Other improvements<a class="headerlink" href="#id5" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Added <a class="reference internal" href="../reference/shapely.force_2d.html#shapely.force_2d" title="shapely.force_2d"><code class="xref py py-func docutils literal notranslate"><span class="pre">force_2d()</span></code></a> and <a class="reference internal" href="../reference/shapely.force_3d.html#shapely.force_3d" title="shapely.force_3d"><code class="xref py py-func docutils literal notranslate"><span class="pre">force_3d()</span></code></a> to change the
+dimensionality of the coordinates in a geometry.</p></li>
+<li><p>Addition of a <a class="reference internal" href="../reference/shapely.total_bounds.html#shapely.total_bounds" title="shapely.total_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">total_bounds()</span></code></a> function to return the outer bounds of an
+array of geometries.</p></li>
+<li><p>Added <a class="reference internal" href="../reference/shapely.empty.html#shapely.empty" title="shapely.empty"><code class="xref py py-func docutils literal notranslate"><span class="pre">empty()</span></code></a> to create a geometry array pre-filled with None
+or with empty geometries.</p></li>
+<li><p>Performance improvement in constructing LineStrings or LinearRings from
+numpy arrays for GEOS &gt;= 3.10.</p></li>
+<li><p>Updated the <a class="reference internal" href="../reference/shapely.box.html#shapely.box" title="shapely.box"><code class="xref py py-func docutils literal notranslate"><span class="pre">box()</span></code></a> ufunc to use internal C
+function for creating polygon (about 2x faster) and added <code class="docutils literal notranslate"><span class="pre">ccw</span></code> parameter
+to create polygon in counterclockwise (default) or clockwise direction.</p></li>
+<li><p>Start of a benchmarking suite using ASV.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">shapely.testing.assert_geometries_equal</span></code>.</p></li>
+</ul>
+</section>
+<section id="id6">
+<h4>Bug fixes<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Fixed several corner cases in WKT and WKB serialization for varying GEOS
+versions, including:</p>
+<ul>
+<li><p>Fixed the WKT serialization of single part 3D empty geometries to
+correctly include “Z” (for GEOS &gt;= 3.9.0).</p></li>
+<li><p>Handle empty points in WKB serialization by conversion to
+<code class="docutils literal notranslate"><span class="pre">POINT</span> <span class="pre">(nan,</span> <span class="pre">nan)</span></code> consistently for all GEOS versions (GEOS started
+doing this for &gt;= 3.9.0).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="id7">
+<h3>Acknowledgments<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>Thanks to everyone who contributed to this release!
+People with a “+” by their names contributed a patch for the first time.</p>
+<ul class="simple">
+<li><p>Adam J. Stewart +</p></li>
+<li><p>Alan D. Snow +</p></li>
+<li><p>Ariel Kadouri</p></li>
+<li><p>Bas Couwenberg</p></li>
+<li><p>Ben Beasley</p></li>
+<li><p>Brendan Ward +</p></li>
+<li><p>Casper van der Wel +</p></li>
+<li><p>Ewout ter Hoeven +</p></li>
+<li><p>Geir Arne Hjelle +</p></li>
+<li><p>James Gaboardi</p></li>
+<li><p>James Myatt +</p></li>
+<li><p>Joris Van den Bossche</p></li>
+<li><p>Keith Jenkins +</p></li>
+<li><p>Kian Meng Ang +</p></li>
+<li><p>Krishna Chaitanya +</p></li>
+<li><p>Kyle Barron</p></li>
+<li><p>Martin Fleischmann +</p></li>
+<li><p>Martin Lackner +</p></li>
+<li><p>Mike Taves</p></li>
+<li><p>Phil Chiu +</p></li>
+<li><p>Tanguy Ophoff +</p></li>
+<li><p>Tom Clancy</p></li>
+<li><p>Sean Gillies</p></li>
+<li><p>Giorgos Papadokostakis +</p></li>
+<li><p>Mattijn van Hoek +</p></li>
+<li><p>enrico ferreguti +</p></li>
+<li><p>gpapadok +</p></li>
+<li><p>mattijn +</p></li>
+<li><p>odidev +</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../release.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Release notes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1.x.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Version 1.x</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-1-1-2025-05-19">Version 2.1.1 (2025-05-19)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgments">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-1-0-2025-04-03">Version 2.1.0 (2025-04-03)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#initial-support-for-geometries-with-m-or-zm-values">Initial support for geometries with M or ZM values</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#coverage-validation-and-simplification">Coverage validation and simplification</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-functions">New functions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-improvements">Other improvements</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-changes">API changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#packaging">Packaging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-7-2025-01-30">Version 2.0.7 (2025-01-30)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-6-2024-08-19">Version 2.0.6 (2024-08-19)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-5-2024-07-13">Version 2.0.5 (2024-07-13)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-4-2024-04-16">Version 2.0.4 (2024-04-16)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-3-2024-02-16">Version 2.0.3 (2024-02-16)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-2-2023-10-12">Version 2.0.2 (2023-10-12)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-1-2023-01-30">Version 2.0.1 (2023-01-30)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Acknowledgments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-0-0-2022-12-12">Version 2.0.0 (2022-12-12)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refactor-of-the-internals">Refactor of the internals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vectorized-element-wise-geometry-operations">Vectorized (element-wise) geometry operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely-2-0-api-changes-deprecated-in-1-8">Shapely 2.0 API changes (deprecated in 1.8)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-api-changes">Breaking API changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New features</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-subclasses-are-now-available-in-the-top-level-namespace">Geometry subclasses are now available in the top-level namespace</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#more-informative-repr-with-truncated-wkt">More informative repr with truncated WKT</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#support-for-fixed-precision-model-for-geometries-and-in-overlay-functions">Support for fixed precision model for geometries and in overlay functions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#releasing-the-gil-for-multithreaded-applications">Releasing the GIL for multithreaded applications</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#strtree-api-changes-and-improvements">STRtree API changes and improvements</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bindings-for-new-geos-functionalities">Bindings for new GEOS functionalities</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-information-parts-coordinates-from-geometries">Getting information / parts / coordinates from geometries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#prepared-geometries">Prepared geometries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-io-methods-geojson-ragged-arrays">New IO methods (GeoJSON, ragged arrays)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Other improvements</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Bug fixes</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Acknowledgments</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2011-2025, Sean Gillies and Shapely contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from shapely.readthedocs.io/en/latest/release/2.x.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:33 GMT -->
+</html>

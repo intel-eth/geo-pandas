@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.hausdorff\_distance
+=======================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.hausdorff_distance

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_sampling\_interval
+===============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_sampling_interval

@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.explore
+=========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.explore

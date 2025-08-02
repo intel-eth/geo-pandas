@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.get\_end\_locations
+=====================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.get_end_locations

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_length
+===================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_length

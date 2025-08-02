@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.hvplot
+========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.hvplot

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.add\_timedelta
+======================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.add_timedelta

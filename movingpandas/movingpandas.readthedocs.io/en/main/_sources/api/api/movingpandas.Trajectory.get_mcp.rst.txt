@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_mcp
+================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_mcp

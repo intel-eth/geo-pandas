@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.build\_area
+===============================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.build_area

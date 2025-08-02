@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.copy
+============================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.copy

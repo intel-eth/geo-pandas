@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.minimum\_rotated\_rectangle
+===============================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.minimum_rotated_rectangle

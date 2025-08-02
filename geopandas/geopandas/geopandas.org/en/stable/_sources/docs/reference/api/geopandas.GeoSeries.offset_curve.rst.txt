@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.offset\_curve
+=================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.offset_curve

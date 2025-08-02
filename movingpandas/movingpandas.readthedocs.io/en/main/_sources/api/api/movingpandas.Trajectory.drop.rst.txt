@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.drop
+============================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.drop

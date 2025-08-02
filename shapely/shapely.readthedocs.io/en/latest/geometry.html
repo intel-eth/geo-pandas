@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  
+<!-- Mirrored from shapely.readthedocs.io/en/latest/geometry.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:34 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Geometry &#8212; Shapely 2.1.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygmentsa032.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme1dc9.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options94a7.js?v=891ff365"></script>
+    <script src="_static/doctoolsb5e9.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight7f57.js?v=dc90522c"></script>
+    <script src="_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'geometry';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="shapely.Point" href="reference/shapely.Point.html" />
+    <link rel="prev" title="Version 1.x" href="release/1.x.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="shapely" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/geometry.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://shapely.readthedocs.io/en/latest/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Shapely 2.1.1 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="manual.html">User Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating to Shapely 1.8 / 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration_pygeos.html">Migrating from PyGEOS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="release.html">Release notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release/2.x.html">Version 2.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release/1.x.html">Version 1.x</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Geometry properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creation.html">Geometry creation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Input/Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="predicates.html">Predicates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_operations.html">Set operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constructive.html">Constructive operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear.html">Linestring operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coverage.html">Coverage operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Coordinate operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strtree.html">STRtree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/geometry.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Geometry</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-types">Geometry types</a><ul class="simple nav section-nav flex-column">
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#construction">Construction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pickling">Pickling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing">Hashing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting">Formatting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#semantic-for-format-specification">Semantic for format specification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-formatting">Scientific formatting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#canonical-form">Canonical form</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="geometry">
+<h1>Geometry<a class="headerlink" href="#geometry" title="Link to this heading">#</a></h1>
+<p>Shapely geometry classes, such as <code class="docutils literal notranslate"><span class="pre">shapely.Point</span></code>, are the central data types
+in Shapely.  Each geometry class extends the <code class="docutils literal notranslate"><span class="pre">shapely.Geometry</span></code> base class,
+which is a container of the underlying GEOS geometry object, to provide geometry
+type-specific attributes and behavior.  The <code class="docutils literal notranslate"><span class="pre">Geometry</span></code> object keeps track of
+the underlying GEOS geometry and lets the python garbage collector free its
+memory when it is not used anymore.</p>
+<p>Geometry objects are immutable. This means that after constructed, they cannot
+be changed in place. Every Shapely operation will result in a new object being
+returned.</p>
+<section id="geometry-types">
+<h2>Geometry types<a class="headerlink" href="#geometry-types" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/shapely.Point.html#shapely.Point" title="shapely.Point"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Point</span></code></a>(*args)</p></td>
+<td><p>A geometry type that represents a single coordinate.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/shapely.LineString.html#shapely.LineString" title="shapely.LineString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineString</span></code></a>([coordinates])</p></td>
+<td><p>A geometry type composed of one or more line segments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/shapely.LinearRing.html#shapely.LinearRing" title="shapely.LinearRing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinearRing</span></code></a>([coordinates])</p></td>
+<td><p>Geometry type composed of one or more line segments that forms a closed loop.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/shapely.Polygon.html#shapely.Polygon" title="shapely.Polygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Polygon</span></code></a>([shell, holes])</p></td>
+<td><p>A geometry type representing an area that is enclosed by a linear ring.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/shapely.MultiPoint.html#shapely.MultiPoint" title="shapely.MultiPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MultiPoint</span></code></a>([points])</p></td>
+<td><p>A collection of one or more Points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/shapely.MultiLineString.html#shapely.MultiLineString" title="shapely.MultiLineString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MultiLineString</span></code></a>([lines])</p></td>
+<td><p>A collection of one or more LineStrings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon" title="shapely.MultiPolygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MultiPolygon</span></code></a>([polygons])</p></td>
+<td><p>A collection of one or more Polygons.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection" title="shapely.GeometryCollection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeometryCollection</span></code></a>([geoms])</p></td>
+<td><p>Collection of one or more geometries that can be of different types.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="construction">
+<h2>Construction<a class="headerlink" href="#construction" title="Link to this heading">#</a></h2>
+<p>Geometries can be constructed directly using Shapely geometry classes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span><span class="p">,</span> <span class="n">LineString</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Point</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">52.1</span><span class="p">)</span>
+<span class="go">&lt;POINT (5.2 52.1)&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="go">&lt;LINESTRING (0 0, 1 2)&gt;</span>
+</pre></div>
+</div>
+<p>Geometries can also be constructed from a WKT (Well-Known Text)
+or WKB (Well-Known Binary) representation:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_wkb</span><span class="p">,</span> <span class="n">from_wkt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">from_wkt</span><span class="p">(</span><span class="s2">&quot;POINT (5.2 52.1)&quot;</span><span class="p">)</span>
+<span class="go">&lt;POINT (5.2 52.1)&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">from_wkb</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\xf0</span><span class="s2">?</span><span class="se">\x00\x00\x00\x00\x00\x00\xf0</span><span class="s2">?&quot;</span><span class="p">)</span>
+<span class="go">&lt;POINT (1 1)&gt;</span>
+</pre></div>
+</div>
+<p>A more efficient way of constructing geometries is by making use of the
+(vectorized) functions described in <a class="reference internal" href="creation.html#ref-creation"><span class="std std-ref">Geometry creation</span></a>.</p>
+</section>
+<section id="pickling">
+<h2>Pickling<a class="headerlink" href="#pickling" title="Link to this heading">#</a></h2>
+<p>Geometries can be serialized using pickle:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pickled</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">pickled</span><span class="p">)</span>
+<span class="go">&lt;POINT (1 1)&gt;</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Pickling will convert linearrings to linestrings.
+See <a class="reference internal" href="reference/shapely.to_wkb.html#shapely.to_wkb" title="shapely.to_wkb"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapely.to_wkb()</span></code></a> for a complete list of limitations.</p>
+</div>
+</section>
+<section id="hashing">
+<h2>Hashing<a class="headerlink" href="#hashing" title="Link to this heading">#</a></h2>
+<p>Geometries can be used as elements in sets or as keys in dictionaries.
+Python uses a technique called <em>hashing</em> for lookups in these datastructures.
+Shapely generates this hash from the WKB representation.
+Therefore, geometries are equal if and only if their WKB representations are equal.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_1</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">52.1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_2</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_3</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">52.1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="n">point_1</span><span class="p">,</span> <span class="n">point_2</span><span class="p">,</span> <span class="n">point_3</span><span class="p">}</span>
+<span class="go">{&lt;POINT (1 1)&gt;, &lt;POINT (5.2 52.1)&gt;}</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Due to limitations of WKB, linearrings will equal linestrings if they contain the exact same points.
+See <a class="reference internal" href="reference/shapely.to_wkb.html#shapely.to_wkb" title="shapely.to_wkb"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapely.to_wkb()</span></code></a>.</p>
+</div>
+<p>Comparing two geometries directly is also supported.
+This is the same as using <a class="reference internal" href="reference/shapely.equals_exact.html#shapely.equals_exact" title="shapely.equals_exact"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapely.equals_exact()</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> value of zero.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">point_1</span> <span class="o">==</span> <span class="n">point_2</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_1</span> <span class="o">==</span> <span class="n">point_3</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_1</span> <span class="o">!=</span> <span class="n">point_2</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</section>
+<section id="formatting">
+<h2>Formatting<a class="headerlink" href="#formatting" title="Link to this heading">#</a></h2>
+<p>Geometries can be formatted to strings using properties, functions,
+or a Python format specification.</p>
+<p>The most convenient is to use <code class="docutils literal notranslate"><span class="pre">.wkb_hex</span></code> and <code class="docutils literal notranslate"><span class="pre">.wkt</span></code> properties.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span><span class="p">,</span> <span class="n">to_wkb</span><span class="p">,</span> <span class="n">to_wkt</span><span class="p">,</span> <span class="n">to_geojson</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="o">-</span><span class="mf">169.910918</span><span class="p">,</span> <span class="o">-</span><span class="mf">18.997564</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span><span class="o">.</span><span class="n">wkb_hex</span>
+<span class="go">&#39;0101000000CF6A813D263D65C0BDAAB35A60FF32C0&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span><span class="o">.</span><span class="n">wkt</span>
+<span class="go">&#39;POINT (-169.910918 -18.997564)&#39;</span>
+</pre></div>
+</div>
+<p>More output options can be found using using <a class="reference internal" href="reference/shapely.to_wkb.html#shapely.to_wkb" title="shapely.to_wkb"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_wkb()</span></code></a>,
+<a class="reference internal" href="reference/shapely.to_wkt.html#shapely.to_wkt" title="shapely.to_wkt"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_wkt()</span></code></a>, and <a class="reference internal" href="reference/shapely.to_geojson.html#shapely.to_geojson" title="shapely.to_geojson"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_geojson()</span></code></a> functions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">to_wkb</span><span class="p">(</span><span class="n">pt</span><span class="p">,</span> <span class="nb">hex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">byte_order</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">&#39;0000000001C0653D263D816ACFC032FF605AB3AABD&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">to_wkt</span><span class="p">(</span><span class="n">pt</span><span class="p">,</span> <span class="n">rounding_precision</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">&#39;POINT (-169.911 -18.998)&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">to_geojson</span><span class="p">(</span><span class="n">pt</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">{</span>
+<span class="go">  &quot;type&quot;: &quot;Point&quot;,</span>
+<span class="go">  &quot;coordinates&quot;: [</span>
+<span class="go">    -169.910918,</span>
+<span class="go">    -18.997564</span>
+<span class="go">  ]</span>
+<span class="go">}</span>
+</pre></div>
+</div>
+<p>A format specification may also be used to control the format and precision.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cave near </span><span class="si">{</span><span class="n">pt</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="go">Cave near POINT (-169.911 -18.998)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;or hex-encoded as </span><span class="si">{</span><span class="n">pt</span><span class="si">:</span><span class="s2">x</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="go">or hex-encoded as 0101000000cf6a813d263d65c0bdaab35a60ff32c0</span>
+</pre></div>
+</div>
+<p>Shapely has a format specification inspired from Python’s
+<a class="reference external" href="https://docs.python.org/3/library/string.html#formatspec" title="(in Python v3.13)"><span>Format Specification Mini-Language</span></a>, described next.</p>
+<section id="semantic-for-format-specification">
+<h3>Semantic for format specification<a class="headerlink" href="#semantic-for-format-specification" title="Link to this heading">#</a></h3>
+<pre>
+<strong id="grammar-token-format-spec-format_spec">format_spec</strong> ::= [0][.<a class="reference internal" href="#grammar-token-format-spec-precision"><code class="xref docutils literal notranslate"><span class="pre">precision</span></code></a>][<a class="reference internal" href="#grammar-token-format-spec-type"><code class="xref docutils literal notranslate"><span class="pre">type</span></code></a>]
+<strong id="grammar-token-format-spec-precision">precision</strong>   ::= <a class="reference internal" href="#grammar-token-format-spec-digit"><code class="xref docutils literal notranslate"><span class="pre">digit</span></code></a>+
+<strong id="grammar-token-format-spec-digit">digit</strong>       ::= &quot;0&quot;...&quot;9&quot;
+<strong id="grammar-token-format-spec-type">type</strong>        ::= &quot;f&quot; | &quot;F&quot; | &quot;g&quot; | &quot;G&quot; | &quot;x&quot; | &quot;X&quot;
+</pre>
+<p>Format types <code class="docutils literal notranslate"><span class="pre">'f'</span></code> and <code class="docutils literal notranslate"><span class="pre">'F'</span></code> are to use a fixed-point notation, which is
+activated by setting GEOS’ trim option off.</p>
+<p>Format types <code class="docutils literal notranslate"><span class="pre">'g'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'G'</span></code> are to use a “general format”,
+where unnecessary digits are trimmed. This notation is activated by setting
+GEOS’ trim option on. This option sometimes enables
+<a class="reference internal" href="#scientific-formatting"><span class="std std-ref">Scientific formatting</span></a>.</p>
+<p>For numeric outputs <code class="docutils literal notranslate"><span class="pre">[fFgG]</span></code>, the precision is optional, and if not
+specified, rounding precision will be disabled showing full precision.</p>
+<p>Format types <code class="docutils literal notranslate"><span class="pre">'x'</span></code> and <code class="docutils literal notranslate"><span class="pre">'X'</span></code> show a hex-encoded string representation of
+WKB or Well-Known Binary.</p>
+<p>The upper case letter variant converts all non-numeric values to uppercase,
+e.g. <code class="docutils literal notranslate"><span class="pre">nan</span></code> to <code class="docutils literal notranslate"><span class="pre">NAN</span></code>, or <code class="docutils literal notranslate"><span class="pre">e</span></code> to <code class="docutils literal notranslate"><span class="pre">E</span></code>.</p>
+</section>
+<section id="scientific-formatting">
+<span id="id1"></span><h3>Scientific formatting<a class="headerlink" href="#scientific-formatting" title="Link to this heading">#</a></h3>
+<p>WKT outputs may sometimes use scientific formatting, depending on the GEOS
+version, coordinate value and WKT writer options. GEOS versions 3.10 to 3.12
+never use scientific formatting (only showing positional), while older and
+newer versions may use scientific formatting for large and small coordinate
+values (e.g. <code class="docutils literal notranslate"><span class="pre">POINT</span> <span class="pre">(1.234e+18</span> <span class="pre">1.234e-11)</span></code>).</p>
+<p>Scientific formatting can always be disabled by setting <code class="docutils literal notranslate"><span class="pre">trim=False</span></code> for
+<a class="reference internal" href="reference/shapely.to_wkt.html#shapely.to_wkt" title="shapely.to_wkt"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_wkt()</span></code></a> or other WKT writer methods,
+which sets the WKT writer to use fixed-precision number formatting.</p>
+</section>
+<section id="canonical-form">
+<span id="id2"></span><h3>Canonical form<a class="headerlink" href="#canonical-form" title="Link to this heading">#</a></h3>
+<p>When operations are applied on geometries the result is returned according to
+some conventions.</p>
+<p>In most cases, geometries will be returned in “mild” canonical form. There is
+no goal to keep this form stable, so it is expected to change in future
+versions of GEOS:</p>
+<ul class="simple">
+<li><p>the coordinates of exterior rings follow a clockwise orientation and interior
+rings have a counter-clockwise orientation. This is the opposite of the OGC
+specifications because the choice was made before this was included in the
+standard.</p></li>
+<li><p>the starting point of rings can be changed in the output, but the exact order
+is undefined and should not be relied upon</p></li>
+<li><p>the order of geometry types in a collection can be changed, but the order is
+undefined</p></li>
+</ul>
+<p>When <a class="reference internal" href="reference/shapely.normalize.html#shapely.normalize" title="shapely.normalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalize()</span></code></a> is used, the “strict” canonical form is
+applied. This type of normalization is meant to be stable, so changes to it
+will be avoided if possible:</p>
+<ul class="simple">
+<li><p>the coordinates of exterior rings follow a clockwise orientation and interior
+rings have a counter-clockwise orientation</p></li>
+<li><p>the starting point of rings is lower left</p></li>
+<li><p>elements in collections are ordered by geometry type: by descending dimension
+and multi-types first (MultiPolygon, Polygon, MultiLineString, LineString,
+MultiPoint, Point). Multiple elements from the same type are ordered from
+right to left and from top to bottom.</p></li>
+</ul>
+<p>It is important to note that input geometries do not have to follow these
+conventions.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="release/1.x.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Version 1.x</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reference/shapely.Point.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">shapely.Point</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-types">Geometry types</a><ul class="simple nav section-nav flex-column">
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#construction">Construction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pickling">Pickling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing">Hashing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting">Formatting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#semantic-for-format-specification">Semantic for format specification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-formatting">Scientific formatting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#canonical-form">Canonical form</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2011-2025, Sean Gillies and Shapely contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from shapely.readthedocs.io/en/latest/geometry.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:34 GMT -->
+</html>

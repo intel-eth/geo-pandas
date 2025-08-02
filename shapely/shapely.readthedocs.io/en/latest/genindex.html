@@ -1,0 +1,2471 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  
+<!-- Mirrored from shapely.readthedocs.io/en/latest/genindex.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:10:42 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; Shapely 2.1.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygmentsa032.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme1dc9.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options94a7.js?v=891ff365"></script>
+    <script src="_static/doctoolsb5e9.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight7f57.js?v=dc90522c"></script>
+    <script src="_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="shapely" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/genindex.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://shapely.readthedocs.io/en/latest/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Shapely 2.1.1 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="manual.html">User Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating to Shapely 1.8 / 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration_pygeos.html">Migrating from PyGEOS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="release.html">Release notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release/2.x.html">Version 2.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release/1.x.html">Version 1.x</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Geometry properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creation.html">Geometry creation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Input/Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="predicates.html">Predicates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_operations.html">Set operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constructive.html">Constructive operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear.html">Linestring operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coverage.html">Coverage operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Coordinate operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strtree.html">STRtree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="_">_</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#object.__eq__">__eq__() (object method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.area">area (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.area">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.area">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.area">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.area">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.area">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.area">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.area">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.area">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.area.html#shapely.area">area() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.as_integer_ratio">as_integer_ratio() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.as_integer_ratio">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.as_integer_ratio">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="testing.html#shapely.testing.assert_geometries_equal">assert_geometries_equal() (in module shapely.testing)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.bit_count">bit_count() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.bit_count">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.bit_count">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.bit_length">bit_length() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.bit_length">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.bit_length">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.boundary">boundary (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.boundary">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.boundary">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.boundary">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.boundary">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.boundary">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.boundary">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.boundary">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.boundary">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.boundary.html#shapely.boundary">boundary() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.bounds">bounds (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.bounds">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.bounds">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.bounds">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.bounds">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.bounds">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.bounds">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.bounds">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.bounds">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.bounds.html#shapely.bounds">bounds() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.box.html#shapely.box">box() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.buffer">buffer() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.buffer.html#shapely.buffer">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.buffer">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.buffer">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.buffer">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.buffer">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.buffer">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.buffer">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.buffer">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.buffer">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle">BufferCapStyle (class in shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle">BufferJoinStyle (class in shapely)</a>
+</li>
+      <li><a href="reference/shapely.build_area.html#shapely.build_area">build_area() (in module shapely)</a>
+</li>
+      <li>
+    built-in function
+
+      <ul>
+        <li><a href="manual.html#prepared.prep">prepared.prep()</a>
+</li>
+        <li><a href="manual.html#shapely.affinity.affine_transform">shapely.affinity.affine_transform()</a>
+</li>
+        <li><a href="manual.html#shapely.affinity.rotate">shapely.affinity.rotate()</a>
+</li>
+        <li><a href="manual.html#shapely.affinity.scale">shapely.affinity.scale()</a>
+</li>
+        <li><a href="manual.html#shapely.affinity.skew">shapely.affinity.skew()</a>
+</li>
+        <li><a href="manual.html#shapely.affinity.translate">shapely.affinity.translate()</a>
+</li>
+        <li><a href="manual.html#shapely.clip_by_rect">shapely.clip_by_rect()</a>
+</li>
+        <li><a href="manual.html#shapely.delaunay_triangles">shapely.delaunay_triangles()</a>
+</li>
+        <li><a href="manual.html#shapely.geometry.box">shapely.geometry.box()</a>
+</li>
+        <li><a href="manual.html#shapely.geometry.mapping">shapely.geometry.mapping()</a>
+</li>
+        <li><a href="manual.html#shapely.geometry.polygon.orient">shapely.geometry.polygon.orient()</a>
+</li>
+        <li><a href="manual.html#shapely.geometry.shape">shapely.geometry.shape()</a>
+</li>
+        <li><a href="manual.html#shapely.line_merge">shapely.line_merge()</a>
+</li>
+        <li><a href="manual.html#shapely.ops.polylabel">shapely.ops.polylabel()</a>
+</li>
+        <li><a href="manual.html#shapely.ops.split">shapely.ops.split()</a>
+</li>
+        <li><a href="manual.html#shapely.ops.substring">shapely.ops.substring()</a>
+</li>
+        <li><a href="manual.html#shapely.ops.transform">shapely.ops.transform()</a>
+</li>
+        <li><a href="manual.html#shapely.polygonize">shapely.polygonize()</a>
+</li>
+        <li><a href="manual.html#shapely.polygonize_full">shapely.polygonize_full()</a>
+</li>
+        <li><a href="manual.html#shapely.shared_paths">shapely.shared_paths()</a>
+</li>
+        <li><a href="manual.html#shapely.shortest_line">shapely.shortest_line()</a>
+</li>
+        <li><a href="manual.html#shapely.snap">shapely.snap()</a>
+</li>
+        <li><a href="manual.html#shapely.unary_union">shapely.unary_union()</a>
+</li>
+        <li><a href="manual.html#shapely.voronoi_polygons">shapely.voronoi_polygons()</a>
+</li>
+        <li><a href="manual.html#shapely.wkb.dumps">shapely.wkb.dumps()</a>
+</li>
+        <li><a href="manual.html#shapely.wkb.loads">shapely.wkb.loads()</a>
+</li>
+        <li><a href="manual.html#shapely.wkt.dumps">shapely.wkt.dumps()</a>
+</li>
+        <li><a href="manual.html#shapely.wkt.loads">shapely.wkt.loads()</a>
+</li>
+        <li><a href="manual.html#validation.make_valid">validation.make_valid()</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.centroid">centroid (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.centroid">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.centroid">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.centroid">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.centroid">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.centroid">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.centroid">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.centroid">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.centroid">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.centroid.html#shapely.centroid">centroid() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.clip_by_rect.html#shapely.clip_by_rect">clip_by_rect() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.concave_hull.html#shapely.concave_hull">concave_hull() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.conjugate">conjugate() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.conjugate">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.conjugate">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.constrained_delaunay_triangles.html#shapely.constrained_delaunay_triangles">constrained_delaunay_triangles() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.contains">contains() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.contains.html#shapely.contains">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.contains">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.contains">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.contains">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.contains">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.contains">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.contains">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.contains">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.contains">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.contains_properly">contains_properly() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.contains_properly.html#shapely.contains_properly">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.contains_properly">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.contains_properly">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.contains_properly">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.contains_properly">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.contains_properly">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.contains_properly">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.contains_properly">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.contains_xy.html#shapely.contains_xy">contains_xy() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.convex_hull">convex_hull (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.convex_hull">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.convex_hull">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.convex_hull">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.convex_hull">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.convex_hull">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.convex_hull">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.convex_hull">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.convex_hull">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.convex_hull.html#shapely.convex_hull">convex_hull() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.coords">coords (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.coords">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.coords">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.coords">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.coords">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.coords">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.coords">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.coords">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.count_coordinates.html#shapely.count_coordinates">count_coordinates() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.coverage_invalid_edges.html#shapely.coverage_invalid_edges">coverage_invalid_edges() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.coverage_is_valid.html#shapely.coverage_is_valid">coverage_is_valid() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.coverage_simplify.html#shapely.coverage_simplify">coverage_simplify() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.coverage_union.html#shapely.coverage_union">coverage_union() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.coverage_union_all.html#shapely.coverage_union_all">coverage_union_all() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.covered_by">covered_by() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.covered_by.html#shapely.covered_by">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.covered_by">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.covered_by">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.covered_by">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.covered_by">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.covered_by">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.covered_by">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.covered_by">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.covered_by">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.covers">covers() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.covers.html#shapely.covers">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.covers">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.covers">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.covers">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.covers">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.covers">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.covers">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.covers">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.covers">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.crosses">crosses() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.crosses.html#shapely.crosses">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.crosses">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.crosses">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.crosses">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.crosses">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.crosses">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.crosses">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.crosses">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.crosses">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.delaunay_triangles.html#shapely.delaunay_triangles">delaunay_triangles() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.denominator">denominator (BufferCapStyle attribute)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.denominator">(BufferJoinStyle attribute)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.denominator">(GeometryType attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.destroy_prepared.html#shapely.destroy_prepared">destroy_prepared() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.difference">difference() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.difference.html#shapely.difference">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.difference">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.difference">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.difference">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.difference">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.difference">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.difference">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.difference">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.difference">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.disjoint">disjoint() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.disjoint.html#shapely.disjoint">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.disjoint">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.disjoint">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.disjoint">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.disjoint">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.disjoint">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.disjoint">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.disjoint">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.disjoint">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.disjoint_subset_union.html#shapely.disjoint_subset_union">disjoint_subset_union() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.disjoint_subset_union_all.html#shapely.disjoint_subset_union_all">disjoint_subset_union_all() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.distance">distance() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.distance.html#shapely.distance">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.distance">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.distance">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.distance">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.distance">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.distance">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.distance">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.distance">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.distance">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.dwithin">dwithin() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.dwithin.html#shapely.dwithin">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.dwithin">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.dwithin">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.dwithin">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.dwithin">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.dwithin">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.dwithin">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.dwithin">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.empty.html#shapely.empty">empty() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.envelope">envelope (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.envelope">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.envelope">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.envelope">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.envelope">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.envelope">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.envelope">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.envelope">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.envelope">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.envelope.html#shapely.envelope">envelope() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.equals">equals() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.equals.html#shapely.equals">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.equals">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.equals">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.equals">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.equals">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.equals">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.equals">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.equals">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.equals">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.equals_exact">equals_exact() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.equals_exact.html#shapely.equals_exact">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.equals_exact">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.equals_exact">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.equals_exact">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.equals_exact">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.equals_exact">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.equals_exact">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.equals_exact">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.equals_exact">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.equals_identical.html#shapely.equals_identical">equals_identical() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.Polygon.html#shapely.Polygon.exterior">exterior (Polygon property)</a>
+</li>
+      <li><a href="reference/shapely.extract_unique_points.html#shapely.extract_unique_points">extract_unique_points() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.force_2d.html#shapely.force_2d">force_2d() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.force_3d.html#shapely.force_3d">force_3d() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.frechet_distance.html#shapely.frechet_distance">frechet_distance() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.Polygon.html#shapely.Polygon.from_bounds">from_bounds() (Polygon class method)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.from_bytes">from_bytes() (BufferCapStyle class method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.from_bytes">(BufferJoinStyle class method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.from_bytes">(GeometryType class method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.from_geojson.html#shapely.from_geojson">from_geojson() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.from_ragged_array.html#shapely.from_ragged_array">from_ragged_array() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.from_wkb.html#shapely.from_wkb">from_wkb() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.from_wkt.html#shapely.from_wkt">from_wkt() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.geom_type">geom_type (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.geom_type">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.geom_type">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.geom_type">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.geom_type">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.geom_type">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.geom_type">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.geom_type">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.geom_type">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="strtree.html#shapely.STRtree.geometries">geometries (STRtree property)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection">GeometryCollection (class in shapely)</a>
+</li>
+      <li><a href="reference/shapely.geometrycollections.html#shapely.geometrycollections">geometrycollections() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType">GeometryType (class in shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.geometryType">geometryType() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.geometryType">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.geometryType">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.geometryType">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.geometryType">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.geometryType">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.geometryType">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.geometryType">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.geoms">geoms (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.geoms">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.geoms">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.geoms">(MultiPolygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.get_coordinate_dimension.html#shapely.get_coordinate_dimension">get_coordinate_dimension() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_coordinates.html#shapely.get_coordinates">get_coordinates() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_dimensions.html#shapely.get_dimensions">get_dimensions() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_exterior_ring.html#shapely.get_exterior_ring">get_exterior_ring() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_geometry.html#shapely.get_geometry">get_geometry() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_interior_ring.html#shapely.get_interior_ring">get_interior_ring() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_m.html#shapely.get_m">get_m() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_num_coordinates.html#shapely.get_num_coordinates">get_num_coordinates() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_num_geometries.html#shapely.get_num_geometries">get_num_geometries() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_num_interior_rings.html#shapely.get_num_interior_rings">get_num_interior_rings() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_num_points.html#shapely.get_num_points">get_num_points() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_parts.html#shapely.get_parts">get_parts() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_point.html#shapely.get_point">get_point() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_precision.html#shapely.get_precision">get_precision() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_rings.html#shapely.get_rings">get_rings() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_srid.html#shapely.get_srid">get_srid() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_type_id.html#shapely.get_type_id">get_type_id() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.get_value">get_value() (BufferCapStyle class method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.get_value">(BufferJoinStyle class method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.get_x.html#shapely.get_x">get_x() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_y.html#shapely.get_y">get_y() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.get_z.html#shapely.get_z">get_z() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.has_m">has_m (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.has_m">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.has_m">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.has_m">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.has_m">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.has_m">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.has_m">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.has_m">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.has_m">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.has_m.html#shapely.has_m">has_m() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.has_z">has_z (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.has_z">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.has_z">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.has_z">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.has_z">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.has_z">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.has_z">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.has_z">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.has_z">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.has_z.html#shapely.has_z">has_z() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.hausdorff_distance">hausdorff_distance() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.hausdorff_distance.html#shapely.hausdorff_distance">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.hausdorff_distance">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.hausdorff_distance">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.hausdorff_distance">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.hausdorff_distance">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.hausdorff_distance">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.hausdorff_distance">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.hausdorff_distance">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.hausdorff_distance">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.imag">imag (BufferCapStyle attribute)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.imag">(BufferJoinStyle attribute)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.imag">(GeometryType attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.Polygon.html#shapely.Polygon.interiors">interiors (Polygon property)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.interpolate">interpolate() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.interpolate">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.interpolate">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.interpolate">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.interpolate">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.interpolate">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.interpolate">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.interpolate">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.interpolate">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.intersection">intersection() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.intersection.html#shapely.intersection">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.intersection">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.intersection">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.intersection">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.intersection">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.intersection">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.intersection">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.intersection">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.intersection">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.intersection_all.html#shapely.intersection_all">intersection_all() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.intersects">intersects() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.intersects.html#shapely.intersects">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.intersects">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.intersects">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.intersects">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.intersects">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.intersects">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.intersects">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.intersects">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.intersects">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.intersects_xy.html#shapely.intersects_xy">intersects_xy() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_ccw">is_ccw (LinearRing property)</a>
+
+      <ul>
+        <li><a href="manual.html#object.is_ccw">(object attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_ccw.html#shapely.is_ccw">is_ccw() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.is_closed">is_closed (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_closed">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.is_closed">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.is_closed">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.is_closed">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.is_closed">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.is_closed">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.is_closed">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_closed.html#shapely.is_closed">is_closed() (in module shapely)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.is_empty">is_empty (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_empty">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.is_empty">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.is_empty">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.is_empty">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.is_empty">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.is_empty">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.is_empty">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.is_empty">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_empty.html#shapely.is_empty">is_empty() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.is_geometry.html#shapely.is_geometry">is_geometry() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.is_integer">is_integer() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.is_integer">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.is_integer">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_missing.html#shapely.is_missing">is_missing() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.is_prepared.html#shapely.is_prepared">is_prepared() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.is_ring">is_ring (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_ring">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.is_ring">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.is_ring">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.is_ring">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.is_ring">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.is_ring">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.is_ring">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.is_ring">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_ring.html#shapely.is_ring">is_ring() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.is_simple">is_simple (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_simple">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.is_simple">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.is_simple">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.is_simple">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.is_simple">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.is_simple">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.is_simple">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.is_simple">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_simple.html#shapely.is_simple">is_simple() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.is_valid">is_valid (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.is_valid">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.is_valid">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.is_valid">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.is_valid">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.is_valid">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.is_valid">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.is_valid">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.is_valid">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.is_valid.html#shapely.is_valid">is_valid() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.is_valid_input.html#shapely.is_valid_input">is_valid_input() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.is_valid_reason.html#shapely.is_valid_reason">is_valid_reason() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.length">length (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.length">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.length">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.length">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.length">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.length">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.length">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.length">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.length">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.length.html#shapely.length">length() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.line_interpolate_point">line_interpolate_point() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.line_interpolate_point.html#shapely.line_interpolate_point">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.line_interpolate_point">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.line_interpolate_point">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.line_interpolate_point">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.line_interpolate_point">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.line_interpolate_point">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.line_interpolate_point">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.line_interpolate_point">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.line_locate_point">line_locate_point() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.line_locate_point.html#shapely.line_locate_point">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.line_locate_point">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.line_locate_point">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.line_locate_point">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.line_locate_point">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.line_locate_point">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.line_locate_point">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.line_locate_point">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.line_merge.html#shapely.line_merge">line_merge() (in module shapely)</a>
+</li>
+      <li><a href="manual.html#LinearRing">LinearRing (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.linearrings.html#shapely.linearrings">linearrings() (in module shapely)</a>
+</li>
+      <li><a href="manual.html#LineString">LineString (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.linestrings.html#shapely.linestrings">linestrings() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.Point.html#shapely.Point.m">m (Point property)</a>
+</li>
+      <li><a href="reference/shapely.make_valid.html#shapely.make_valid">make_valid() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.maximum_inscribed_circle.html#shapely.maximum_inscribed_circle">maximum_inscribed_circle() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.minimum_bounding_circle.html#shapely.minimum_bounding_circle">minimum_bounding_circle() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.minimum_bounding_radius.html#shapely.minimum_bounding_radius">minimum_bounding_radius() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.minimum_clearance">minimum_clearance (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.minimum_clearance">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.minimum_clearance">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.minimum_clearance">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.minimum_clearance">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.minimum_clearance">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.minimum_clearance">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.minimum_clearance">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.minimum_clearance">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.minimum_clearance.html#shapely.minimum_clearance">minimum_clearance() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.minimum_clearance_line.html#shapely.minimum_clearance_line">minimum_clearance_line() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.minimum_rotated_rectangle">minimum_rotated_rectangle (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.minimum_rotated_rectangle">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.minimum_rotated_rectangle">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.minimum_rotated_rectangle">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.minimum_rotated_rectangle">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.minimum_rotated_rectangle">(MultiPolygon property)</a>
+</li>
+        <li><a href="manual.html#object.minimum_rotated_rectangle">(object attribute)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.minimum_rotated_rectangle">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.minimum_rotated_rectangle">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.minimum_rotated_rectangle.html#shapely.minimum_rotated_rectangle">minimum_rotated_rectangle() (in module shapely)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="testing.html#module-shapely.testing">shapely.testing</a>
+</li>
+      </ul></li>
+      <li><a href="manual.html#MultiLineString">MultiLineString (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.multilinestrings.html#shapely.multilinestrings">multilinestrings() (in module shapely)</a>
+</li>
+      <li><a href="manual.html#MultiPoint">MultiPoint (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.multipoints.html#shapely.multipoints">multipoints() (in module shapely)</a>
+</li>
+      <li><a href="manual.html#MultiPolygon">MultiPolygon (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.multipolygons.html#shapely.multipolygons">multipolygons() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="strtree.html#shapely.STRtree.nearest">nearest() (STRtree method)</a>
+</li>
+      <li><a href="reference/shapely.node.html#shapely.node">node() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.normalize">normalize() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.normalize.html#shapely.normalize">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.normalize">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.normalize">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.normalize">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.normalize">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.normalize">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.normalize">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.normalize">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.numerator">numerator (BufferCapStyle attribute)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.numerator">(BufferJoinStyle attribute)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.numerator">(GeometryType attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.offset_curve.html#shapely.offset_curve">offset_curve() (in module shapely)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.offset_curve">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.offset_curve">(LineString method)</a>
+</li>
+        <li><a href="manual.html#object.offset_curve">(object method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.orient_polygons.html#shapely.orient_polygons">orient_polygons() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.oriented_envelope">oriented_envelope (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.oriented_envelope">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.oriented_envelope">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.oriented_envelope">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.oriented_envelope">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.oriented_envelope">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.oriented_envelope">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.oriented_envelope">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.oriented_envelope.html#shapely.oriented_envelope">oriented_envelope() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.overlaps">overlaps() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.overlaps.html#shapely.overlaps">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.overlaps">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.overlaps">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.overlaps">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.overlaps">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.overlaps">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.overlaps">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.overlaps">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.overlaps">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.parallel_offset">parallel_offset() (LinearRing method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.parallel_offset">(LineString method)</a>
+</li>
+        <li><a href="manual.html#object.parallel_offset">(object method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.plotting.patch_from_polygon.html#shapely.plotting.patch_from_polygon">patch_from_polygon() (in module shapely.plotting)</a>
+</li>
+      <li><a href="reference/shapely.plotting.plot_line.html#shapely.plotting.plot_line">plot_line() (in module shapely.plotting)</a>
+</li>
+      <li><a href="reference/shapely.plotting.plot_points.html#shapely.plotting.plot_points">plot_points() (in module shapely.plotting)</a>
+</li>
+      <li><a href="reference/shapely.plotting.plot_polygon.html#shapely.plotting.plot_polygon">plot_polygon() (in module shapely.plotting)</a>
+</li>
+      <li><a href="manual.html#Point">Point (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.Point.html#shapely.Point">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.point_on_surface">point_on_surface() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.point_on_surface.html#shapely.point_on_surface">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.point_on_surface">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.point_on_surface">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.point_on_surface">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.point_on_surface">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.point_on_surface">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.point_on_surface">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.point_on_surface">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.points.html#shapely.points">points() (in module shapely)</a>
+</li>
+      <li><a href="manual.html#Polygon">Polygon (built-in class)</a>
+
+      <ul>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon">(class in shapely)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.polygonize.html#shapely.polygonize">polygonize() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.polygonize_full.html#shapely.polygonize_full">polygonize_full() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.polygons.html#shapely.polygons">polygons() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.prepare.html#shapely.prepare">prepare() (in module shapely)</a>
+</li>
+      <li>
+    prepared.prep()
+
+      <ul>
+        <li><a href="manual.html#prepared.prep">built-in function</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.project">project() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.project">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.project">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.project">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.project">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.project">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.project">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.project">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.project">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="strtree.html#shapely.STRtree.query">query() (STRtree method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="strtree.html#shapely.STRtree.query_nearest">query_nearest() (STRtree method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.real">real (BufferCapStyle attribute)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.real">(BufferJoinStyle attribute)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.real">(GeometryType attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.relate">relate() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.relate.html#shapely.relate">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.relate">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.relate">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.relate">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.relate">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.relate">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.relate">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.relate">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.relate">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.relate_pattern">relate_pattern() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.relate_pattern.html#shapely.relate_pattern">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.relate_pattern">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.relate_pattern">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.relate_pattern">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.relate_pattern">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.relate_pattern">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.relate_pattern">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.relate_pattern">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.relate_pattern">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.remove_repeated_points.html#shapely.remove_repeated_points">remove_repeated_points() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.representative_point">representative_point() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.representative_point">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.representative_point">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.representative_point">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.representative_point">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.representative_point">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.representative_point">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.representative_point">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.representative_point">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.reverse">reverse() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.reverse.html#shapely.reverse">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.reverse">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.reverse">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.reverse">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.reverse">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.reverse">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.reverse">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.reverse">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.segmentize">segmentize() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.segmentize.html#shapely.segmentize">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.segmentize">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.segmentize">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.segmentize">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.segmentize">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.segmentize">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.segmentize">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.segmentize">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.set_coordinates.html#shapely.set_coordinates">set_coordinates() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.set_precision.html#shapely.set_precision">set_precision() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.set_srid.html#shapely.set_srid">set_srid() (in module shapely)</a>
+</li>
+      <li>
+    shapely.affinity.affine_transform()
+
+      <ul>
+        <li><a href="manual.html#shapely.affinity.affine_transform">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.affinity.rotate()
+
+      <ul>
+        <li><a href="manual.html#shapely.affinity.rotate">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.affinity.scale()
+
+      <ul>
+        <li><a href="manual.html#shapely.affinity.scale">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.affinity.skew()
+
+      <ul>
+        <li><a href="manual.html#shapely.affinity.skew">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.affinity.translate()
+
+      <ul>
+        <li><a href="manual.html#shapely.affinity.translate">built-in function</a>
+</li>
+      </ul></li>
+      <li><a href="manual.html#shapely.BufferCapStyle">shapely.BufferCapStyle (built-in variable)</a>
+</li>
+      <li><a href="manual.html#shapely.BufferJoinStyle">shapely.BufferJoinStyle (built-in variable)</a>
+</li>
+      <li>
+    shapely.clip_by_rect()
+
+      <ul>
+        <li><a href="manual.html#shapely.clip_by_rect">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.delaunay_triangles()
+
+      <ul>
+        <li><a href="manual.html#shapely.delaunay_triangles">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.geometry.box()
+
+      <ul>
+        <li><a href="manual.html#shapely.geometry.box">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.geometry.mapping()
+
+      <ul>
+        <li><a href="manual.html#shapely.geometry.mapping">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.geometry.polygon.orient()
+
+      <ul>
+        <li><a href="manual.html#shapely.geometry.polygon.orient">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.geometry.shape()
+
+      <ul>
+        <li><a href="manual.html#shapely.geometry.shape">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.line_merge()
+
+      <ul>
+        <li><a href="manual.html#shapely.line_merge">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.ops.polylabel()
+
+      <ul>
+        <li><a href="manual.html#shapely.ops.polylabel">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.ops.split()
+
+      <ul>
+        <li><a href="manual.html#shapely.ops.split">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.ops.substring()
+
+      <ul>
+        <li><a href="manual.html#shapely.ops.substring">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.ops.transform()
+
+      <ul>
+        <li><a href="manual.html#shapely.ops.transform">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.polygonize()
+
+      <ul>
+        <li><a href="manual.html#shapely.polygonize">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.polygonize_full()
+
+      <ul>
+        <li><a href="manual.html#shapely.polygonize_full">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.shared_paths()
+
+      <ul>
+        <li><a href="manual.html#shapely.shared_paths">built-in function</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    shapely.shortest_line()
+
+      <ul>
+        <li><a href="manual.html#shapely.shortest_line">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.snap()
+
+      <ul>
+        <li><a href="manual.html#shapely.snap">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.testing
+
+      <ul>
+        <li><a href="testing.html#module-shapely.testing">module</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.unary_union()
+
+      <ul>
+        <li><a href="manual.html#shapely.unary_union">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.voronoi_polygons()
+
+      <ul>
+        <li><a href="manual.html#shapely.voronoi_polygons">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.wkb.dumps()
+
+      <ul>
+        <li><a href="manual.html#shapely.wkb.dumps">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.wkb.loads()
+
+      <ul>
+        <li><a href="manual.html#shapely.wkb.loads">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.wkt.dumps()
+
+      <ul>
+        <li><a href="manual.html#shapely.wkt.dumps">built-in function</a>
+</li>
+      </ul></li>
+      <li>
+    shapely.wkt.loads()
+
+      <ul>
+        <li><a href="manual.html#shapely.wkt.loads">built-in function</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.shared_paths.html#shapely.shared_paths">shared_paths() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.shortest_line.html#shapely.shortest_line">shortest_line() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.simplify">simplify() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.simplify.html#shapely.simplify">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.simplify">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.simplify">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.simplify">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.simplify">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.simplify">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.simplify">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.simplify">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.simplify">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.snap.html#shapely.snap">snap() (in module shapely)</a>
+</li>
+      <li><a href="strtree.html#shapely.STRtree">STRtree (class in shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.svg">svg() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.svg">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.svg">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.svg">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.svg">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.svg">(MultiPolygon method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.svg">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.svg">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.symmetric_difference">symmetric_difference() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.symmetric_difference.html#shapely.symmetric_difference">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.symmetric_difference">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.symmetric_difference">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.symmetric_difference">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.symmetric_difference">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.symmetric_difference">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.symmetric_difference">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.symmetric_difference">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.symmetric_difference">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.symmetric_difference_all.html#shapely.symmetric_difference_all">symmetric_difference_all() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.BufferCapStyle.html#shapely.BufferCapStyle.to_bytes">to_bytes() (BufferCapStyle method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.BufferJoinStyle.html#shapely.BufferJoinStyle.to_bytes">(BufferJoinStyle method)</a>
+</li>
+        <li><a href="reference/shapely.GeometryType.html#shapely.GeometryType.to_bytes">(GeometryType method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.to_geojson.html#shapely.to_geojson">to_geojson() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.to_ragged_array.html#shapely.to_ragged_array">to_ragged_array() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.to_wkb.html#shapely.to_wkb">to_wkb() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.to_wkt.html#shapely.to_wkt">to_wkt() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.total_bounds.html#shapely.total_bounds">total_bounds() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.touches">touches() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.touches.html#shapely.touches">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.touches">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.touches">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.touches">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.touches">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.touches">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.touches">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.touches">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.touches">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.transform.html#shapely.transform">transform() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.type">type (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.type">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.type">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.type">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.type">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.type">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.type">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.type">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.unary_union.html#shapely.unary_union">unary_union() (in module shapely)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.union">union() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.union.html#shapely.union">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.union">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.union">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.union">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.union">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.union">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.union">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.union">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.union">(Polygon method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.union_all.html#shapely.union_all">union_all() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    validation.make_valid()
+
+      <ul>
+        <li><a href="manual.html#validation.make_valid">built-in function</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.voronoi_polygons.html#shapely.voronoi_polygons">voronoi_polygons() (in module shapely)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.within">within() (GeometryCollection method)</a>
+
+      <ul>
+        <li><a href="reference/shapely.within.html#shapely.within">(in module shapely)</a>
+</li>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.within">(LinearRing method)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.within">(LineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.within">(MultiLineString method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.within">(MultiPoint method)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.within">(MultiPolygon method)</a>
+</li>
+        <li><a href="manual.html#object.within">(object method)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.within">(Point method)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.within">(Polygon method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.wkb">wkb (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.wkb">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.wkb">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.wkb">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.wkb">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.wkb">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.wkb">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.wkb">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.wkb_hex">wkb_hex (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.wkb_hex">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.wkb_hex">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.wkb_hex">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.wkb_hex">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.wkb_hex">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.wkb_hex">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.wkb_hex">(Polygon property)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.wkt">wkt (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.wkt">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.wkt">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.wkt">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.wkt">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.wkt">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.wkt">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.wkt">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.Point.html#shapely.Point.x">x (Point property)</a>
+</li>
+      <li><a href="reference/shapely.GeometryCollection.html#shapely.GeometryCollection.xy">xy (GeometryCollection property)</a>
+
+      <ul>
+        <li><a href="reference/shapely.LinearRing.html#shapely.LinearRing.xy">(LinearRing property)</a>
+</li>
+        <li><a href="reference/shapely.LineString.html#shapely.LineString.xy">(LineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiLineString.html#shapely.MultiLineString.xy">(MultiLineString property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPoint.html#shapely.MultiPoint.xy">(MultiPoint property)</a>
+</li>
+        <li><a href="reference/shapely.MultiPolygon.html#shapely.MultiPolygon.xy">(MultiPolygon property)</a>
+</li>
+        <li><a href="reference/shapely.Point.html#shapely.Point.xy">(Point property)</a>
+</li>
+        <li><a href="reference/shapely.Polygon.html#shapely.Polygon.xy">(Polygon property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.Point.html#shapely.Point.y">y (Point property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/shapely.Point.html#shapely.Point.z">z (Point property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2011-2025, Sean Gillies and Shapely contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from shapely.readthedocs.io/en/latest/genindex.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:11:36 GMT -->
+</html>

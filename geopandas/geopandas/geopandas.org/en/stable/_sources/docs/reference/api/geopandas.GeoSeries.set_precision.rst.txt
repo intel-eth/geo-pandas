@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.set\_precision
+==================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.set_precision

@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.add\_distance
+===============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.add_distance

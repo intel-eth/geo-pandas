@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.add\_acceleration
+===================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.add_acceleration

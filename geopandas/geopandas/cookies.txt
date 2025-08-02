@@ -1,0 +1,5 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.geopandas.org	TRUE	/	FALSE	1999999999	_cfuvid	f06XAd607XLd8PilPQ3y_CrsTdf4gSPykTEddrUAotU-1754154391001-0.0.1.1-604800000
+geopandas.org	TRUE	/	FALSE	1999999999	SameSite	None
+

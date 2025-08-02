@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.add\_angular\_difference
+==========================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.add_angular_difference

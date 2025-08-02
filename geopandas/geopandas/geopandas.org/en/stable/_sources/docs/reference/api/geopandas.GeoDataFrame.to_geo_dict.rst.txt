@@ -1,0 +1,6 @@
+﻿geopandas.GeoDataFrame.to\_geo\_dict
+====================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoDataFrame.to_geo_dict

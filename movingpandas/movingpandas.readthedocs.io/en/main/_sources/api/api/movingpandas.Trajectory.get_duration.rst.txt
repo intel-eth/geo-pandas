@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_duration
+=====================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_duration

@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.shortest\_line
+==================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.shortest_line

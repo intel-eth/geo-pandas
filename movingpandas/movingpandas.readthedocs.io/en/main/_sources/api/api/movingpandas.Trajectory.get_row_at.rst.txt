@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_row\_at
+====================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_row_at

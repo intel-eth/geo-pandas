@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  
+<!-- Mirrored from shapely.readthedocs.io/en/latest/migration.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:30 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Migrating to Shapely 1.8 / 2.0 &#8212; Shapely 2.1.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrape6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-themee6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.mine6c2.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygmentsa032.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme1dc9.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.mine6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options94a7.js?v=891ff365"></script>
+    <script src="_static/doctoolsb5e9.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight7f57.js?v=dc90522c"></script>
+    <script src="_static/scripts/sphinx-book-themede7c.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'migration';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Migrating from PyGEOS" href="migration_pygeos.html" />
+    <link rel="prev" title="The Shapely User Manual" href="manual.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="shapely" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/migration.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://shapely.readthedocs.io/en/latest/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Shapely 2.1.1 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="manual.html">User Manual</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Migrating to Shapely 1.8 / 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration_pygeos.html">Migrating from PyGEOS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="release.html">Release notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="release/2.x.html">Version 2.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release/1.x.html">Version 1.x</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Geometry properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creation.html">Geometry creation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Input/Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="predicates.html">Predicates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set_operations.html">Set operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constructive.html">Constructive operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear.html">Linestring operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coverage.html">Coverage operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Coordinate operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strtree.html">STRtree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/migration.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Migrating to Shapely 1.8 / 2.0</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-objects-will-become-immutable">Geometry objects will become immutable</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-custom-attributes">Setting custom attributes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-part-geometries-will-no-longer-be-sequences-length-iterable-indexable">Multi-part geometries will no longer be “sequences” (length, iterable, indexable)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interoperability-with-numpy-and-the-array-interface">Interoperability with NumPy and the array interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conversion-of-the-coordinates-to-numpy-arrays">Conversion of the coordinates to (NumPy) arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays-of-geometry-objects">Creating NumPy arrays of geometry objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consistent-creation-of-empty-geometries">Consistent creation of empty geometries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-deprecated-functionality">Other deprecated functionality</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="migrating-to-shapely-1-8-2-0">
+<span id="migration"></span><h1>Migrating to Shapely 1.8 / 2.0<a class="headerlink" href="#migrating-to-shapely-1-8-2-0" title="Link to this heading">#</a></h1>
+<p>Shapely 1.8.0 is a transitional version introducing several warnings in
+transition to 2.0.0.</p>
+<p>Shapely 2.0.0 was a major release with a refactor of the internals with
+considerable performance improvements (based on the developments in the
+<a class="reference external" href="https://github.com/pygeos/pygeos">PyGEOS</a> package), along with several
+breaking changes.</p>
+<p>This guide gives an overview of the most important changes with details
+on what will change in 2.0.0, how we warn for this in 1.8.0, and how
+you can update your code to be future-proof.</p>
+<p>For more background, see
+<a class="reference external" href="https://github.com/shapely/shapely-rfc/pull/1">RFC 1: Roadmap for Shapely 2.0</a>.</p>
+<section id="geometry-objects-will-become-immutable">
+<h2>Geometry objects will become immutable<a class="headerlink" href="#geometry-objects-will-become-immutable" title="Link to this heading">#</a></h2>
+<p>Geometry objects will become immutable in version 2.0.0.</p>
+<p>In Shapely 1.x, some of the geometry classes are mutable, meaning that you
+can change their coordinates in-place. Illustrative code:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">LINESTRING (0 0, 2 2)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">LINESTRING (0 0, 10 0, 10 10)</span>
+</pre></div>
+</div>
+<p>In Shapely 1.8, this will start raising a warning:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
+<span class="go">ShapelyDeprecationWarning: Setting the &#39;coords&#39; to mutate a Geometry</span>
+<span class="go">in place is deprecated, and will not be possible any more in Shapely 2.0</span>
+</pre></div>
+</div>
+<p>and starting with version 2.0.0, all geometry objects will become immutable.
+As a consequence, they will also become hashable and therefore usable as, for
+example, dictionary keys.</p>
+<p><strong>How do I update my code?</strong> There is no direct alternative for mutating the
+coordinates of an existing geometry, except for creating a new geometry
+object with the new coordinates.</p>
+<section id="setting-custom-attributes">
+<h3>Setting custom attributes<a class="headerlink" href="#setting-custom-attributes" title="Link to this heading">#</a></h3>
+<p>Another consequence of the geometry objects becoming immutable is that
+assigning custom attributes, which previously worked, will no longer be
+possible.</p>
+<p>Previously, custom attributes could have ben added:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my_geometry&quot;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">name</span>
+<span class="go">&#39;my_geometry&#39;</span>
+</pre></div>
+</div>
+<p>In Shapely 1.8, this will raise a warning, and will raise an
+AttributeError in Shapely 2.0.</p>
+<p><strong>How do I update my code?</strong> There is no direct alternative for adding custom
+attributes to geometry objects. You can use other Python data structures such
+as (GeoJSON-like) dictionaries or GeoPandas’ GeoDataFrames to store attributes
+alongside geometry features.</p>
+</section>
+</section>
+<section id="multi-part-geometries-will-no-longer-be-sequences-length-iterable-indexable">
+<h2>Multi-part geometries will no longer be “sequences” (length, iterable, indexable)<a class="headerlink" href="#multi-part-geometries-will-no-longer-be-sequences-length-iterable-indexable" title="Link to this heading">#</a></h2>
+<p>In Shapely 1.x, multi-part geometries (MultiPoint, MultiLineString,
+MultiPolygon and GeometryCollection) implement a part of the “sequence”
+python interface (making them list-like). This means you can iterate through
+the object to get the parts, index into the object to get a specific part,
+and ask for the number of parts with the <code class="docutils literal notranslate"><span class="pre">len()</span></code> method.</p>
+<p>Some examples of this with Shapely 1.x:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span><span class="p">,</span> <span class="n">MultiPoint</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mp</span> <span class="o">=</span> <span class="n">MultiPoint</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mp</span><span class="p">)</span>
+<span class="go">MULTIPOINT (1 1, 2 2, 3 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">mp</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+<span class="go">POINT (1 1)</span>
+<span class="go">POINT (2 2)</span>
+<span class="go">POINT (3 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mp</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">POINT (2 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">mp</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">mp</span><span class="p">)</span>
+<span class="go">[&lt;shapely.geometry.point.Point at 0x7f2e0912bf10&gt;,</span>
+<span class="go"> &lt;shapely.geometry.point.Point at 0x7f2e09fed820&gt;,</span>
+<span class="go"> &lt;shapely.geometry.point.Point at 0x7f2e09fed4c0&gt;]</span>
+</pre></div>
+</div>
+<p>Starting with Shapely 1.8, all the examples above will start raising a
+deprecation warning. For example:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">mp</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+<span class="go">ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated</span>
+<span class="go">and will be removed in Shapely 2.0. Use the `geoms` property to access the</span>
+<span class="go">constituent parts of a multi-part geometry.</span>
+<span class="go">POINT (1 1)</span>
+<span class="go">POINT (2 2)</span>
+<span class="go">POINT (3 3)</span>
+</pre></div>
+</div>
+<p>In Shapely 2.0, all those examples will raise an error.</p>
+<p><strong>How do I update my code?</strong> To access the geometry parts of a multi-part
+geometry, you can use the <code class="docutils literal notranslate"><span class="pre">.geoms</span></code> attribute, as the warning indicates.</p>
+<p>The examples above can be updated to:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">mp</span><span class="o">.</span><span class="n">geoms</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+<span class="go">POINT (1 1)</span>
+<span class="go">POINT (2 2)</span>
+<span class="go">POINT (3 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">geoms</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">POINT (2 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">geoms</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">geoms</span><span class="p">)</span>
+<span class="go">[&lt;shapely.geometry.point.Point at 0x7f2e0912bf10&gt;,</span>
+<span class="go"> &lt;shapely.geometry.point.Point at 0x7f2e09fed820&gt;,</span>
+<span class="go"> &lt;shapely.geometry.point.Point at 0x7f2e09fed4c0&gt;]</span>
+</pre></div>
+</div>
+<p>The single-part geometries (Point, LineString, Polygon) already didn’t
+support those features, and for those classes there is no change in behaviour
+for this aspect.</p>
+</section>
+<section id="interoperability-with-numpy-and-the-array-interface">
+<h2>Interoperability with NumPy and the array interface<a class="headerlink" href="#interoperability-with-numpy-and-the-array-interface" title="Link to this heading">#</a></h2>
+<section id="conversion-of-the-coordinates-to-numpy-arrays">
+<h3>Conversion of the coordinates to (NumPy) arrays<a class="headerlink" href="#conversion-of-the-coordinates-to-numpy-arrays" title="Link to this heading">#</a></h3>
+<p>Shapely provides an array interface to have easy access to the coordinates as,
+for example, NumPy arrays (<a class="reference internal" href="manual.html#array-interface"><span class="std std-ref">manual section</span></a>).</p>
+<p>A small example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">array([[0., 0.],</span>
+<span class="go">       [1., 1.],</span>
+<span class="go">       [2., 2.]])</span>
+</pre></div>
+</div>
+<p>In addition, there are also the explicit <code class="docutils literal notranslate"><span class="pre">array_interface()</span></code> method and
+<code class="docutils literal notranslate"><span class="pre">ctypes</span></code> attribute to get access to the coordinates as array data:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">ctypes</span>
+<span class="go">&lt;shapely.geometry.linestring.c_double_Array_6 at 0x7f75261eb740&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">array_interface</span><span class="p">()</span>
+<span class="go">{&#39;version&#39;: 3,</span>
+<span class="go"> &#39;typestr&#39;: &#39;&lt;f8&#39;,</span>
+<span class="go"> &#39;data&#39;: &lt;shapely.geometry.linestring.c_double_Array_6 at 0x7f752664ae40&gt;,</span>
+<span class="go"> &#39;shape&#39;: (3, 2)}</span>
+</pre></div>
+</div>
+<p>This functionality is available for Point, LineString, LinearRing and
+MultiPoint.</p>
+<p>For more robust interoperability with NumPy, this array interface will be
+removed from those geometry classes, and limited to the <code class="docutils literal notranslate"><span class="pre">coords</span></code>.</p>
+<p>Starting with Shapely 1.8, converting a geometry object to a NumPy array
+directly will start raising a warning:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="go">ShapelyDeprecationWarning: The array interface is deprecated and will no longer</span>
+<span class="go">work in Shapely 2.0. Convert the &#39;.coords&#39; to a NumPy array instead.</span>
+<span class="go">array([[0., 0.],</span>
+<span class="go">       [1., 1.],</span>
+<span class="go">       [2., 2.]])</span>
+</pre></div>
+</div>
+<p><strong>How do I update my code?</strong> To convert a geometry to a NumPy array, you can
+convert the <code class="docutils literal notranslate"><span class="pre">.coords</span></code> attribute instead:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">&lt;shapely.coords.CoordinateSequence at 0x7f2e09e88d60&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">array([[0., 0.],</span>
+<span class="go">       [1., 1.],</span>
+<span class="go">       [2., 2.]])</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">array_interface()</span></code> method and <code class="docutils literal notranslate"><span class="pre">ctypes</span></code> attribute will be removed in
+Shapely 2.0, but since Shapely will start requiring NumPy as a dependency,
+you can use NumPy or its array interface directly. Check the NumPy docs on
+the <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.ctypes.html#numpy.ndarray.ctypes" title="(in NumPy v2.3)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ctypes</span></code></a> attribute
+or the <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.interface.html#arrays-interface" title="(in NumPy v2.3)"><span class="xref std std-ref">array interface</span></a> for more details.</p>
+</section>
+<section id="creating-numpy-arrays-of-geometry-objects">
+<h3>Creating NumPy arrays of geometry objects<a class="headerlink" href="#creating-numpy-arrays-of-geometry-objects" title="Link to this heading">#</a></h3>
+<p>Shapely geometry objects can be stored in NumPy arrays using the <code class="docutils literal notranslate"><span class="pre">object</span></code>
+dtype. In general, one could create such an array from a list of geometries
+as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">arr</span>
+<span class="go">array([&lt;shapely.geometry.point.Point object at 0x7fb798407cd0&gt;,</span>
+<span class="go">       &lt;shapely.geometry.point.Point object at 0x7fb7982831c0&gt;,</span>
+<span class="go">       &lt;shapely.geometry.point.Point object at 0x7fb798283b80&gt;],</span>
+<span class="go">      dtype=object)</span>
+</pre></div>
+</div>
+<p>The above works for point geometries, but because in Shapely 1.x, some
+geometry types are sequence-like (see above), NumPy can try to “unpack” them
+when creating an array. Therefore, for more robust creation of a NumPy array
+from a list of geometries, it’s generally recommended to this in a two-step
+way (first creating an empty array and then filling it):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">geoms</span> <span class="o">=</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">geoms</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;object&quot;</span><span class="p">)</span>
+<span class="n">arr</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">geoms</span>
+</pre></div>
+</div>
+<p>This code snippet results in the same array as the example above, and works
+for all geometry types and Shapely/NumPy versions.</p>
+<p>However, starting with Shapely 1.8, the above code will show deprecation
+warnings that cannot be avoided (depending on the geometry type, NumPy tries
+to access the array interface of the objects or check if an object is
+iterable or has a length, and those operations are all deprecated now. The
+end result is still correct, but the warnings appear nonetheless).
+Specifically in this case, it is fine to ignore those warnings (and the only
+way to make them go away):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShapelyDeprecationWarning</span>
+
+<span class="n">geoms</span> <span class="o">=</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">geoms</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;object&quot;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">ShapelyDeprecationWarning</span><span class="p">)</span>
+    <span class="n">arr</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">geoms</span>
+</pre></div>
+</div>
+<p>In Shapely 2.0, the geometry objects will no longer be sequence like and
+those deprecation warnings will be removed (and thus the <code class="docutils literal notranslate"><span class="pre">filterwarnings</span></code>
+will no longer be necessary), and creation of NumPy arrays will generally be
+more robust.</p>
+<p>If you maintain code that depends on Shapely, and you want to have it work
+with multiple versions of Shapely, the above code snippet provides a context
+manager that can be copied into your project:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shapely</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">packaging</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>  <span class="c1"># https://packaging.pypa.io/</span>
+
+<span class="n">SHAPELY_GE_20</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">shapely</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">version</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">&quot;2.0a1&quot;</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShapelyDeprecationWarning</span> <span class="k">as</span> <span class="n">shapely_warning</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">shapely_warning</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">if</span> <span class="n">shapely_warning</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">SHAPELY_GE_20</span><span class="p">:</span>
+    <span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ignore_shapely2_warnings</span><span class="p">():</span>
+        <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">shapely_warning</span><span class="p">)</span>
+            <span class="k">yield</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ignore_shapely2_warnings</span><span class="p">():</span>
+        <span class="k">yield</span>
+</pre></div>
+</div>
+<p>This can then be used when creating NumPy arrays (be careful to <em>only</em> use it
+for this specific purpose, and not generally suppress those warnings):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">geoms</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">geoms</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;object&quot;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">ignore_shapely2_warnings</span><span class="p">():</span>
+    <span class="n">arr</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">geoms</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="consistent-creation-of-empty-geometries">
+<h2>Consistent creation of empty geometries<a class="headerlink" href="#consistent-creation-of-empty-geometries" title="Link to this heading">#</a></h2>
+<p>Shapely 1.x is inconsistent in creating empty geometries between various
+creation methods. A small example for an empty Polygon geometry:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="go"># Using an empty constructor results in a GeometryCollection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g1</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">g1</span><span class="p">)</span>
+<span class="go">&lt;class &#39;shapely.geometry.polygon.Polygon&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g1</span><span class="o">.</span><span class="n">wkt</span>
+<span class="go">GEOMETRYCOLLECTION EMPTY</span>
+
+<span class="go"># Converting from WKT gives a correct empty polygon</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">wkt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g2</span> <span class="o">=</span> <span class="n">wkt</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="s2">&quot;POLYGON EMPTY&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">g2</span><span class="p">)</span>
+<span class="go">&lt;class &#39;shapely.geometry.polygon.Polygon&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g2</span><span class="o">.</span><span class="n">wkt</span>
+<span class="go">&#39;POLYGON EMPTY&#39;</span>
+</pre></div>
+</div>
+<p>Shapely 1.8 does not yet change this inconsistent behaviour, but starting
+with Shapely 2.0, the different methods will always consistently give an
+empty geometry object of the correct type, instead of using an empty
+GeometryCollection as “generic” empty geometry object.</p>
+<p><strong>How do I update my code?</strong> Those cases that will change don’t raise a
+warning, but you will need to update your code if you rely on the fact that
+empty geometry objects are of the GeometryCollection type. Use the
+<code class="docutils literal notranslate"><span class="pre">.is_empty</span></code> attribute for robustly checking if a geometry object is an
+empty geometry.</p>
+<p>In addition, the WKB serialization methods will start supporting empty
+Points (using <code class="docutils literal notranslate"><span class="pre">&quot;POINT</span> <span class="pre">(NaN</span> <span class="pre">NaN)&quot;</span></code> to represent an empty point).</p>
+</section>
+<section id="other-deprecated-functionality">
+<h2>Other deprecated functionality<a class="headerlink" href="#other-deprecated-functionality" title="Link to this heading">#</a></h2>
+<p>There are some other various functions and methods deprecated in Shapely 1.8
+as well:</p>
+<ul class="simple">
+<li><p>The adapters to create geometry-like proxy objects with coordinates stored
+outside Shapely geometries are deprecated and will be removed in Shapely
+2.0 (e.g. created using <code class="docutils literal notranslate"><span class="pre">asShape()</span></code>). They have little to no benefit
+compared to the normal geometry classes, as thus you can convert to your
+data to a normal geometry object instead. Use the <code class="docutils literal notranslate"><span class="pre">shape()</span></code> function
+instead to convert a GeoJSON-like dict to a Shapely geometry.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">empty()</span></code> method on a geometry object is deprecated.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">shapely.ops.cascaded_union</span></code> function is deprecated. Use
+<code class="docutils literal notranslate"><span class="pre">shapely.ops.unary_union</span></code> instead, which internally already uses a cascaded
+union operation for better performance.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="manual.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The Shapely User Manual</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="migration_pygeos.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Migrating from PyGEOS</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-objects-will-become-immutable">Geometry objects will become immutable</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-custom-attributes">Setting custom attributes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-part-geometries-will-no-longer-be-sequences-length-iterable-indexable">Multi-part geometries will no longer be “sequences” (length, iterable, indexable)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interoperability-with-numpy-and-the-array-interface">Interoperability with NumPy and the array interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conversion-of-the-coordinates-to-numpy-arrays">Conversion of the coordinates to (NumPy) arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays-of-geometry-objects">Creating NumPy arrays of geometry objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consistent-creation-of-empty-geometries">Consistent creation of empty geometries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-deprecated-functionality">Other deprecated functionality</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2011-2025, Sean Gillies and Shapely contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrape6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-themee6c2.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from shapely.readthedocs.io/en/latest/migration.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:30 GMT -->
+</html>

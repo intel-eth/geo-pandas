@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.is\_valid
+=================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.is_valid

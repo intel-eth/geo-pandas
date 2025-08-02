@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.interpolate
+===============================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.interpolate

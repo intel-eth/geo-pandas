@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.force\_2d
+=============================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.force_2d

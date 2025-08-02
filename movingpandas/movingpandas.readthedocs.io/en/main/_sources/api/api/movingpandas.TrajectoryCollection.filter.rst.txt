@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.filter
+========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.filter

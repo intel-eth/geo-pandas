@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.clip
+============================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.clip

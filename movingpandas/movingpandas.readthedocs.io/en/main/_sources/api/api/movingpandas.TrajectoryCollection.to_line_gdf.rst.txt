@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.to\_line\_gdf
+===============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.to_line_gdf

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_linestring\_between
+================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_linestring_between

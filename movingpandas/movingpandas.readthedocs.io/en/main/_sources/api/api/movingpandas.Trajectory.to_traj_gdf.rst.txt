@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.to\_traj\_gdf
+=====================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.to_traj_gdf

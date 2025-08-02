@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_angular\_difference\_col
+=====================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_angular_difference_col

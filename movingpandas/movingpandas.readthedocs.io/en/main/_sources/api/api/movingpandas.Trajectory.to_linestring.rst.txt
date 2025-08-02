@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.to\_linestring
+======================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.to_linestring

@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.get\_locations\_at
+====================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.get_locations_at

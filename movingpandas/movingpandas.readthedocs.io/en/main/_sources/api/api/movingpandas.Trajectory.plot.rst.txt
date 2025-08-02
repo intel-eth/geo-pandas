@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.plot
+============================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.plot

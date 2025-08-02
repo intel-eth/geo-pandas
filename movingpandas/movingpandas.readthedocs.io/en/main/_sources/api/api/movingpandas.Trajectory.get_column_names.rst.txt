@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_column\_names
+==========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_column_names

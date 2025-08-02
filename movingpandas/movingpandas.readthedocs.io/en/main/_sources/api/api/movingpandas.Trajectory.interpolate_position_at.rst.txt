@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.interpolate\_position\_at
+=================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.interpolate_position_at

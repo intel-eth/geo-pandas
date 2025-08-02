@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.hausdorff\_distance
+===========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.hausdorff_distance

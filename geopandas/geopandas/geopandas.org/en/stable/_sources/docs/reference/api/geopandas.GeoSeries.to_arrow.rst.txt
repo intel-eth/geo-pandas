@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.to\_arrow
+=============================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.to_arrow

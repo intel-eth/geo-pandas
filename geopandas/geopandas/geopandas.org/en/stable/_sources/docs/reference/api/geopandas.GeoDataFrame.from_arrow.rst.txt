@@ -1,0 +1,6 @@
+﻿geopandas.GeoDataFrame.from\_arrow
+==================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoDataFrame.from_arrow

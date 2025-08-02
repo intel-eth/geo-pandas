@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.minimum\_bounding\_radius
+=============================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.minimum_bounding_radius

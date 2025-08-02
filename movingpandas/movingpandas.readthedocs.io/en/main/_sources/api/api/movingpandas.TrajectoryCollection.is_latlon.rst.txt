@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.is\_latlon
+============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.is_latlon

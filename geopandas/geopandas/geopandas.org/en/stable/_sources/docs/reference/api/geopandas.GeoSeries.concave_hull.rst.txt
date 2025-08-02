@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.concave\_hull
+=================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.concave_hull

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_crs
+================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_crs

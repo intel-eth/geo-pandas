@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_distance\_col
+==========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_distance_col

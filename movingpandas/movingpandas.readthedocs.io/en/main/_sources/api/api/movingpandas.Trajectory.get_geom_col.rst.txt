@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_geom\_col
+======================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_geom_col

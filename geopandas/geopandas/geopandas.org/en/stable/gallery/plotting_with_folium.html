@@ -1,0 +1,3717 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  
+<!-- Mirrored from geopandas.org/en/stable/gallery/plotting_with_folium.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:06:33 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Plotting with Folium &#8212; GeoPandas 1.1.1+0.ge9b58ce.dirty documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="https://geopandas.org/en/stable/_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="https://geopandas.org/en/stable/_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="https://geopandas.org/en/stable/_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="https://geopandas.org/en/stable/_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="https://geopandas.org/en/stable/_static/custom.css?v=165729ea" />
+    <link rel="stylesheet" type="text/css" href="https://geopandas.org/en/stable/_static/sg_gallery.css?v=d2d258e8" />
+    <link rel="stylesheet" type="text/css" href="https://geopandas.org/en/stable/_static/nbsphinx-code-cells.css?v=2aa19091" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="https://geopandas.org/en/stable/_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="https://geopandas.org/en/stable/_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="https://geopandas.org/en/stable/_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="https://geopandas.org/en/stable/_static/documentation_options.js?v=299b0fb7"></script>
+    <script src="https://geopandas.org/en/stable/_static/doctools.js?v=9bcbadda"></script>
+    <script src="https://geopandas.org/en/stable/_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="https://geopandas.org/en/stable/_static/toggleprompt.js?v=5801b3bb"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/plotting_with_folium';</script>
+    <link rel="canonical" href="https://geopandas.org/en/stable/gallery/plotting_with_folium.html" />
+    <link rel="icon" href="https://geopandas.org/en/stable/_static/favicon.png"/>
+    <link rel="author" title="About these documents" href="https://geopandas.org/en/stable/about.html" />
+    <link rel="index" title="Index" href="https://geopandas.org/en/stable/genindex.html" />
+    <link rel="search" title="Search" href="https://geopandas.org/en/stable/search.html" />
+    <link rel="next" title="Plotting polygons with Folium" href="https://geopandas.org/en/stable/gallery/polygon_plotting_with_folium.html" />
+    <link rel="prev" title="Adding a background map to plots" href="https://geopandas.org/en/stable/gallery/plotting_basemap_background.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.1" />
+  <script async type="text/javascript" src="https://geopandas.org/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="geopandas" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/gallery/plotting_with_folium.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="https://geopandas.org/en/stable/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="https://geopandas.org/en/stable/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="https://geopandas.org/en/stable/_static/geopandas_logo_web.svg" class="logo__image only-light" alt="GeoPandas 1.1.1+0.ge9b58ce.dirty documentation - Home"/>
+    <img src="https://geopandas.org/en/stable/_static/geopandas_logo_web.svg" class="logo__image only-dark pst-js-only" alt="GeoPandas 1.1.1+0.ge9b58ce.dirty documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/docs.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/community.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/geopandas/geopandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-xl fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/docs.html">
+    Documentation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="https://geopandas.org/en/stable/community.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/geopandas/geopandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-xl fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="https://geopandas.org/en/stable/getting_started/install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://geopandas.org/en/stable/getting_started/introduction.html">Introduction to GeoPandas</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/index.html">Examples Gallery</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/cartopy_convert.html">Plotting with CartoPy and GeoPandas</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/choro_legends.html">Choro legends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/choropleths.html">Choropleth classification schemes from PySAL for use with GeoPandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/create_geopandas_from_pandas.html">Creating a GeoDataFrame from a DataFrame with coordinates</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/geopandas_rasterio_sample.html">Using GeoPandas with Rasterio to sample point data</a></li>
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/inset_map.html">Adding Inset Maps to a Matplotlib Plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/matplotlib_scalebar.html">Adding Scale Bars and North Arrows to a Matplotlib Plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/overlays.html">Overlays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/pandas_accessor.html">Using GeoPandas via the pandas “geo” accessor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/plot_clip.html">Clip Vector Data with GeoPandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/plotting_basemap_background.html">Adding a background map to plots</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Plotting with Folium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/polygon_plotting_with_folium.html">Plotting polygons with Folium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://geopandas.org/en/stable/gallery/spatial_joins.html">Spatial Joins</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="https://geopandas.org/en/stable/index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="https://geopandas.org/en/stable/getting_started.html" class="nav-link">Getting Started</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="https://geopandas.org/en/stable/gallery/index.html" class="nav-link">Examples Gallery</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plotting with Folium</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">This page was generated from <a class="reference external" href="https://github.com/geopandas/geopandas/blob/main/doc/source/gallery/plotting_with_folium.ipynb">gallery/plotting_with_folium.ipynb</a>.</div>
+<div class="line">Interactive online version: <span class="raw-html"><a href="https://mybinder.org/v2/gh/geopandas/geopandas/main?urlpath=lab/tree/doc/source/gallery/plotting_with_folium.ipynb"><img alt="Binder badge" src="https://mybinder.org/badge_logo.svg" style="vertical-align:text-bottom"></a></span></div>
+</div>
+</div>
+<section id="Plotting-with-Folium">
+<h1>Plotting with Folium<a class="headerlink" href="#Plotting-with-Folium" title="Link to this heading">#</a></h1>
+<p><strong>What is Folium?</strong></p>
+<p><a class="reference external" href="https://python-visualization.github.io/folium/">Folium</a> builds on the data wrangling strengths of the Python ecosystem and the mapping strengths of the leaflet.js library. This allows you to manipulate your data in Geopandas and visualize it on a Leaflet map via Folium.</p>
+<p>In this example, we will first use Geopandas to load the geometries (volcano point data), and then create the Folium map with markers representing the different types of volcanoes.</p>
+<section id="Load-geometries">
+<h2>Load geometries<a class="headerlink" href="#Load-geometries" title="Link to this heading">#</a></h2>
+<p>This example uses a freely available <a class="reference external" href="https://www.kaggle.com/texasdave/volcano-eruptions">volcano dataset</a>. We will be reading the csv file using pandas, and then convert the pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> to a Geopandas <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import Libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">folium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">geodatasets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;volcano_data_2010.csv&quot;</span><span class="p">)</span>
+
+<span class="c1"># Keep only relevant columns</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">(</span><span class="s2">&quot;Year&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;Country&quot;</span><span class="p">,</span> <span class="s2">&quot;Latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Longitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Type&quot;</span><span class="p">)]</span>
+<span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 63 entries, 0 to 62
+Data columns (total 6 columns):
+ #   Column     Non-Null Count  Dtype
+---  ------     --------------  -----
+ 0   Year       63 non-null     int64
+ 1   Name       63 non-null     object
+ 2   Country    63 non-null     object
+ 3   Latitude   63 non-null     float64
+ 4   Longitude  63 non-null     float64
+ 5   Type       63 non-null     object
+dtypes: float64(2), int64(1), object(3)
+memory usage: 3.1+ KB
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create point geometries</span>
+<span class="n">geometry</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">Longitude</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">Latitude</span><span class="p">)</span>
+<span class="n">geo_df</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[[</span><span class="s2">&quot;Year&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;Country&quot;</span><span class="p">,</span> <span class="s2">&quot;Latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Longitude&quot;</span><span class="p">,</span> <span class="s2">&quot;Type&quot;</span><span class="p">]],</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span>
+<span class="p">)</span>
+
+<span class="n">geo_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Year</th>
+      <th>Name</th>
+      <th>Country</th>
+      <th>Latitude</th>
+      <th>Longitude</th>
+      <th>Type</th>
+      <th>geometry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2010</td>
+      <td>Tungurahua</td>
+      <td>Ecuador</td>
+      <td>-1.467</td>
+      <td>-78.442</td>
+      <td>Stratovolcano</td>
+      <td>POINT (-78.442 -1.467)</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2010</td>
+      <td>Eyjafjallajokull</td>
+      <td>Iceland</td>
+      <td>63.630</td>
+      <td>-19.620</td>
+      <td>Stratovolcano</td>
+      <td>POINT (-19.62 63.63)</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2010</td>
+      <td>Pacaya</td>
+      <td>Guatemala</td>
+      <td>14.381</td>
+      <td>-90.601</td>
+      <td>Complex volcano</td>
+      <td>POINT (-90.601 14.381)</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2010</td>
+      <td>Sarigan</td>
+      <td>United States</td>
+      <td>16.708</td>
+      <td>145.780</td>
+      <td>Stratovolcano</td>
+      <td>POINT (145.78 16.708)</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2010</td>
+      <td>Karangetang [Api Siau]</td>
+      <td>Indonesia</td>
+      <td>2.780</td>
+      <td>125.480</td>
+      <td>Stratovolcano</td>
+      <td>POINT (125.48 2.78)</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">world</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geodatasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;naturalearth.land&quot;</span><span class="p">))</span>
+<span class="n">df</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([&#39;Stratovolcano&#39;, &#39;Complex volcano&#39;, &#39;Shield volcano&#39;,
+       &#39;Subglacial volcano&#39;, &#39;Lava dome&#39;, &#39;Caldera&#39;], dtype=object)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;grey&quot;</span><span class="p">)</span>
+<span class="n">geo_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="s2">&quot;Type&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Volcanoes&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0.5, 1.0, &#39;Volcanoes&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/gallery_plotting_with_folium_6_1.png" src="https://geopandas.org/en/stable/_images/gallery_plotting_with_folium_6_1.png" />
+</div>
+</div>
+</section>
+<section id="Create-Folium-map">
+<h2>Create Folium map<a class="headerlink" href="#Create-Folium-map" title="Link to this heading">#</a></h2>
+<p>Folium has a number of built-in tilesets from OpenStreetMap, Mapbox, and CartoDB. For example:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># CartoDB Positron</span>
+<span class="nb">map</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mf">13.406</span><span class="p">,</span> <span class="mf">80.110</span><span class="p">],</span> <span class="n">tiles</span><span class="o">=</span><span class="s2">&quot;CartoDB Positron&quot;</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="nb">map</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_2031ebc654b254aa98c80fef2e74df0e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+
+&lt;/head&gt;
+&lt;body&gt;
+
+
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_2031ebc654b254aa98c80fef2e74df0e&quot; &gt;&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;script&gt;
+
+
+            var map_2031ebc654b254aa98c80fef2e74df0e = L.map(
+                &quot;map_2031ebc654b254aa98c80fef2e74df0e&quot;,
+                {
+                    center: [13.406, 80.11],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 9,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_4af98a9963f5b63bd222f483b0298c41 = L.tileLayer(
+                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 20,
+  &quot;maxNativeZoom&quot;: 20,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=https://geopandas.org/"https://www.openstreetmap.org/copyright/"/u003eOpenStreetMap/u003c/a/u003e contributors \u0026copy; \u003ca href=https://geopandas.org/"https://carto.com/attributions/"/u003eCARTO/u003c/a/u003e",
+  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+
+
+            tile_layer_4af98a9963f5b63bd222f483b0298c41.addTo(map_2031ebc654b254aa98c80fef2e74df0e);
+
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># OpenStreetMap</span>
+<span class="nb">map</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mf">13.406</span><span class="p">,</span> <span class="mf">80.110</span><span class="p">],</span> <span class="n">tiles</span><span class="o">=</span><span class="s2">&quot;OpenStreetMap&quot;</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="nb">map</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_b178c68d6932cd24fdc148811ab551e7 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+
+&lt;/head&gt;
+&lt;body&gt;
+
+
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_b178c68d6932cd24fdc148811ab551e7&quot; &gt;&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;script&gt;
+
+
+            var map_b178c68d6932cd24fdc148811ab551e7 = L.map(
+                &quot;map_b178c68d6932cd24fdc148811ab551e7&quot;,
+                {
+                    center: [13.406, 80.11],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 9,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_9d098a56557d22ad841cc1e10288170c = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=https://geopandas.org/"https://www.openstreetmap.org/copyright/"/u003eOpenStreetMap/u003c/a/u003e contributors&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+
+
+            tile_layer_9d098a56557d22ad841cc1e10288170c.addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+</div>
+<section id="Add-markers">
+<h3>Add markers<a class="headerlink" href="#Add-markers" title="Link to this heading">#</a></h3>
+<p>To represent the different types of volcanoes, you can create Folium markers and add them to your map.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a geometry list from the GeoDataFrame</span>
+<span class="n">geo_df_list</span> <span class="o">=</span> <span class="p">[[</span><span class="n">point</span><span class="o">.</span><span class="n">xy</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">point</span><span class="o">.</span><span class="n">xy</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">geometry</span><span class="p">]</span>
+
+<span class="c1"># Iterate through list and add a marker for each volcano, color-coded by its type.</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">coordinates</span> <span class="ow">in</span> <span class="n">geo_df_list</span><span class="p">:</span>
+    <span class="c1"># assign a color marker for the type of volcano, Strato being the most common</span>
+    <span class="k">if</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">Type</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Stratovolcano&quot;</span><span class="p">:</span>
+        <span class="n">type_color</span> <span class="o">=</span> <span class="s2">&quot;green&quot;</span>
+    <span class="k">elif</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">Type</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Complex volcano&quot;</span><span class="p">:</span>
+        <span class="n">type_color</span> <span class="o">=</span> <span class="s2">&quot;blue&quot;</span>
+    <span class="k">elif</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">Type</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Shield volcano&quot;</span><span class="p">:</span>
+        <span class="n">type_color</span> <span class="o">=</span> <span class="s2">&quot;orange&quot;</span>
+    <span class="k">elif</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">Type</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Lava dome&quot;</span><span class="p">:</span>
+        <span class="n">type_color</span> <span class="o">=</span> <span class="s2">&quot;pink&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">type_color</span> <span class="o">=</span> <span class="s2">&quot;purple&quot;</span>
+
+    <span class="c1"># Place the markers with the popup labels and data</span>
+    <span class="nb">map</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span>
+        <span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span>
+            <span class="n">location</span><span class="o">=</span><span class="n">coordinates</span><span class="p">,</span>
+            <span class="n">popup</span><span class="o">=</span><span class="s2">&quot;Year: &quot;</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">geo_df</span><span class="o">.</span><span class="n">Year</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">&quot;&lt;br&gt;&quot;</span>
+            <span class="o">+</span> <span class="s2">&quot;Name: &quot;</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">geo_df</span><span class="o">.</span><span class="n">Name</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">&quot;&lt;br&gt;&quot;</span>
+            <span class="o">+</span> <span class="s2">&quot;Country: &quot;</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">geo_df</span><span class="o">.</span><span class="n">Country</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">&quot;&lt;br&gt;&quot;</span>
+            <span class="o">+</span> <span class="s2">&quot;Type: &quot;</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">geo_df</span><span class="o">.</span><span class="n">Type</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">&quot;&lt;br&gt;&quot;</span>
+            <span class="o">+</span> <span class="s2">&quot;Coordinates: &quot;</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">geo_df_list</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+            <span class="n">icon</span><span class="o">=</span><span class="n">folium</span><span class="o">.</span><span class="n">Icon</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">type_color</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">map</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_b178c68d6932cd24fdc148811ab551e7 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+
+&lt;/head&gt;
+&lt;body&gt;
+
+
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_b178c68d6932cd24fdc148811ab551e7&quot; &gt;&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;script&gt;
+
+
+            var map_b178c68d6932cd24fdc148811ab551e7 = L.map(
+                &quot;map_b178c68d6932cd24fdc148811ab551e7&quot;,
+                {
+                    center: [13.406, 80.11],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 9,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_9d098a56557d22ad841cc1e10288170c = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=https://geopandas.org/"https://www.openstreetmap.org/copyright/"/u003eOpenStreetMap/u003c/a/u003e contributors&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+
+
+            tile_layer_9d098a56557d22ad841cc1e10288170c.addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            tile_layer_9d098a56557d22ad841cc1e10288170c.addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var marker_6ae444f1ff95d62201f74ad17e59cc7c = L.marker(
+                [-1.467, -78.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_d0690e6bc0e561e12f5c30ee662c49c8 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_637c4b07ea8baf7c2253de6cb5d91143 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_b1d2b45d27d56b54e73b37b7bc9e6537 = $(`&lt;div id=&quot;html_b1d2b45d27d56b54e73b37b7bc9e6537&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Tungurahua&lt;br&gt;Country: Ecuador&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-1.467, -78.442]&lt;/div&gt;`)[0];
+                popup_637c4b07ea8baf7c2253de6cb5d91143.setContent(html_b1d2b45d27d56b54e73b37b7bc9e6537);
+
+
+
+        marker_6ae444f1ff95d62201f74ad17e59cc7c.bindPopup(popup_637c4b07ea8baf7c2253de6cb5d91143)
+        ;
+
+
+
+
+                marker_6ae444f1ff95d62201f74ad17e59cc7c.setIcon(icon_d0690e6bc0e561e12f5c30ee662c49c8);
+
+
+            var marker_7cdba3b62ffa95ce1df9643e29310c40 = L.marker(
+                [63.63, -19.62],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_b706b24507288cea43c3b36a23a68685 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_1440c8444ce3594ace1ae3183e852bc1 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_5a023826b668744707d354b19ce1a6e0 = $(`&lt;div id=&quot;html_5a023826b668744707d354b19ce1a6e0&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Eyjafjallajokull&lt;br&gt;Country: Iceland&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [63.63, -19.62]&lt;/div&gt;`)[0];
+                popup_1440c8444ce3594ace1ae3183e852bc1.setContent(html_5a023826b668744707d354b19ce1a6e0);
+
+
+
+        marker_7cdba3b62ffa95ce1df9643e29310c40.bindPopup(popup_1440c8444ce3594ace1ae3183e852bc1)
+        ;
+
+
+
+
+                marker_7cdba3b62ffa95ce1df9643e29310c40.setIcon(icon_b706b24507288cea43c3b36a23a68685);
+
+
+            var marker_6a1ecea9f38ec264564daec2c38c4193 = L.marker(
+                [14.381, -90.601],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_8e92f3ff01e7492295c45817a7e34f91 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_bc16efae319e582052736ae3cc727c02 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_ba57993be1c48399bebe16ab7a4add89 = $(`&lt;div id=&quot;html_ba57993be1c48399bebe16ab7a4add89&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Pacaya&lt;br&gt;Country: Guatemala&lt;br&gt;Type: Complex volcano&lt;br&gt;Coordinates: [14.381, -90.601]&lt;/div&gt;`)[0];
+                popup_bc16efae319e582052736ae3cc727c02.setContent(html_ba57993be1c48399bebe16ab7a4add89);
+
+
+
+        marker_6a1ecea9f38ec264564daec2c38c4193.bindPopup(popup_bc16efae319e582052736ae3cc727c02)
+        ;
+
+
+
+
+                marker_6a1ecea9f38ec264564daec2c38c4193.setIcon(icon_8e92f3ff01e7492295c45817a7e34f91);
+
+
+            var marker_54cb049e74ab2396086f183998ae9376 = L.marker(
+                [16.708, 145.78],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f6e823dceba5040d39c87a8b387470ac = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_d7a549214ecfd2259663c0ce32ab683a = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_00a3b358078873d6b53b0a040392bdfb = $(`&lt;div id=&quot;html_00a3b358078873d6b53b0a040392bdfb&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Sarigan&lt;br&gt;Country: United States&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [16.708, 145.78]&lt;/div&gt;`)[0];
+                popup_d7a549214ecfd2259663c0ce32ab683a.setContent(html_00a3b358078873d6b53b0a040392bdfb);
+
+
+
+        marker_54cb049e74ab2396086f183998ae9376.bindPopup(popup_d7a549214ecfd2259663c0ce32ab683a)
+        ;
+
+
+
+
+                marker_54cb049e74ab2396086f183998ae9376.setIcon(icon_f6e823dceba5040d39c87a8b387470ac);
+
+
+            var marker_4aba1200485e4b717b84b420a48d0d27 = L.marker(
+                [2.78, 125.48],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_e47dfbf7e2defe837f4d44e5850a0d4b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0e2f42c58f2e3438e8d51175f5e86a85 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_e861e49fd3041dbb4d53f1851b95d363 = $(`&lt;div id=&quot;html_e861e49fd3041dbb4d53f1851b95d363&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Karangetang [Api Siau]&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [2.78, 125.48]&lt;/div&gt;`)[0];
+                popup_0e2f42c58f2e3438e8d51175f5e86a85.setContent(html_e861e49fd3041dbb4d53f1851b95d363);
+
+
+
+        marker_4aba1200485e4b717b84b420a48d0d27.bindPopup(popup_0e2f42c58f2e3438e8d51175f5e86a85)
+        ;
+
+
+
+
+                marker_4aba1200485e4b717b84b420a48d0d27.setIcon(icon_e47dfbf7e2defe837f4d44e5850a0d4b);
+
+
+            var marker_2b6c14b274247b189bdb59f74a1f5694 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_8987e79b5b444c12abf751e5224cf7e3 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0258c0463bdedc1091f313049e591044 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_87051258c3ce1b522b06458353aa17f7 = $(`&lt;div id=&quot;html_87051258c3ce1b522b06458353aa17f7&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_0258c0463bdedc1091f313049e591044.setContent(html_87051258c3ce1b522b06458353aa17f7);
+
+
+
+        marker_2b6c14b274247b189bdb59f74a1f5694.bindPopup(popup_0258c0463bdedc1091f313049e591044)
+        ;
+
+
+
+
+                marker_2b6c14b274247b189bdb59f74a1f5694.setIcon(icon_8987e79b5b444c12abf751e5224cf7e3);
+
+
+            var marker_d604cfb43f1da196884ba246feeec83e = L.marker(
+                [-7.542, 110.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_7f97babfcbb96c060e2727624492e07c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_7373e7fd58dffc29d92f2eacc2bbf9bc = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_ea987d855e13c5f3073093f7508b1a1e = $(`&lt;div id=&quot;html_ea987d855e13c5f3073093f7508b1a1e&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Merapi&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.542, 110.442]&lt;/div&gt;`)[0];
+                popup_7373e7fd58dffc29d92f2eacc2bbf9bc.setContent(html_ea987d855e13c5f3073093f7508b1a1e);
+
+
+
+        marker_d604cfb43f1da196884ba246feeec83e.bindPopup(popup_7373e7fd58dffc29d92f2eacc2bbf9bc)
+        ;
+
+
+
+
+                marker_d604cfb43f1da196884ba246feeec83e.setIcon(icon_7f97babfcbb96c060e2727624492e07c);
+
+
+            var marker_ed9e7ed1fbe506802f223bbd87c402c4 = L.marker(
+                [-1.467, -78.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_44912e485d24f866b6c92652886b2dd7 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_673b7ce1f316e1bc30ce818730aeb63f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_f7ae2c41017cbd5918ddd89f9807bf21 = $(`&lt;div id=&quot;html_f7ae2c41017cbd5918ddd89f9807bf21&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Tungurahua&lt;br&gt;Country: Ecuador&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-1.467, -78.442]&lt;/div&gt;`)[0];
+                popup_673b7ce1f316e1bc30ce818730aeb63f.setContent(html_f7ae2c41017cbd5918ddd89f9807bf21);
+
+
+
+        marker_ed9e7ed1fbe506802f223bbd87c402c4.bindPopup(popup_673b7ce1f316e1bc30ce818730aeb63f)
+        ;
+
+
+
+
+                marker_ed9e7ed1fbe506802f223bbd87c402c4.setIcon(icon_44912e485d24f866b6c92652886b2dd7);
+
+
+            var marker_fc2ce19ff73c26593bcd3d6935b5a067 = L.marker(
+                [-7.942, 112.95],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_1b4fcbf0ea728072365b7883d1211760 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_476aeb30daf8685df0ba89f6beeb1b03 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_34b8e71045855a42f75dce95e21da23f = $(`&lt;div id=&quot;html_34b8e71045855a42f75dce95e21da23f&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2010&lt;br&gt;Name: Tengger Caldera&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.942, 112.95]&lt;/div&gt;`)[0];
+                popup_476aeb30daf8685df0ba89f6beeb1b03.setContent(html_34b8e71045855a42f75dce95e21da23f);
+
+
+
+        marker_fc2ce19ff73c26593bcd3d6935b5a067.bindPopup(popup_476aeb30daf8685df0ba89f6beeb1b03)
+        ;
+
+
+
+
+                marker_fc2ce19ff73c26593bcd3d6935b5a067.setIcon(icon_1b4fcbf0ea728072365b7883d1211760);
+
+
+            var marker_68dafb91920e9d8b840290e08d92aafe = L.marker(
+                [-7.542, 110.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_bd6371548dd43fb7b2ddd22b5fc9e042 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_f69c2fe29109b868b3b866e1a2df86af = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_f6e0f5eaa83d9d1ce0adada5d5373a43 = $(`&lt;div id=&quot;html_f6e0f5eaa83d9d1ce0adada5d5373a43&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Merapi&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.542, 110.442]&lt;/div&gt;`)[0];
+                popup_f69c2fe29109b868b3b866e1a2df86af.setContent(html_f6e0f5eaa83d9d1ce0adada5d5373a43);
+
+
+
+        marker_68dafb91920e9d8b840290e08d92aafe.bindPopup(popup_f69c2fe29109b868b3b866e1a2df86af)
+        ;
+
+
+
+
+                marker_68dafb91920e9d8b840290e08d92aafe.setIcon(icon_bd6371548dd43fb7b2ddd22b5fc9e042);
+
+
+            var marker_3e468c2d7ba7fb5c340f41c0316206ca = L.marker(
+                [31.93, 130.87],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_7e39352dfc64761cc6a07da9d0b0fb6c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_f06a997134f6a20e4e4394195a209b3e = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_329f329d7a37671aa15adbcd9214cb66 = $(`&lt;div id=&quot;html_329f329d7a37671aa15adbcd9214cb66&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Kirishima&lt;br&gt;Country: Japan&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [31.93, 130.87]&lt;/div&gt;`)[0];
+                popup_f06a997134f6a20e4e4394195a209b3e.setContent(html_329f329d7a37671aa15adbcd9214cb66);
+
+
+
+        marker_3e468c2d7ba7fb5c340f41c0316206ca.bindPopup(popup_f06a997134f6a20e4e4394195a209b3e)
+        ;
+
+
+
+
+                marker_3e468c2d7ba7fb5c340f41c0316206ca.setIcon(icon_7e39352dfc64761cc6a07da9d0b0fb6c);
+
+
+            var marker_755b967c2d58acddf38015a8a6baafba = L.marker(
+                [12.77, 124.05],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_5389c319d5849481216ff4d29a9711f0 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_84241af578c31cfad28b59d20dd4ecf2 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_b327145e646ab005676ea0496fbc5c2f = $(`&lt;div id=&quot;html_b327145e646ab005676ea0496fbc5c2f&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Bulusan&lt;br&gt;Country: Philippines&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [12.77, 124.05]&lt;/div&gt;`)[0];
+                popup_84241af578c31cfad28b59d20dd4ecf2.setContent(html_b327145e646ab005676ea0496fbc5c2f);
+
+
+
+        marker_755b967c2d58acddf38015a8a6baafba.bindPopup(popup_84241af578c31cfad28b59d20dd4ecf2)
+        ;
+
+
+
+
+                marker_755b967c2d58acddf38015a8a6baafba.setIcon(icon_5389c319d5849481216ff4d29a9711f0);
+
+
+            var marker_991f5d0707bc07e9c1ed780da8826066 = L.marker(
+                [2.78, 125.48],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_94aecf465dbcbc8985d061be801563f2 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_8332f3d4d76f4890efb3203d60203217 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_ad9857224c5bbd93288f96d3886361af = $(`&lt;div id=&quot;html_ad9857224c5bbd93288f96d3886361af&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Karangetang [Api Siau]&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [2.78, 125.48]&lt;/div&gt;`)[0];
+                popup_8332f3d4d76f4890efb3203d60203217.setContent(html_ad9857224c5bbd93288f96d3886361af);
+
+
+
+        marker_991f5d0707bc07e9c1ed780da8826066.bindPopup(popup_8332f3d4d76f4890efb3203d60203217)
+        ;
+
+
+
+
+                marker_991f5d0707bc07e9c1ed780da8826066.setIcon(icon_94aecf465dbcbc8985d061be801563f2);
+
+
+            var marker_f2af89935b2447315ad22804c94dec27 = L.marker(
+                [-1.467, -78.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f104a6e7d513c1a96d24e83238d4905f = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_5ef579c10cee9ce5308c98de1efcb9e2 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_31c30266274d9d782d6d75e4500a2a47 = $(`&lt;div id=&quot;html_31c30266274d9d782d6d75e4500a2a47&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Tungurahua&lt;br&gt;Country: Ecuador&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-1.467, -78.442]&lt;/div&gt;`)[0];
+                popup_5ef579c10cee9ce5308c98de1efcb9e2.setContent(html_31c30266274d9d782d6d75e4500a2a47);
+
+
+
+        marker_f2af89935b2447315ad22804c94dec27.bindPopup(popup_5ef579c10cee9ce5308c98de1efcb9e2)
+        ;
+
+
+
+
+                marker_f2af89935b2447315ad22804c94dec27.setIcon(icon_f104a6e7d513c1a96d24e83238d4905f);
+
+
+            var marker_b49d5c2271264489261d252fcfd94867 = L.marker(
+                [-40.59, -72.117],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_523e26b07f93f5198a19e4ae1eb83d25 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0ed14694f14463aa38b8175f68ff8b76 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_0167ed6ff42e75546dcb4284d9d31304 = $(`&lt;div id=&quot;html_0167ed6ff42e75546dcb4284d9d31304&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Puyehue&lt;br&gt;Country: Chile&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-40.59, -72.117]&lt;/div&gt;`)[0];
+                popup_0ed14694f14463aa38b8175f68ff8b76.setContent(html_0167ed6ff42e75546dcb4284d9d31304);
+
+
+
+        marker_b49d5c2271264489261d252fcfd94867.bindPopup(popup_0ed14694f14463aa38b8175f68ff8b76)
+        ;
+
+
+
+
+                marker_b49d5c2271264489261d252fcfd94867.setIcon(icon_523e26b07f93f5198a19e4ae1eb83d25);
+
+
+            var marker_87bdf65d8ca4dec3cc897b274ab77e89 = L.marker(
+                [13.37, 41.7],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_6840628167c8dd6b75a0649ec0cb4d73 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_c8e9d78b9d165e2847d6426e33d8be15 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_8ce53b0034c9bd3e81872d15868d4b0d = $(`&lt;div id=&quot;html_8ce53b0034c9bd3e81872d15868d4b0d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Nabro&lt;br&gt;Country: Eritrea&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [13.37, 41.7]&lt;/div&gt;`)[0];
+                popup_c8e9d78b9d165e2847d6426e33d8be15.setContent(html_8ce53b0034c9bd3e81872d15868d4b0d);
+
+
+
+        marker_87bdf65d8ca4dec3cc897b274ab77e89.bindPopup(popup_c8e9d78b9d165e2847d6426e33d8be15)
+        ;
+
+
+
+
+                marker_87bdf65d8ca4dec3cc897b274ab77e89.setIcon(icon_6840628167c8dd6b75a0649ec0cb4d73);
+
+
+            var marker_78e9a80c137a624febdd91733b859570 = L.marker(
+                [63.63, -19.05],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_64b59de4906831935fa767dd15c9e2b0 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_21477322b9e34178d6093e87c46cfe6c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_196e34c024f47360ffff298458f69edc = $(`&lt;div id=&quot;html_196e34c024f47360ffff298458f69edc&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Katla&lt;br&gt;Country: Iceland&lt;br&gt;Type: Subglacial volcano&lt;br&gt;Coordinates: [63.63, -19.05]&lt;/div&gt;`)[0];
+                popup_21477322b9e34178d6093e87c46cfe6c.setContent(html_196e34c024f47360ffff298458f69edc);
+
+
+
+        marker_78e9a80c137a624febdd91733b859570.bindPopup(popup_21477322b9e34178d6093e87c46cfe6c)
+        ;
+
+
+
+
+                marker_78e9a80c137a624febdd91733b859570.setIcon(icon_64b59de4906831935fa767dd15c9e2b0);
+
+
+            var marker_cf9c94f5f3d15d87869a2e68964e8b54 = L.marker(
+                [1.358, 124.792],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_92e892d882b4ac6d99fc2b011d0590e5 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_242158ff5c0ffce2e2bf21d3a08c8c08 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_62c9abbeacdf9daca22a9966c1412f08 = $(`&lt;div id=&quot;html_62c9abbeacdf9daca22a9966c1412f08&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Lokon-Empung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [1.358, 124.792]&lt;/div&gt;`)[0];
+                popup_242158ff5c0ffce2e2bf21d3a08c8c08.setContent(html_62c9abbeacdf9daca22a9966c1412f08);
+
+
+
+        marker_cf9c94f5f3d15d87869a2e68964e8b54.bindPopup(popup_242158ff5c0ffce2e2bf21d3a08c8c08)
+        ;
+
+
+
+
+                marker_cf9c94f5f3d15d87869a2e68964e8b54.setIcon(icon_92e892d882b4ac6d99fc2b011d0590e5);
+
+
+            var marker_aea4ad431b2d31fd5d06de021b1df9a6 = L.marker(
+                [0.8, 127.325],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_e74a3e7cb1234ed36677dd21c8140281 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_03cfab125da8afd11de371db0f0bf6b6 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_7c944f2fe4a6db21e8b1583227bac845 = $(`&lt;div id=&quot;html_7c944f2fe4a6db21e8b1583227bac845&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2011&lt;br&gt;Name: Gamalama&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [0.8, 127.325]&lt;/div&gt;`)[0];
+                popup_03cfab125da8afd11de371db0f0bf6b6.setContent(html_7c944f2fe4a6db21e8b1583227bac845);
+
+
+
+        marker_aea4ad431b2d31fd5d06de021b1df9a6.bindPopup(popup_03cfab125da8afd11de371db0f0bf6b6)
+        ;
+
+
+
+
+                marker_aea4ad431b2d31fd5d06de021b1df9a6.setIcon(icon_e74a3e7cb1234ed36677dd21c8140281);
+
+
+            var marker_6715696a4d44e29bd8d15d3c5cb96057 = L.marker(
+                [19.425, -155.292],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_c6269310dc240580b83e0c7617d62074 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_5545bfe36d0632388dd5f65eaee5812f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_226610eba8cbf85eb4434fd37f61c4b7 = $(`&lt;div id=&quot;html_226610eba8cbf85eb4434fd37f61c4b7&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2012&lt;br&gt;Name: Kilauea&lt;br&gt;Country: United States&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [19.425, -155.292]&lt;/div&gt;`)[0];
+                popup_5545bfe36d0632388dd5f65eaee5812f.setContent(html_226610eba8cbf85eb4434fd37f61c4b7);
+
+
+
+        marker_6715696a4d44e29bd8d15d3c5cb96057.bindPopup(popup_5545bfe36d0632388dd5f65eaee5812f)
+        ;
+
+
+
+
+                marker_6715696a4d44e29bd8d15d3c5cb96057.setIcon(icon_c6269310dc240580b83e0c7617d62074);
+
+
+            var marker_5ed9d755141f3d4d284b8ad3843dd08a = L.marker(
+                [19.425, -155.292],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_c06f2a3f7c2356300de9330ce6b78efe = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_dbe66e3a25ab6d8ff071faffce9bd167 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_3376a8d17e5f5f61f2c4bcfaeb8fbbba = $(`&lt;div id=&quot;html_3376a8d17e5f5f61f2c4bcfaeb8fbbba&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2012&lt;br&gt;Name: Kilauea&lt;br&gt;Country: United States&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [19.425, -155.292]&lt;/div&gt;`)[0];
+                popup_dbe66e3a25ab6d8ff071faffce9bd167.setContent(html_3376a8d17e5f5f61f2c4bcfaeb8fbbba);
+
+
+
+        marker_5ed9d755141f3d4d284b8ad3843dd08a.bindPopup(popup_dbe66e3a25ab6d8ff071faffce9bd167)
+        ;
+
+
+
+
+                marker_5ed9d755141f3d4d284b8ad3843dd08a.setIcon(icon_c06f2a3f7c2356300de9330ce6b78efe);
+
+
+            var marker_67b18bbc87344f7f7700268a95086f28 = L.marker(
+                [55.83, 160.33],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_0f8ee8565beeaa5d4e1e7787d57b83a1 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_90d970a9c54f73d41fe758ec819a0cbd = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_7e5ccdf55edf52d1b81814c20118e9bc = $(`&lt;div id=&quot;html_7e5ccdf55edf52d1b81814c20118e9bc&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2012&lt;br&gt;Name: Tolbachik&lt;br&gt;Country: Russia&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [55.83, 160.33]&lt;/div&gt;`)[0];
+                popup_90d970a9c54f73d41fe758ec819a0cbd.setContent(html_7e5ccdf55edf52d1b81814c20118e9bc);
+
+
+
+        marker_67b18bbc87344f7f7700268a95086f28.bindPopup(popup_90d970a9c54f73d41fe758ec819a0cbd)
+        ;
+
+
+
+
+                marker_67b18bbc87344f7f7700268a95086f28.setIcon(icon_0f8ee8565beeaa5d4e1e7787d57b83a1);
+
+
+            var marker_2be582c9de85081bb582e19474fca9bf = L.marker(
+                [-7.542, 110.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_a17fb2312b128263e2074104412c3882 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_d54218f0316dccd830662e6f7647a5cc = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_78c0c4e6086d57ee79f51187143dcefc = $(`&lt;div id=&quot;html_78c0c4e6086d57ee79f51187143dcefc&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Merapi&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.542, 110.442]&lt;/div&gt;`)[0];
+                popup_d54218f0316dccd830662e6f7647a5cc.setContent(html_78c0c4e6086d57ee79f51187143dcefc);
+
+
+
+        marker_2be582c9de85081bb582e19474fca9bf.bindPopup(popup_d54218f0316dccd830662e6f7647a5cc)
+        ;
+
+
+
+
+                marker_2be582c9de85081bb582e19474fca9bf.setIcon(icon_a17fb2312b128263e2074104412c3882);
+
+
+            var marker_0cb175d39a91a3c4c3acaf993c2c2d40 = L.marker(
+                [-8.32, 121.708],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_57a0e3c79e0d565b6e64893ea8def09a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_5b11cef3d46a2d6eba4493f0cd0d84a6 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_026720ffee16ea8090fda635b9714769 = $(`&lt;div id=&quot;html_026720ffee16ea8090fda635b9714769&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Paluweh&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-8.32, 121.708]&lt;/div&gt;`)[0];
+                popup_5b11cef3d46a2d6eba4493f0cd0d84a6.setContent(html_026720ffee16ea8090fda635b9714769);
+
+
+
+        marker_0cb175d39a91a3c4c3acaf993c2c2d40.bindPopup(popup_5b11cef3d46a2d6eba4493f0cd0d84a6)
+        ;
+
+
+
+
+                marker_0cb175d39a91a3c4c3acaf993c2c2d40.setIcon(icon_57a0e3c79e0d565b6e64893ea8def09a);
+
+
+            var marker_0294bc846ed48a90d7d9eca032aea27d = L.marker(
+                [13.257, 123.685],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_8ddf5bb8acb509955d3f0e495c84e0b6 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_f87864a7c225024b38c13824cb2bdde7 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_7b6b320bc852a47d5a3b2d6cc9eb89e0 = $(`&lt;div id=&quot;html_7b6b320bc852a47d5a3b2d6cc9eb89e0&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Mayon&lt;br&gt;Country: Philippines&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [13.257, 123.685]&lt;/div&gt;`)[0];
+                popup_f87864a7c225024b38c13824cb2bdde7.setContent(html_7b6b320bc852a47d5a3b2d6cc9eb89e0);
+
+
+
+        marker_0294bc846ed48a90d7d9eca032aea27d.bindPopup(popup_f87864a7c225024b38c13824cb2bdde7)
+        ;
+
+
+
+
+                marker_0294bc846ed48a90d7d9eca032aea27d.setIcon(icon_8ddf5bb8acb509955d3f0e495c84e0b6);
+
+
+            var marker_851b01a890e3477ee900243b62e87a49 = L.marker(
+                [-8.32, 121.708],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f22f4816eb2c6d314c2c289e6efd6c8c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_e074ca31adb8c6a07ad0d89ce97a43c4 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_f84558161472a05d1083b4197db670c1 = $(`&lt;div id=&quot;html_f84558161472a05d1083b4197db670c1&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Paluweh&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-8.32, 121.708]&lt;/div&gt;`)[0];
+                popup_e074ca31adb8c6a07ad0d89ce97a43c4.setContent(html_f84558161472a05d1083b4197db670c1);
+
+
+
+        marker_851b01a890e3477ee900243b62e87a49.bindPopup(popup_e074ca31adb8c6a07ad0d89ce97a43c4)
+        ;
+
+
+
+
+                marker_851b01a890e3477ee900243b62e87a49.setIcon(icon_f22f4816eb2c6d314c2c289e6efd6c8c);
+
+
+            var marker_95718b76cb7c3d1d34549bc818ec8ca9 = L.marker(
+                [-16.355, -70.903],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f88af4d123533463f277d83647f7b942 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_8f3634fe9c7a4f3902b638422a0cf798 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_673590dd7ada9fc3d2ea0e03a7025357 = $(`&lt;div id=&quot;html_673590dd7ada9fc3d2ea0e03a7025357&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Ubinas&lt;br&gt;Country: Peru&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-16.355, -70.903]&lt;/div&gt;`)[0];
+                popup_8f3634fe9c7a4f3902b638422a0cf798.setContent(html_673590dd7ada9fc3d2ea0e03a7025357);
+
+
+
+        marker_95718b76cb7c3d1d34549bc818ec8ca9.bindPopup(popup_8f3634fe9c7a4f3902b638422a0cf798)
+        ;
+
+
+
+
+                marker_95718b76cb7c3d1d34549bc818ec8ca9.setIcon(icon_f88af4d123533463f277d83647f7b942);
+
+
+            var marker_63918d8f33a3b04b23e9b94f55c3b580 = L.marker(
+                [31.58, 130.67],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_ab360b4068893c8a716875a319a24e9f = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_78ea457027935714d98f8417b0218116 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_8c87789ccf3d6c0acb4e04c0aef989bf = $(`&lt;div id=&quot;html_8c87789ccf3d6c0acb4e04c0aef989bf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Sakura-jima&lt;br&gt;Country: Japan&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [31.58, 130.67]&lt;/div&gt;`)[0];
+                popup_78ea457027935714d98f8417b0218116.setContent(html_8c87789ccf3d6c0acb4e04c0aef989bf);
+
+
+
+        marker_63918d8f33a3b04b23e9b94f55c3b580.bindPopup(popup_78ea457027935714d98f8417b0218116)
+        ;
+
+
+
+
+                marker_63918d8f33a3b04b23e9b94f55c3b580.setIcon(icon_ab360b4068893c8a716875a319a24e9f);
+
+
+            var marker_c22e29402ba2bf591cb6e4134ba8575b = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_40001eeef1ca9d6297675e5dc72a2a48 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_80d64a35ec1fc30c7dfe8d55d3d25855 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_9b5672972132a9362948434781b7eade = $(`&lt;div id=&quot;html_9b5672972132a9362948434781b7eade&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_80d64a35ec1fc30c7dfe8d55d3d25855.setContent(html_9b5672972132a9362948434781b7eade);
+
+
+
+        marker_c22e29402ba2bf591cb6e4134ba8575b.bindPopup(popup_80d64a35ec1fc30c7dfe8d55d3d25855)
+        ;
+
+
+
+
+                marker_c22e29402ba2bf591cb6e4134ba8575b.setIcon(icon_40001eeef1ca9d6297675e5dc72a2a48);
+
+
+            var marker_ffeb816dd6c51910ba66700f09125a1a = L.marker(
+                [-38.12, 176.5],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_172c3c9bfdd06dafab0fa1edea71e146 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;pink&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_5cb44ac9c4ad513f19fe899f7e22f7d7 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_767a99a73be5040a9be122018e58d0bd = $(`&lt;div id=&quot;html_767a99a73be5040a9be122018e58d0bd&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2013&lt;br&gt;Name: Okataina&lt;br&gt;Country: New Zealand&lt;br&gt;Type: Lava dome&lt;br&gt;Coordinates: [-38.12, 176.5]&lt;/div&gt;`)[0];
+                popup_5cb44ac9c4ad513f19fe899f7e22f7d7.setContent(html_767a99a73be5040a9be122018e58d0bd);
+
+
+
+        marker_ffeb816dd6c51910ba66700f09125a1a.bindPopup(popup_5cb44ac9c4ad513f19fe899f7e22f7d7)
+        ;
+
+
+
+
+                marker_ffeb816dd6c51910ba66700f09125a1a.setIcon(icon_172c3c9bfdd06dafab0fa1edea71e146);
+
+
+            var marker_6f1fc04afbb4264e1afa17ffecdeb357 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_490e4eaaafcc08782bdab5c34c0aeb62 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_6ba364d0a035aab567cd360db1305a2f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_b596f3ee7695c5a1f980563a8954c9d5 = $(`&lt;div id=&quot;html_b596f3ee7695c5a1f980563a8954c9d5&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_6ba364d0a035aab567cd360db1305a2f.setContent(html_b596f3ee7695c5a1f980563a8954c9d5);
+
+
+
+        marker_6f1fc04afbb4264e1afa17ffecdeb357.bindPopup(popup_6ba364d0a035aab567cd360db1305a2f)
+        ;
+
+
+
+
+                marker_6f1fc04afbb4264e1afa17ffecdeb357.setIcon(icon_490e4eaaafcc08782bdab5c34c0aeb62);
+
+
+            var marker_307b4de0562207ec1a29369f5a47c0cd = L.marker(
+                [-7.93, 112.308],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_15ffdfdc3f6338c6892e726b8951db9a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0d3336cde1fc785b1d981a12427e123a = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_0e95cf5f758825ef1f29e4e38671404c = $(`&lt;div id=&quot;html_0e95cf5f758825ef1f29e4e38671404c&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: Kelut&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.93, 112.308]&lt;/div&gt;`)[0];
+                popup_0d3336cde1fc785b1d981a12427e123a.setContent(html_0e95cf5f758825ef1f29e4e38671404c);
+
+
+
+        marker_307b4de0562207ec1a29369f5a47c0cd.bindPopup(popup_0d3336cde1fc785b1d981a12427e123a)
+        ;
+
+
+
+
+                marker_307b4de0562207ec1a29369f5a47c0cd.setIcon(icon_15ffdfdc3f6338c6892e726b8951db9a);
+
+
+            var marker_eb85196d38f1e3c372cb7adcd1b320ae = L.marker(
+                [35.9, 137.48],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_9193f05cf4addc3e671d6a7bfa19a84d = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_cd8ca59094dc8fae559430cb7d199b3c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_86b196676d4222f57ca26fca59834460 = $(`&lt;div id=&quot;html_86b196676d4222f57ca26fca59834460&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: On-take&lt;br&gt;Country: Japan&lt;br&gt;Type: Complex volcano&lt;br&gt;Coordinates: [35.9, 137.48]&lt;/div&gt;`)[0];
+                popup_cd8ca59094dc8fae559430cb7d199b3c.setContent(html_86b196676d4222f57ca26fca59834460);
+
+
+
+        marker_eb85196d38f1e3c372cb7adcd1b320ae.bindPopup(popup_cd8ca59094dc8fae559430cb7d199b3c)
+        ;
+
+
+
+
+                marker_eb85196d38f1e3c372cb7adcd1b320ae.setIcon(icon_9193f05cf4addc3e671d6a7bfa19a84d);
+
+
+            var marker_23e0297b9fcbf489ddbc0f25dfdc4efd = L.marker(
+                [19.425, -155.292],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_3590931fe1380f9784b3fbf3d8f4c558 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_56fdd2b06e23a4027aabe5449f98ac46 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_922b8edaed6d98e3c1b4aad0c4a3127f = $(`&lt;div id=&quot;html_922b8edaed6d98e3c1b4aad0c4a3127f&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: Kilauea&lt;br&gt;Country: United States&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [19.425, -155.292]&lt;/div&gt;`)[0];
+                popup_56fdd2b06e23a4027aabe5449f98ac46.setContent(html_922b8edaed6d98e3c1b4aad0c4a3127f);
+
+
+
+        marker_23e0297b9fcbf489ddbc0f25dfdc4efd.bindPopup(popup_56fdd2b06e23a4027aabe5449f98ac46)
+        ;
+
+
+
+
+                marker_23e0297b9fcbf489ddbc0f25dfdc4efd.setIcon(icon_3590931fe1380f9784b3fbf3d8f4c558);
+
+
+            var marker_02de09326fd938041a244ba3c45572d7 = L.marker(
+                [14.95, -24.35],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_d85cd3120fbbe11ef76e6b1f74b9999b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_a5b2255e3d71bffa60d545ab6d085dda = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_1aac5b9ab451ad7e75b77f5add68f0c1 = $(`&lt;div id=&quot;html_1aac5b9ab451ad7e75b77f5add68f0c1&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: Fogo&lt;br&gt;Country: Cape Verde&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [14.95, -24.35]&lt;/div&gt;`)[0];
+                popup_a5b2255e3d71bffa60d545ab6d085dda.setContent(html_1aac5b9ab451ad7e75b77f5add68f0c1);
+
+
+
+        marker_02de09326fd938041a244ba3c45572d7.bindPopup(popup_a5b2255e3d71bffa60d545ab6d085dda)
+        ;
+
+
+
+
+                marker_02de09326fd938041a244ba3c45572d7.setIcon(icon_d85cd3120fbbe11ef76e6b1f74b9999b);
+
+
+            var marker_57c70890fdc3e7e749afefed741c4f0c = L.marker(
+                [0.8, 127.325],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_e1b57c114bf1f42d281ed0322f04ca35 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_d1afb7f34d74833e1c29072d965c5b78 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_a38a4cf04cce3d69105f7020baf59dd2 = $(`&lt;div id=&quot;html_a38a4cf04cce3d69105f7020baf59dd2&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2014&lt;br&gt;Name: Gamalama&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [0.8, 127.325]&lt;/div&gt;`)[0];
+                popup_d1afb7f34d74833e1c29072d965c5b78.setContent(html_a38a4cf04cce3d69105f7020baf59dd2);
+
+
+
+        marker_57c70890fdc3e7e749afefed741c4f0c.bindPopup(popup_d1afb7f34d74833e1c29072d965c5b78)
+        ;
+
+
+
+
+                marker_57c70890fdc3e7e749afefed741c4f0c.setIcon(icon_e1b57c114bf1f42d281ed0322f04ca35);
+
+
+            var marker_a9bf48fab40052ac55e327af6b8a8970 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_55e96297909957eb095ef5ef7e645533 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0b193456bcb2eb60945cb51472dc37b7 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_57018839fecce2c520a7a0e14d621fd8 = $(`&lt;div id=&quot;html_57018839fecce2c520a7a0e14d621fd8&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_0b193456bcb2eb60945cb51472dc37b7.setContent(html_57018839fecce2c520a7a0e14d621fd8);
+
+
+
+        marker_a9bf48fab40052ac55e327af6b8a8970.bindPopup(popup_0b193456bcb2eb60945cb51472dc37b7)
+        ;
+
+
+
+
+                marker_a9bf48fab40052ac55e327af6b8a8970.setIcon(icon_55e96297909957eb095ef5ef7e645533);
+
+
+            var marker_656668bbcfef4975d2c4cf793ce2d6a9 = L.marker(
+                [-41.326, -72.614],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_c4fc897b2ca1219a5b732e97d9004b40 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_a991d5500e313b67f7c5b6bfae1fc21e = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_dc9b2a7968f3e3944eb65e9daa7b709d = $(`&lt;div id=&quot;html_dc9b2a7968f3e3944eb65e9daa7b709d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Calbuco&lt;br&gt;Country: Chile&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-41.326, -72.614]&lt;/div&gt;`)[0];
+                popup_a991d5500e313b67f7c5b6bfae1fc21e.setContent(html_dc9b2a7968f3e3944eb65e9daa7b709d);
+
+
+
+        marker_656668bbcfef4975d2c4cf793ce2d6a9.bindPopup(popup_a991d5500e313b67f7c5b6bfae1fc21e)
+        ;
+
+
+
+
+                marker_656668bbcfef4975d2c4cf793ce2d6a9.setIcon(icon_c4fc897b2ca1219a5b732e97d9004b40);
+
+
+            var marker_0f1c3727f6b52b4743a7f9d8bfc4be91 = L.marker(
+                [2.78, 125.48],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_43f6cb47020b4ef8d6684d93d08ce8fe = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_e58582e814c1363895d3c9244c20a8d0 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_761bfe58676fe37967443a2d5da96b07 = $(`&lt;div id=&quot;html_761bfe58676fe37967443a2d5da96b07&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Karangetang [Api Siau]&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [2.78, 125.48]&lt;/div&gt;`)[0];
+                popup_e58582e814c1363895d3c9244c20a8d0.setContent(html_761bfe58676fe37967443a2d5da96b07);
+
+
+
+        marker_0f1c3727f6b52b4743a7f9d8bfc4be91.bindPopup(popup_e58582e814c1363895d3c9244c20a8d0)
+        ;
+
+
+
+
+                marker_0f1c3727f6b52b4743a7f9d8bfc4be91.setIcon(icon_43f6cb47020b4ef8d6684d93d08ce8fe);
+
+
+            var marker_174652378b9cd8f6e34f7db4b565bdb5 = L.marker(
+                [-4.1, 145.061],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_816447bd41b759b1339d19dc35d62a70 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_c921a7391febdea4b7ba99f7f6648637 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_4a8be3bef06b159e5f2f9783549bbabc = $(`&lt;div id=&quot;html_4a8be3bef06b159e5f2f9783549bbabc&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Manam&lt;br&gt;Country: Papua New Guinea&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-4.1, 145.061]&lt;/div&gt;`)[0];
+                popup_c921a7391febdea4b7ba99f7f6648637.setContent(html_4a8be3bef06b159e5f2f9783549bbabc);
+
+
+
+        marker_174652378b9cd8f6e34f7db4b565bdb5.bindPopup(popup_c921a7391febdea4b7ba99f7f6648637)
+        ;
+
+
+
+
+                marker_174652378b9cd8f6e34f7db4b565bdb5.setIcon(icon_816447bd41b759b1339d19dc35d62a70);
+
+
+            var marker_f77f927813aca87cf9d6ec4acb042a15 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_3cbef17af91edc12602b0ebdfa182021 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_d72c7a9213442ba7f9b9a043ab331035 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_cfe8cb54db65a682e4985886c353f18b = $(`&lt;div id=&quot;html_cfe8cb54db65a682e4985886c353f18b&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_d72c7a9213442ba7f9b9a043ab331035.setContent(html_cfe8cb54db65a682e4985886c353f18b);
+
+
+
+        marker_f77f927813aca87cf9d6ec4acb042a15.bindPopup(popup_d72c7a9213442ba7f9b9a043ab331035)
+        ;
+
+
+
+
+                marker_f77f927813aca87cf9d6ec4acb042a15.setIcon(icon_3cbef17af91edc12602b0ebdfa182021);
+
+
+            var marker_f8fac9d31c93ec3a010f015ae71cecb1 = L.marker(
+                [-38.12, 176.5],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_6b9b1e282f3087fc116f8e3c447d4bfa = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;pink&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_7d99626beeaf841325ba9edf6d1ff18f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_f160e65c97aca074798a13314f6bf3e3 = $(`&lt;div id=&quot;html_f160e65c97aca074798a13314f6bf3e3&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2015&lt;br&gt;Name: Okataina&lt;br&gt;Country: New Zealand&lt;br&gt;Type: Lava dome&lt;br&gt;Coordinates: [-38.12, 176.5]&lt;/div&gt;`)[0];
+                popup_7d99626beeaf841325ba9edf6d1ff18f.setContent(html_f160e65c97aca074798a13314f6bf3e3);
+
+
+
+        marker_f8fac9d31c93ec3a010f015ae71cecb1.bindPopup(popup_7d99626beeaf841325ba9edf6d1ff18f)
+        ;
+
+
+
+
+                marker_f8fac9d31c93ec3a010f015ae71cecb1.setIcon(icon_6b9b1e282f3087fc116f8e3c447d4bfa);
+
+
+            var marker_76d727f032a4ee019a0126752523433f = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_59963d95a36eebcdb7239e4411a572bd = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_9b92e6856e9995c6e9ed0b9269287abd = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_a59d7e4a3d06a4b16059e1c21b5080d3 = $(`&lt;div id=&quot;html_a59d7e4a3d06a4b16059e1c21b5080d3&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2016&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_9b92e6856e9995c6e9ed0b9269287abd.setContent(html_a59d7e4a3d06a4b16059e1c21b5080d3);
+
+
+
+        marker_76d727f032a4ee019a0126752523433f.bindPopup(popup_9b92e6856e9995c6e9ed0b9269287abd)
+        ;
+
+
+
+
+                marker_76d727f032a4ee019a0126752523433f.setIcon(icon_59963d95a36eebcdb7239e4411a572bd);
+
+
+            var marker_b27c4cdf1ba9ca6bea6c824e3fb282e4 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_a9df3de9e8ef454bbb3abcaa036ac229 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_1b2a01a0b24618944e4f0f0084c7c24c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_cfead4304535967e51a54967d0b00c60 = $(`&lt;div id=&quot;html_cfead4304535967e51a54967d0b00c60&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2016&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_1b2a01a0b24618944e4f0f0084c7c24c.setContent(html_cfead4304535967e51a54967d0b00c60);
+
+
+
+        marker_b27c4cdf1ba9ca6bea6c824e3fb282e4.bindPopup(popup_1b2a01a0b24618944e4f0f0084c7c24c)
+        ;
+
+
+
+
+                marker_b27c4cdf1ba9ca6bea6c824e3fb282e4.setIcon(icon_a9df3de9e8ef454bbb3abcaa036ac229);
+
+
+            var marker_a9d8f5f1c5b11e9a9fcd7d062a96afc7 = L.marker(
+                [44.43, -110.67],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_d5566f3c5f543d36c38cff2a2df417d1 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_261d9b6379675e0e192f384561f2be4d = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_bdbddd4efc9b672609520af682e8e3c5 = $(`&lt;div id=&quot;html_bdbddd4efc9b672609520af682e8e3c5&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2016&lt;br&gt;Name: Yellowstone&lt;br&gt;Country: United States&lt;br&gt;Type: Caldera&lt;br&gt;Coordinates: [44.43, -110.67]&lt;/div&gt;`)[0];
+                popup_261d9b6379675e0e192f384561f2be4d.setContent(html_bdbddd4efc9b672609520af682e8e3c5);
+
+
+
+        marker_a9d8f5f1c5b11e9a9fcd7d062a96afc7.bindPopup(popup_261d9b6379675e0e192f384561f2be4d)
+        ;
+
+
+
+
+                marker_a9d8f5f1c5b11e9a9fcd7d062a96afc7.setIcon(icon_d5566f3c5f543d36c38cff2a2df417d1);
+
+
+            var marker_9e69f15fd22d844079397c780cbc46fa = L.marker(
+                [-8.42, 116.47],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_3d1224e5936ceb87b92451d5458fb282 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_72c355b661147254a966613aa4a7f6a4 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_cbaa1cb47844f8aaf889398896a366d9 = $(`&lt;div id=&quot;html_cbaa1cb47844f8aaf889398896a366d9&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2016&lt;br&gt;Name: Rinjani&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-8.42, 116.47]&lt;/div&gt;`)[0];
+                popup_72c355b661147254a966613aa4a7f6a4.setContent(html_cbaa1cb47844f8aaf889398896a366d9);
+
+
+
+        marker_9e69f15fd22d844079397c780cbc46fa.bindPopup(popup_72c355b661147254a966613aa4a7f6a4)
+        ;
+
+
+
+
+                marker_9e69f15fd22d844079397c780cbc46fa.setIcon(icon_3d1224e5936ceb87b92451d5458fb282);
+
+
+            var marker_d35cc62b769c3796a61b675fedb2e148 = L.marker(
+                [32.88, 131.1],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_b5169c53abe23af0fc34b890df9ac57c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_80c83f39bc88669ccbc00ed79b57d7dd = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_e534b514f7a62d0ecaed84fd9d4798e5 = $(`&lt;div id=&quot;html_e534b514f7a62d0ecaed84fd9d4798e5&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2016&lt;br&gt;Name: Aso&lt;br&gt;Country: Japan&lt;br&gt;Type: Caldera&lt;br&gt;Coordinates: [32.88, 131.1]&lt;/div&gt;`)[0];
+                popup_80c83f39bc88669ccbc00ed79b57d7dd.setContent(html_e534b514f7a62d0ecaed84fd9d4798e5);
+
+
+
+        marker_d35cc62b769c3796a61b675fedb2e148.bindPopup(popup_80c83f39bc88669ccbc00ed79b57d7dd)
+        ;
+
+
+
+
+                marker_d35cc62b769c3796a61b675fedb2e148.setIcon(icon_b5169c53abe23af0fc34b890df9ac57c);
+
+
+            var marker_2e01a1d1ce24623e1c0df2a4f12a497a = L.marker(
+                [37.734, 15.004],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_0716694e72ea108a399c31bfaa15ee43 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_347d58dc0fdfa5dfa83e9dcc34c46352 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_24269c01f7551e4a15d9c615e98a9012 = $(`&lt;div id=&quot;html_24269c01f7551e4a15d9c615e98a9012&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Etna&lt;br&gt;Country: Italy&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [37.734, 15.004]&lt;/div&gt;`)[0];
+                popup_347d58dc0fdfa5dfa83e9dcc34c46352.setContent(html_24269c01f7551e4a15d9c615e98a9012);
+
+
+
+        marker_2e01a1d1ce24623e1c0df2a4f12a497a.bindPopup(popup_347d58dc0fdfa5dfa83e9dcc34c46352)
+        ;
+
+
+
+
+                marker_2e01a1d1ce24623e1c0df2a4f12a497a.setIcon(icon_0716694e72ea108a399c31bfaa15ee43);
+
+
+            var marker_a4adeac7ae1013c12e978a9ddd894c36 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_9fb7ac173fd9856041e26ed69256b31f = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_ce3b72d41e43b4aa844e5d5ae5b2bf3c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_d0f90d2ed52ef101bf20bc8b64278775 = $(`&lt;div id=&quot;html_d0f90d2ed52ef101bf20bc8b64278775&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_ce3b72d41e43b4aa844e5d5ae5b2bf3c.setContent(html_d0f90d2ed52ef101bf20bc8b64278775);
+
+
+
+        marker_a4adeac7ae1013c12e978a9ddd894c36.bindPopup(popup_ce3b72d41e43b4aa844e5d5ae5b2bf3c)
+        ;
+
+
+
+
+                marker_a4adeac7ae1013c12e978a9ddd894c36.setIcon(icon_9fb7ac173fd9856041e26ed69256b31f);
+
+
+            var marker_6d19868222d57f00213b1c69605b64dd = L.marker(
+                [14.473, -90.88],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_a20877c3546f8bb99cd93f091256fdd7 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0d13bcca3278e5d7275a50b953862ed2 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_55956717e5ab44787dd981b151bd835c = $(`&lt;div id=&quot;html_55956717e5ab44787dd981b151bd835c&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Fuego&lt;br&gt;Country: Guatemala&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [14.473, -90.88]&lt;/div&gt;`)[0];
+                popup_0d13bcca3278e5d7275a50b953862ed2.setContent(html_55956717e5ab44787dd981b151bd835c);
+
+
+
+        marker_6d19868222d57f00213b1c69605b64dd.bindPopup(popup_0d13bcca3278e5d7275a50b953862ed2)
+        ;
+
+
+
+
+                marker_6d19868222d57f00213b1c69605b64dd.setIcon(icon_a20877c3546f8bb99cd93f091256fdd7);
+
+
+            var marker_61f017d499b67d27c35095e666341282 = L.marker(
+                [-7.2, 109.92],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_86e873302aaa8963649144cb8c77f485 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_5b60d7a849bde1b2139fd3f708ebae3e = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_065f918622c8977eb85c6279e99ead3d = $(`&lt;div id=&quot;html_065f918622c8977eb85c6279e99ead3d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Dieng Volc Complex&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Complex volcano&lt;br&gt;Coordinates: [-7.2, 109.92]&lt;/div&gt;`)[0];
+                popup_5b60d7a849bde1b2139fd3f708ebae3e.setContent(html_065f918622c8977eb85c6279e99ead3d);
+
+
+
+        marker_61f017d499b67d27c35095e666341282.bindPopup(popup_5b60d7a849bde1b2139fd3f708ebae3e)
+        ;
+
+
+
+
+                marker_61f017d499b67d27c35095e666341282.setIcon(icon_86e873302aaa8963649144cb8c77f485);
+
+
+            var marker_e27dfe3f683af05d4f06ca09780ab5e6 = L.marker(
+                [40.827, 14.139],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_50bdc3dd581e5b2d6e3f9c692227224c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_af8667a2202fb19c7915524ead8cd8d2 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_9e1193f9976299aa1f5df8288fbefc72 = $(`&lt;div id=&quot;html_9e1193f9976299aa1f5df8288fbefc72&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Campi Flegrei&lt;br&gt;Country: Italy&lt;br&gt;Type: Caldera&lt;br&gt;Coordinates: [40.827, 14.139]&lt;/div&gt;`)[0];
+                popup_af8667a2202fb19c7915524ead8cd8d2.setContent(html_9e1193f9976299aa1f5df8288fbefc72);
+
+
+
+        marker_e27dfe3f683af05d4f06ca09780ab5e6.bindPopup(popup_af8667a2202fb19c7915524ead8cd8d2)
+        ;
+
+
+
+
+                marker_e27dfe3f683af05d4f06ca09780ab5e6.setIcon(icon_50bdc3dd581e5b2d6e3f9c692227224c);
+
+
+            var marker_17377e39f641d8e9c72ad23447daed85 = L.marker(
+                [-15.4, 167.83],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_56ae20e3817703b25bacebaf88cbcb99 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_3288660ee2fea8bae52b0755edfb9921 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_c8c113dfbfb4b9e092924b24c9c6b591 = $(`&lt;div id=&quot;html_c8c113dfbfb4b9e092924b24c9c6b591&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Aoba&lt;br&gt;Country: Vanuatu&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [-15.4, 167.83]&lt;/div&gt;`)[0];
+                popup_3288660ee2fea8bae52b0755edfb9921.setContent(html_c8c113dfbfb4b9e092924b24c9c6b591);
+
+
+
+        marker_17377e39f641d8e9c72ad23447daed85.bindPopup(popup_3288660ee2fea8bae52b0755edfb9921)
+        ;
+
+
+
+
+                marker_17377e39f641d8e9c72ad23447daed85.setIcon(icon_56ae20e3817703b25bacebaf88cbcb99);
+
+
+            var marker_a0e935c94be8ce10ac7a7ec3e9c4e6dc = L.marker(
+                [-7.542, 110.442],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f1da9bbae5e9f7931125f5f824217adc = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_08d4b2557c0ad523fad77466c7f5114f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_01dd4d035afc73dbfbe91d870fd0173d = $(`&lt;div id=&quot;html_01dd4d035afc73dbfbe91d870fd0173d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Merapi&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-7.542, 110.442]&lt;/div&gt;`)[0];
+                popup_08d4b2557c0ad523fad77466c7f5114f.setContent(html_01dd4d035afc73dbfbe91d870fd0173d);
+
+
+
+        marker_a0e935c94be8ce10ac7a7ec3e9c4e6dc.bindPopup(popup_08d4b2557c0ad523fad77466c7f5114f)
+        ;
+
+
+
+
+                marker_a0e935c94be8ce10ac7a7ec3e9c4e6dc.setIcon(icon_f1da9bbae5e9f7931125f5f824217adc);
+
+
+            var marker_03d9166efc336eaefd9ed4c2ff9c0267 = L.marker(
+                [3.17, 98.392],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_0cc7bb7d296fac50d548170efc29cce9 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_aa03cb9c03f5600873952bd2cff9833b = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_e4a654a18da421a7f1367ab27830080d = $(`&lt;div id=&quot;html_e4a654a18da421a7f1367ab27830080d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2017&lt;br&gt;Name: Sinabung&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [3.17, 98.392]&lt;/div&gt;`)[0];
+                popup_aa03cb9c03f5600873952bd2cff9833b.setContent(html_e4a654a18da421a7f1367ab27830080d);
+
+
+
+        marker_03d9166efc336eaefd9ed4c2ff9c0267.bindPopup(popup_aa03cb9c03f5600873952bd2cff9833b)
+        ;
+
+
+
+
+                marker_03d9166efc336eaefd9ed4c2ff9c0267.setIcon(icon_0cc7bb7d296fac50d548170efc29cce9);
+
+
+            var marker_6685669faa3eb492515d2eefaa756430 = L.marker(
+                [-3.62, 144.62],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_b3c8d0d6dc0b91348692e3fd8ef3ac65 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_7994e936a3570614d0154f5d85b79cea = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_675b36ec3a7ef153da5e08777b02b8cf = $(`&lt;div id=&quot;html_675b36ec3a7ef153da5e08777b02b8cf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Kadovar&lt;br&gt;Country: Papua New Guinea&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-3.62, 144.62]&lt;/div&gt;`)[0];
+                popup_7994e936a3570614d0154f5d85b79cea.setContent(html_675b36ec3a7ef153da5e08777b02b8cf);
+
+
+
+        marker_6685669faa3eb492515d2eefaa756430.bindPopup(popup_7994e936a3570614d0154f5d85b79cea)
+        ;
+
+
+
+
+                marker_6685669faa3eb492515d2eefaa756430.setIcon(icon_b3c8d0d6dc0b91348692e3fd8ef3ac65);
+
+
+            var marker_75c95406fb644ec35fffd97d264e60aa = L.marker(
+                [13.257, 123.685],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_c0e3158f4ef6b31df0b740139541950a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_0ab1cde990ad25618d70afc5842ff69c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_55ff13ec78fc5ae62d22400007cae27f = $(`&lt;div id=&quot;html_55ff13ec78fc5ae62d22400007cae27f&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Mayon&lt;br&gt;Country: Philippines&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [13.257, 123.685]&lt;/div&gt;`)[0];
+                popup_0ab1cde990ad25618d70afc5842ff69c.setContent(html_55ff13ec78fc5ae62d22400007cae27f);
+
+
+
+        marker_75c95406fb644ec35fffd97d264e60aa.bindPopup(popup_0ab1cde990ad25618d70afc5842ff69c)
+        ;
+
+
+
+
+                marker_75c95406fb644ec35fffd97d264e60aa.setIcon(icon_c0e3158f4ef6b31df0b740139541950a);
+
+
+            var marker_6807f45518136a6a1145e38feb37d7ed = L.marker(
+                [36.62, 138.55],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_61cfd0a32218b4c5f4c8f46148b28f6c = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_a823f690a6594cde6a68e46df3721aea = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_3a151b54420a15a6283dd6157969d02f = $(`&lt;div id=&quot;html_3a151b54420a15a6283dd6157969d02f&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Kusatsu-Shirane&lt;br&gt;Country: Japan&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [36.62, 138.55]&lt;/div&gt;`)[0];
+                popup_a823f690a6594cde6a68e46df3721aea.setContent(html_3a151b54420a15a6283dd6157969d02f);
+
+
+
+        marker_6807f45518136a6a1145e38feb37d7ed.bindPopup(popup_a823f690a6594cde6a68e46df3721aea)
+        ;
+
+
+
+
+                marker_6807f45518136a6a1145e38feb37d7ed.setIcon(icon_61cfd0a32218b4c5f4c8f46148b28f6c);
+
+
+            var marker_edef3bd9caf9092190846e6c7dc05c2b = L.marker(
+                [19.425, -155.292],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_ecc034282e2cdfdf02071b58d19321e4 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_4c1d65572e68fec0ad6055f0e4bd5c80 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_64f3c09dd503253d143fd439f1afa0f5 = $(`&lt;div id=&quot;html_64f3c09dd503253d143fd439f1afa0f5&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Kilauea&lt;br&gt;Country: United States&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [19.425, -155.292]&lt;/div&gt;`)[0];
+                popup_4c1d65572e68fec0ad6055f0e4bd5c80.setContent(html_64f3c09dd503253d143fd439f1afa0f5);
+
+
+
+        marker_edef3bd9caf9092190846e6c7dc05c2b.bindPopup(popup_4c1d65572e68fec0ad6055f0e4bd5c80)
+        ;
+
+
+
+
+                marker_edef3bd9caf9092190846e6c7dc05c2b.setIcon(icon_ecc034282e2cdfdf02071b58d19321e4);
+
+
+            var marker_551a4dd94aa3a1f81f901877d10e0677 = L.marker(
+                [-3.62, 144.62],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_1dc6cdaa78b5f758d3b7a499a48a5f02 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_55bfaf2cf6729c9044688c720a502544 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_cb60cb58da994d2b748eafe792809640 = $(`&lt;div id=&quot;html_cb60cb58da994d2b748eafe792809640&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Kadovar&lt;br&gt;Country: Papua New Guinea&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-3.62, 144.62]&lt;/div&gt;`)[0];
+                popup_55bfaf2cf6729c9044688c720a502544.setContent(html_cb60cb58da994d2b748eafe792809640);
+
+
+
+        marker_551a4dd94aa3a1f81f901877d10e0677.bindPopup(popup_55bfaf2cf6729c9044688c720a502544)
+        ;
+
+
+
+
+                marker_551a4dd94aa3a1f81f901877d10e0677.setIcon(icon_1dc6cdaa78b5f758d3b7a499a48a5f02);
+
+
+            var marker_a43ef8b587bfec07e7b0131b28ee6c67 = L.marker(
+                [-8.058, 114.242],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_f60a2df4dc950e693924bb7c81ece7ad = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_70643c271c9fefd9f4df0e35ea08976a = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_7f616c0f837c5f80172dfec23651f135 = $(`&lt;div id=&quot;html_7f616c0f837c5f80172dfec23651f135&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Ijen&lt;br&gt;Country: Indonesia&lt;br&gt;Type: Stratovolcano&lt;br&gt;Coordinates: [-8.058, 114.242]&lt;/div&gt;`)[0];
+                popup_70643c271c9fefd9f4df0e35ea08976a.setContent(html_7f616c0f837c5f80172dfec23651f135);
+
+
+
+        marker_a43ef8b587bfec07e7b0131b28ee6c67.bindPopup(popup_70643c271c9fefd9f4df0e35ea08976a)
+        ;
+
+
+
+
+                marker_a43ef8b587bfec07e7b0131b28ee6c67.setIcon(icon_f60a2df4dc950e693924bb7c81ece7ad);
+
+
+            var marker_4459b80a7af49fbfbd1df5fe1dfdebea = L.marker(
+                [19.425, -155.292],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_98cdff71f222774f2cd4ac175c9224ac = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_4838ef6ddbe525517697878c75cc6add = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_f88a3be415d865e33a67f68f4951d21a = $(`&lt;div id=&quot;html_f88a3be415d865e33a67f68f4951d21a&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Kilauea&lt;br&gt;Country: United States&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [19.425, -155.292]&lt;/div&gt;`)[0];
+                popup_4838ef6ddbe525517697878c75cc6add.setContent(html_f88a3be415d865e33a67f68f4951d21a);
+
+
+
+        marker_4459b80a7af49fbfbd1df5fe1dfdebea.bindPopup(popup_4838ef6ddbe525517697878c75cc6add)
+        ;
+
+
+
+
+                marker_4459b80a7af49fbfbd1df5fe1dfdebea.setIcon(icon_98cdff71f222774f2cd4ac175c9224ac);
+
+
+            var marker_211c973360c28a6c5b51d7f07a17ad68 = L.marker(
+                [-15.4, 167.83],
+                {
+}
+            ).addTo(map_b178c68d6932cd24fdc148811ab551e7);
+
+
+            var icon_810bbb5a09106288f878fe31ddcb85ad = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;info-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+
+
+        var popup_d00dc3f50e4f9545a5edb401760739cf = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+
+
+                var html_e6e3cadafb0fca769cbf5a205f0b9525 = $(`&lt;div id=&quot;html_e6e3cadafb0fca769cbf5a205f0b9525&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;Year: 2018&lt;br&gt;Name: Aoba&lt;br&gt;Country: Vanuatu&lt;br&gt;Type: Shield volcano&lt;br&gt;Coordinates: [-15.4, 167.83]&lt;/div&gt;`)[0];
+                popup_d00dc3f50e4f9545a5edb401760739cf.setContent(html_e6e3cadafb0fca769cbf5a205f0b9525);
+
+
+
+        marker_211c973360c28a6c5b51d7f07a17ad68.bindPopup(popup_d00dc3f50e4f9545a5edb401760739cf)
+        ;
+
+
+
+
+                marker_211c973360c28a6c5b51d7f07a17ad68.setIcon(icon_810bbb5a09106288f878fe31ddcb85ad);
+
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+</div>
+</section>
+</section>
+<section id="Folium-Heatmaps">
+<h2>Folium Heatmaps<a class="headerlink" href="#Folium-Heatmaps" title="Link to this heading">#</a></h2>
+<p>Folium is well known for its heatmaps, which create a heatmap layer. To plot a heatmap in Folium, you need a list of latitudes and longitudes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># This example uses heatmaps to visualize the density of volcanoes</span>
+<span class="c1"># which is more in some parts of the world compared to others.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">folium</span><span class="w"> </span><span class="kn">import</span> <span class="n">plugins</span>
+
+<span class="nb">map</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span> <span class="n">tiles</span><span class="o">=</span><span class="s2">&quot;Cartodb dark_matter&quot;</span><span class="p">,</span> <span class="n">zoom_start</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">heat_data</span> <span class="o">=</span> <span class="p">[[</span><span class="n">point</span><span class="o">.</span><span class="n">xy</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">point</span><span class="o">.</span><span class="n">xy</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">geo_df</span><span class="o">.</span><span class="n">geometry</span><span class="p">]</span>
+
+<span class="n">heat_data</span>
+<span class="n">plugins</span><span class="o">.</span><span class="n">HeatMap</span><span class="p">(</span><span class="n">heat_data</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="nb">map</span><span class="p">)</span>
+
+<span class="nb">map</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    &lt;link rel=&quot;stylesheet&quot; href=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_36f56e68575366912bbaa074280e4410 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+
+    &lt;script src=https://geopandas.org/en/stable/gallery/"https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+&lt;/head&gt;
+&lt;body&gt;
+
+
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_36f56e68575366912bbaa074280e4410&quot; &gt;&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;script&gt;
+
+
+            var map_36f56e68575366912bbaa074280e4410 = L.map(
+                &quot;map_36f56e68575366912bbaa074280e4410&quot;,
+                {
+                    center: [15.0, 30.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 2,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_6c933cbaf2d92bfd173ca89544bf0697 = L.tileLayer(
+                &quot;https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 20,
+  &quot;maxNativeZoom&quot;: 20,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=https://geopandas.org/"https://www.openstreetmap.org/copyright/"/u003eOpenStreetMap/u003c/a/u003e contributors \u0026copy; \u003ca href=https://geopandas.org/"https://carto.com/attributions/"/u003eCARTO/u003c/a/u003e",
+  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+
+
+            tile_layer_6c933cbaf2d92bfd173ca89544bf0697.addTo(map_36f56e68575366912bbaa074280e4410);
+
+
+            var heat_map_0a039a39422564cbe4bd9458c7635f8e = L.heatLayer(
+                [[-1.467, -78.442], [63.63, -19.62], [14.381, -90.601], [16.708, 145.78], [2.78, 125.48], [3.17, 98.392], [-7.542, 110.442], [-1.467, -78.442], [-7.942, 112.95], [-7.542, 110.442], [31.93, 130.87], [12.77, 124.05], [2.78, 125.48], [-1.467, -78.442], [-40.59, -72.117], [13.37, 41.7], [63.63, -19.05], [1.358, 124.792], [0.8, 127.325], [19.425, -155.292], [19.425, -155.292], [55.83, 160.33], [-7.542, 110.442], [-8.32, 121.708], [13.257, 123.685], [-8.32, 121.708], [-16.355, -70.903], [31.58, 130.67], [3.17, 98.392], [-38.12, 176.5], [3.17, 98.392], [-7.93, 112.308], [35.9, 137.48], [19.425, -155.292], [14.95, -24.35], [0.8, 127.325], [3.17, 98.392], [-41.326, -72.614], [2.78, 125.48], [-4.1, 145.061], [3.17, 98.392], [-38.12, 176.5], [3.17, 98.392], [3.17, 98.392], [44.43, -110.67], [-8.42, 116.47], [32.88, 131.1], [37.734, 15.004], [3.17, 98.392], [14.473, -90.88], [-7.2, 109.92], [40.827, 14.139], [-15.4, 167.83], [-7.542, 110.442], [3.17, 98.392], [-3.62, 144.62], [13.257, 123.685], [36.62, 138.55], [19.425, -155.292], [-3.62, 144.62], [-8.058, 114.242], [19.425, -155.292], [-15.4, 167.83]],
+                {
+  &quot;minOpacity&quot;: 0.5,
+  &quot;maxZoom&quot;: 18,
+  &quot;radius&quot;: 25,
+  &quot;blur&quot;: 15,
+}
+            );
+
+
+            heat_map_0a039a39422564cbe4bd9458c7635f8e.addTo(map_36f56e68575366912bbaa074280e4410);
+
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="https://geopandas.org/en/stable/gallery/plotting_basemap_background.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Adding a background map to plots</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="https://geopandas.org/en/stable/gallery/polygon_plotting_with_folium.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Plotting polygons with Folium</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Load-geometries">Load geometries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-Folium-map">Create Folium map</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Add-markers">Add markers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Folium-Heatmaps">Folium Heatmaps</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="https://geopandas.org/en/stable/_sources/gallery/plotting_with_folium.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="https://geopandas.org/en/stable/_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="https://geopandas.org/en/stable/_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2013–, GeoPandas developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+
+<!-- Mirrored from geopandas.org/en/stable/gallery/plotting_with_folium.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:06:33 GMT -->
+</html>

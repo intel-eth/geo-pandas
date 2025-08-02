@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_start\_location
+============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_start_location

@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.size
+============================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.size

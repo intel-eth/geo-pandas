@@ -1,0 +1,1242 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  
+<!-- Mirrored from shapely.readthedocs.io/en/latest/reference/shapely.MultiPolygon.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:40 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>shapely.MultiPolygon &#8212; Shapely 2.1.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="https://shapely.readthedocs.io/en/latest/_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="https://shapely.readthedocs.io/en/latest/_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="https://shapely.readthedocs.io/en/latest/_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="https://shapely.readthedocs.io/en/latest/_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://shapely.readthedocs.io/en/latest/_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://shapely.readthedocs.io/en/latest/_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://shapely.readthedocs.io/en/latest/_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="https://shapely.readthedocs.io/en/latest/_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="https://shapely.readthedocs.io/en/latest/_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="https://shapely.readthedocs.io/en/latest/_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="https://shapely.readthedocs.io/en/latest/_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="https://shapely.readthedocs.io/en/latest/_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="https://shapely.readthedocs.io/en/latest/_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="https://shapely.readthedocs.io/en/latest/_static/documentation_options.js?v=891ff365"></script>
+    <script src="https://shapely.readthedocs.io/en/latest/_static/doctools.js?v=9bcbadda"></script>
+    <script src="https://shapely.readthedocs.io/en/latest/_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="https://shapely.readthedocs.io/en/latest/_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/shapely.MultiPolygon';</script>
+    <link rel="index" title="Index" href="https://shapely.readthedocs.io/en/latest/genindex.html" />
+    <link rel="search" title="Search" href="https://shapely.readthedocs.io/en/latest/search.html" />
+    <link rel="next" title="shapely.GeometryCollection" href="https://shapely.readthedocs.io/en/latest/reference/shapely.GeometryCollection.html" />
+    <link rel="prev" title="shapely.MultiLineString" href="https://shapely.readthedocs.io/en/latest/reference/shapely.MultiLineString.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <script async type="text/javascript" src="https://shapely.readthedocs.io/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="shapely" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/reference/shapely.MultiPolygon.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="https://shapely.readthedocs.io/en/latest/search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="https://shapely.readthedocs.io/en/latest/index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Shapely 2.1.1 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/manual.html">User Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/migration.html">Migrating to Shapely 1.8 / 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/migration_pygeos.html">Migrating from PyGEOS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/release.html">Release notes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/release/2.x.html">Version 2.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/release/1.x.html">Version 1.x</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/geometry.html">Geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/properties.html">Geometry properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/creation.html">Geometry creation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/io.html">Input/Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/predicates.html">Predicates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/set_operations.html">Set operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/constructive.html">Constructive operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/linear.html">Linestring operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/coverage.html">Coverage operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/coordinates.html">Coordinate operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/strtree.html">STRtree</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/plotting.html">Plotting</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://shapely.readthedocs.io/en/latest/_sources/reference/shapely.MultiPolygon.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>shapely.MultiPolygon</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon"><code class="docutils literal notranslate"><span class="pre">MultiPolygon</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.area"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.area</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.boundary"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.boundary</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.bounds"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.bounds</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.buffer"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.centroid"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.centroid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.contains"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.contains_properly"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.contains_properly()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.convex_hull"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.convex_hull</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.coords"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.coords</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.covered_by"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.covered_by()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.covers"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.covers()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.crosses"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.crosses()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.difference"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.difference()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.disjoint"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.disjoint()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.distance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.distance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.dwithin"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.dwithin()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.envelope"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.envelope</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.equals"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.equals()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.equals_exact"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.equals_exact()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geom_type"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geom_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geometryType"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geometryType()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geoms"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geoms</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.has_m"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.has_m</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.has_z"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.has_z</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.hausdorff_distance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.hausdorff_distance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.interpolate"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.interpolate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.intersection"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.intersection()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.intersects"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.intersects()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_closed"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_closed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_empty"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_empty</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_ring"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_ring</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_simple"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_simple</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_valid"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_valid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.length"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.length</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.line_interpolate_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.line_interpolate_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.line_locate_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.line_locate_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.minimum_clearance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.minimum_clearance</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.minimum_rotated_rectangle"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.minimum_rotated_rectangle</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.normalize"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.normalize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.oriented_envelope"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.oriented_envelope</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.overlaps"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.overlaps()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.point_on_surface"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.point_on_surface()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.project"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.project()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.relate"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.relate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.relate_pattern"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.relate_pattern()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.representative_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.representative_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.reverse"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.reverse()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.segmentize"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.segmentize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.simplify"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.simplify()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.svg"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.svg()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.symmetric_difference"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.symmetric_difference()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.touches"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.touches()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.type"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.union"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.union()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.within"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.within()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkb"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkb</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkb_hex"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkb_hex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkt"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkt</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.xy"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.xy</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="shapely-multipolygon">
+<h1>shapely.MultiPolygon<a class="headerlink" href="#shapely-multipolygon" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="shapely.MultiPolygon">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultiPolygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">polygons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon" title="Link to this definition">#</a></dt>
+<dd><p>A collection of one or more Polygons.</p>
+<p>If component polygons overlap the collection is invalid and some
+operations on it may fail.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>polygons</strong><span class="classifier">sequence</span></dt><dd><p>A sequence of Polygons, or a sequence of (shell, holes) tuples
+where shell is the sequence representation of a linear ring
+(see LinearRing) and holes is a sequence of such linear rings.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Construct a MultiPolygon from a sequence of coordinate tuples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiPolygon</span><span class="p">,</span> <span class="n">Polygon</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ob</span> <span class="o">=</span> <span class="n">MultiPolygon</span><span class="p">([</span>
+<span class="gp">... </span>    <span class="p">(</span>
+<span class="gp">... </span>    <span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+<span class="gp">... </span>    <span class="p">[((</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.1</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.1</span><span class="p">))]</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">ob</span><span class="o">.</span><span class="n">geoms</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">ob</span><span class="o">.</span><span class="n">geoms</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="n">Polygon</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><a class="reference internal" href="#shapely.MultiPolygon.geoms" title="shapely.MultiPolygon.geoms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geoms</span></code></a><span class="classifier">sequence</span></dt><dd><p>Access to the contained geometries.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.area">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">area</span></span><a class="headerlink" href="#shapely.MultiPolygon.area" title="Link to this definition">#</a></dt>
+<dd><p>Unitless area of the geometry (float).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.boundary">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">boundary</span></span><a class="headerlink" href="#shapely.MultiPolygon.boundary" title="Link to this definition">#</a></dt>
+<dd><p>Return a lower dimension geometry that bounds the object.</p>
+<p>The boundary of a polygon is a line, the boundary of a line is a
+collection of points. The boundary of a point is an empty (null)
+collection.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.bounds">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">bounds</span></span><a class="headerlink" href="#shapely.MultiPolygon.bounds" title="Link to this definition">#</a></dt>
+<dd><p>Return minimum bounding region (minx, miny, maxx, maxy).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.buffer">
+<span class="sig-name descname"><span class="pre">buffer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quad_segs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'round'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">join_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'round'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mitre_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single_sided</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.buffer" title="Link to this definition">#</a></dt>
+<dd><p>Get a geometry that represents all points within a distance of this geometry.</p>
+<p>A positive distance produces a dilation, a negative distance an
+erosion. A very small or zero distance may sometimes be used to
+“tidy” a polygon.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>distance</strong><span class="classifier">float</span></dt><dd><p>The distance to buffer around the object.</p>
+</dd>
+<dt><strong>quad_segs</strong><span class="classifier">int, optional</span></dt><dd><p>Sets the number of line segments used to approximate an
+angle fillet.</p>
+</dd>
+<dt><strong>cap_style</strong><span class="classifier">shapely.BufferCapStyle or {‘round’, ‘square’, ‘flat’}, default ‘round’</span></dt><dd><p>Specifies the shape of buffered line endings. BufferCapStyle.round
+(‘round’) results in circular line endings (see <code class="docutils literal notranslate"><span class="pre">quad_segs</span></code>). Both
+BufferCapStyle.square (‘square’) and BufferCapStyle.flat (‘flat’)
+result in rectangular line endings, only BufferCapStyle.flat
+(‘flat’) will end at the original vertex, while
+BufferCapStyle.square (‘square’) involves adding the buffer width.</p>
+</dd>
+<dt><strong>join_style</strong><span class="classifier">shapely.BufferJoinStyle or {‘round’, ‘mitre’, ‘bevel’}, default ‘round’</span></dt><dd><p>Specifies the shape of buffered line midpoints.
+BufferJoinStyle.ROUND (‘round’) results in rounded shapes.
+BufferJoinStyle.bevel (‘bevel’) results in a beveled edge that
+touches the original vertex. BufferJoinStyle.mitre (‘mitre’) results
+in a single vertex that is beveled depending on the <code class="docutils literal notranslate"><span class="pre">mitre_limit</span></code>
+parameter.</p>
+</dd>
+<dt><strong>mitre_limit</strong><span class="classifier">float, optional</span></dt><dd><p>The mitre limit ratio is used for very sharp corners. The
+mitre ratio is the ratio of the distance from the corner to
+the end of the mitred offset corner. When two line segments
+meet at a sharp angle, a miter join will extend the original
+geometry. To prevent unreasonable geometry, the mitre limit
+allows controlling the maximum length of the join corner.
+Corners with a ratio which exceed the limit will be beveled.</p>
+</dd>
+<dt><strong>single_sided</strong><span class="classifier">bool, optional</span></dt><dd><p>The side used is determined by the sign of the buffer
+distance:</p>
+<blockquote>
+<div><p>a positive distance indicates the left-hand side
+a negative distance indicates the right-hand side</p>
+</div></blockquote>
+<p>The single-sided buffer of point geometries is the same as
+the regular buffer.  The End Cap Style for single-sided
+buffers is always ignored, and forced to the equivalent of
+CAP_FLAT.</p>
+</dd>
+<dt><strong>quadsegs, resolution</strong><span class="classifier">int, optional</span></dt><dd><p>Deprecated aliases for <cite>quad_segs</cite>.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>For backwards compatibility of renamed parameters. If an unsupported
+kwarg is passed, a <cite>ValueError</cite> will be raised.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Geometry</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The return value is a strictly two-dimensional geometry. All
+Z coordinates of the original geometry will be ignored.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.1.0: </span>A deprecation warning is shown if <code class="docutils literal notranslate"><span class="pre">quad_segs</span></code>,  <code class="docutils literal notranslate"><span class="pre">cap_style</span></code>,
+<code class="docutils literal notranslate"><span class="pre">join_style</span></code>, <code class="docutils literal notranslate"><span class="pre">mitre_limit</span></code> or <code class="docutils literal notranslate"><span class="pre">single_sided</span></code> are
+specified as positional arguments. In a future release, these will
+need to be specified as keyword arguments.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">BufferCapStyle</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.wkt</span><span class="w"> </span><span class="kn">import</span> <span class="n">loads</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span> <span class="o">=</span> <span class="n">loads</span><span class="p">(</span><span class="s1">&#39;POINT (0.0 0.0)&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>16-gon approx of a unit radius circle:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">area</span>
+<span class="go">3.1365484905459398</span>
+</pre></div>
+</div>
+<p>128-gon approximation:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span><span class="o">.</span><span class="n">area</span>
+<span class="go">3.1415138011443013</span>
+</pre></div>
+</div>
+<p>triangle approximation:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">g</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">area</span>
+<span class="go">3.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="n">BufferCapStyle</span><span class="o">.</span><span class="n">square</span><span class="p">)</span><span class="o">.</span><span class="n">exterior</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[(1.0, 1.0), (1.0, -1.0), (-1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="n">BufferCapStyle</span><span class="o">.</span><span class="n">square</span><span class="p">)</span><span class="o">.</span><span class="n">area</span>
+<span class="go">4.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.centroid">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">centroid</span></span><a class="headerlink" href="#shapely.MultiPolygon.centroid" title="Link to this definition">#</a></dt>
+<dd><p>Return the geometric center of the object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.contains">
+<span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.contains" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometry contains the other, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.contains_properly">
+<span class="sig-name descname"><span class="pre">contains_properly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.contains_properly" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometry completely contains the other.</p>
+<p>There should be no common boundary points.</p>
+<p>Refer to <cite>shapely.contains_properly</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.convex_hull">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convex_hull</span></span><a class="headerlink" href="#shapely.MultiPolygon.convex_hull" title="Link to this definition">#</a></dt>
+<dd><p>Return the convex hull of the geometry.</p>
+<p>Imagine an elastic band stretched around the geometry: that’s a convex
+hull, more or less.</p>
+<p>The convex hull of a three member multipoint, for example, is a
+triangular polygon.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.coords">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><a class="headerlink" href="#shapely.MultiPolygon.coords" title="Link to this definition">#</a></dt>
+<dd><p>Not implemented.</p>
+<p>Sub-geometries may have coordinate sequences, but multi-part geometries
+do not.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.covered_by">
+<span class="sig-name descname"><span class="pre">covered_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.covered_by" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometry is covered by the other, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.covers">
+<span class="sig-name descname"><span class="pre">covers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.covers" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometry covers the other, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.crosses">
+<span class="sig-name descname"><span class="pre">crosses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.crosses" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometries cross, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.difference">
+<span class="sig-name descname"><span class="pre">difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.difference" title="Link to this definition">#</a></dt>
+<dd><p>Return the difference of the geometries.</p>
+<p>Refer to <cite>shapely.difference</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.disjoint">
+<span class="sig-name descname"><span class="pre">disjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.disjoint" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometries are disjoint, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.distance">
+<span class="sig-name descname"><span class="pre">distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.distance" title="Link to this definition">#</a></dt>
+<dd><p>Unitless distance to other geometry (float).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.dwithin">
+<span class="sig-name descname"><span class="pre">dwithin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.dwithin" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometry is within a given distance from the other.</p>
+<p>Refer to <cite>shapely.dwithin</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.envelope">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">envelope</span></span><a class="headerlink" href="#shapely.MultiPolygon.envelope" title="Link to this definition">#</a></dt>
+<dd><p>A figure that envelopes the geometry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.equals">
+<span class="sig-name descname"><span class="pre">equals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.equals" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometries are equal, else False.</p>
+<p>This method considers point-set equality (or topological
+equality), and is equivalent to (self.within(other) &amp;
+self.contains(other)).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>bool</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LineString</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.equals_exact">
+<span class="sig-name descname"><span class="pre">equals_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.equals_exact" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the geometries are equivalent within the tolerance.</p>
+<p>Refer to <a class="reference internal" href="https://shapely.readthedocs.io/en/latest/reference/shapely.equals_exact.html#shapely.equals_exact" title="shapely.equals_exact"><code class="xref py py-func docutils literal notranslate"><span class="pre">equals_exact()</span></code></a> for full documentation.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier">BaseGeometry</span></dt><dd><p>The other geometry object in this comparison.</p>
+</dd>
+<dt><strong>tolerance</strong><span class="classifier">float, optional (default: 0.)</span></dt><dd><p>Absolute tolerance in the same units as coordinates.</p>
+</dd>
+<dt><strong>normalize</strong><span class="classifier">bool, optional (default: False)</span></dt><dd><p>If True, normalize the two geometries so that the coordinates are
+in the same order.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.1.0.</span></p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>bool</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LineString</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">equals_exact</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]),</span>
+<span class="gp">... </span>    <span class="mf">1e-6</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.geom_type">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">geom_type</span></span><a class="headerlink" href="#shapely.MultiPolygon.geom_type" title="Link to this definition">#</a></dt>
+<dd><p>Name of the geometry’s type, such as ‘Point’.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.geometryType">
+<span class="sig-name descname"><span class="pre">geometryType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.geometryType" title="Link to this definition">#</a></dt>
+<dd><p>Get the geometry type (deprecated).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.0: </span>Use the <a class="reference internal" href="#shapely.MultiPolygon.geom_type" title="shapely.MultiPolygon.geom_type"><code class="xref py py-attr docutils literal notranslate"><span class="pre">geom_type</span></code></a> attribute instead.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.geoms">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">geoms</span></span><a class="headerlink" href="#shapely.MultiPolygon.geoms" title="Link to this definition">#</a></dt>
+<dd><p>Access to the contained geometries.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.has_m">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">has_m</span></span><a class="headerlink" href="#shapely.MultiPolygon.has_m" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry’s coordinate sequence(s) have m values.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.has_z">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">has_z</span></span><a class="headerlink" href="#shapely.MultiPolygon.has_z" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry’s coordinate sequence(s) have z values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.hausdorff_distance">
+<span class="sig-name descname"><span class="pre">hausdorff_distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.hausdorff_distance" title="Link to this definition">#</a></dt>
+<dd><p>Unitless hausdorff distance to other geometry (float).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.interpolate">
+<span class="sig-name descname"><span class="pre">interpolate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.interpolate" title="Link to this definition">#</a></dt>
+<dd><p>Return a point at the specified distance along a linear geometry.</p>
+<p>Negative length values are taken as measured in the reverse
+direction from the end of the geometry. Out-of-range index
+values are handled by clamping them to the valid range of values.
+If the normalized arg is True, the distance will be interpreted as a
+fraction of the geometry’s length.</p>
+<p>Alias of <cite>line_interpolate_point</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.intersection">
+<span class="sig-name descname"><span class="pre">intersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.intersection" title="Link to this definition">#</a></dt>
+<dd><p>Return the intersection of the geometries.</p>
+<p>Refer to <cite>shapely.intersection</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.intersects">
+<span class="sig-name descname"><span class="pre">intersects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.intersects" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometries intersect, else False.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.is_closed">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_closed</span></span><a class="headerlink" href="#shapely.MultiPolygon.is_closed" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry is closed, else False.</p>
+<p>Applicable only to linear geometries.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.is_empty">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_empty</span></span><a class="headerlink" href="#shapely.MultiPolygon.is_empty" title="Link to this definition">#</a></dt>
+<dd><p>True if the set of points in this geometry is empty, else False.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.is_ring">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_ring</span></span><a class="headerlink" href="#shapely.MultiPolygon.is_ring" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry is a closed ring, else False.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.is_simple">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_simple</span></span><a class="headerlink" href="#shapely.MultiPolygon.is_simple" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry is simple.</p>
+<p>Simple means that any self-intersections are only at boundary points.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.is_valid">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_valid</span></span><a class="headerlink" href="#shapely.MultiPolygon.is_valid" title="Link to this definition">#</a></dt>
+<dd><p>True if the geometry is valid.</p>
+<p>The definition depends on sub-class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.length">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#shapely.MultiPolygon.length" title="Link to this definition">#</a></dt>
+<dd><p>Unitless length of the geometry (float).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.line_interpolate_point">
+<span class="sig-name descname"><span class="pre">line_interpolate_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.line_interpolate_point" title="Link to this definition">#</a></dt>
+<dd><p>Return a point at the specified distance along a linear geometry.</p>
+<p>Negative length values are taken as measured in the reverse
+direction from the end of the geometry. Out-of-range index
+values are handled by clamping them to the valid range of values.
+If the normalized arg is True, the distance will be interpreted as a
+fraction of the geometry’s length.</p>
+<p>Alias of <cite>interpolate</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.line_locate_point">
+<span class="sig-name descname"><span class="pre">line_locate_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.line_locate_point" title="Link to this definition">#</a></dt>
+<dd><p>Return the distance of this geometry to a point nearest the specified point.</p>
+<p>If the normalized arg is True, return the distance normalized to the
+length of the linear geometry.</p>
+<p>Alias of <cite>project</cite>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.minimum_clearance">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">minimum_clearance</span></span><a class="headerlink" href="#shapely.MultiPolygon.minimum_clearance" title="Link to this definition">#</a></dt>
+<dd><p>Unitless distance a node can be moved to produce an invalid geometry (float).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.minimum_rotated_rectangle">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">minimum_rotated_rectangle</span></span><a class="headerlink" href="#shapely.MultiPolygon.minimum_rotated_rectangle" title="Link to this definition">#</a></dt>
+<dd><p>Return the oriented envelope (minimum rotated rectangle) of the geometry.</p>
+<p>The oriented envelope encloses an input geometry, such that the resulting
+rectangle has minimum area.</p>
+<p>Unlike <cite>envelope</cite> this rectangle is not constrained to be parallel to the
+coordinate axes. If the convex hull of the object is a degenerate (line
+or point) this degenerate is returned.</p>
+<p>The starting point of the rectangle is not fixed. You can use
+<a class="reference internal" href="https://shapely.readthedocs.io/en/latest/reference/shapely.normalize.html#shapely.normalize" title="shapely.normalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalize()</span></code></a> to reorganize the rectangle to
+<a class="reference internal" href="https://shapely.readthedocs.io/en/latest/geometry.html#canonical-form"><span class="std std-ref">strict canonical form</span></a> so the starting point is
+always the lower left point.</p>
+<p>Alias of <cite>oriented_envelope</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.normalize">
+<span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.normalize" title="Link to this definition">#</a></dt>
+<dd><p>Convert geometry to normal form (or canonical form).</p>
+<p>This method orders the coordinates, rings of a polygon and parts of
+multi geometries consistently. Typically useful for testing purposes
+(for example in combination with <cite>equals_exact</cite>).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiLineString</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">MultiLineString</span><span class="p">([[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+<span class="go">&lt;MULTILINESTRING ((2 2, 3 3), (0 0, 1 1))&gt;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.oriented_envelope">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">oriented_envelope</span></span><a class="headerlink" href="#shapely.MultiPolygon.oriented_envelope" title="Link to this definition">#</a></dt>
+<dd><p>Return the oriented envelope (minimum rotated rectangle) of a geometry.</p>
+<p>The oriented envelope encloses an input geometry, such that the resulting
+rectangle has minimum area.</p>
+<p>Unlike envelope this rectangle is not constrained to be parallel to the
+coordinate axes. If the convex hull of the object is a degenerate (line
+or point) this degenerate is returned.</p>
+<p>The starting point of the rectangle is not fixed. You can use
+<a class="reference internal" href="https://shapely.readthedocs.io/en/latest/reference/shapely.normalize.html#shapely.normalize" title="shapely.normalize"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalize()</span></code></a> to reorganize the rectangle to
+<a class="reference internal" href="https://shapely.readthedocs.io/en/latest/geometry.html#canonical-form"><span class="std std-ref">strict canonical form</span></a> so the starting point is
+always the lower left point.</p>
+<p>Alias of <cite>minimum_rotated_rectangle</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.overlaps">
+<span class="sig-name descname"><span class="pre">overlaps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.overlaps" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometries overlap, else False.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.point_on_surface">
+<span class="sig-name descname"><span class="pre">point_on_surface</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.point_on_surface" title="Link to this definition">#</a></dt>
+<dd><p>Return a point guaranteed to be within the object, cheaply.</p>
+<p>Alias of <cite>representative_point</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.project">
+<span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.project" title="Link to this definition">#</a></dt>
+<dd><p>Return the distance of geometry to a point nearest the specified point.</p>
+<p>If the normalized arg is True, return the distance normalized to the
+length of the linear geometry.</p>
+<p>Alias of <cite>line_locate_point</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.relate">
+<span class="sig-name descname"><span class="pre">relate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.relate" title="Link to this definition">#</a></dt>
+<dd><p>Return the DE-9IM intersection matrix for the two geometries (string).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.relate_pattern">
+<span class="sig-name descname"><span class="pre">relate_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.relate_pattern" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the DE-9IM relationship code satisfies the pattern.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.representative_point">
+<span class="sig-name descname"><span class="pre">representative_point</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.representative_point" title="Link to this definition">#</a></dt>
+<dd><p>Return a point guaranteed to be within the object, cheaply.</p>
+<p>Alias of <cite>point_on_surface</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.reverse">
+<span class="sig-name descname"><span class="pre">reverse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.reverse" title="Link to this definition">#</a></dt>
+<dd><p>Return a copy of this geometry with the order of coordinates reversed.</p>
+<p>If the geometry is a polygon with interior rings, the interior rings are also
+reversed.</p>
+<p>Points are unchanged.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="https://shapely.readthedocs.io/en/latest/reference/shapely.is_ccw.html#shapely.is_ccw" title="shapely.is_ccw"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_ccw</span></code></a></dt><dd><p>Checks if a geometry is clockwise.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="go">&lt;LINESTRING (1 2, 0 0)&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="go">&lt;POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0))&gt;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.segmentize">
+<span class="sig-name descname"><span class="pre">segmentize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_segment_length</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.segmentize" title="Link to this definition">#</a></dt>
+<dd><p>Add vertices to line segments based on maximum segment length.</p>
+<p>Additional vertices will be added to every line segment in an input geometry
+so that segments are no longer than the provided maximum segment length. New
+vertices will evenly subdivide each segment.</p>
+<p>Only linear components of input geometries are densified; other geometries
+are returned unmodified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>max_segment_length</strong><span class="classifier">float or array_like</span></dt><dd><p>Additional vertices will be added so that all line segments are no
+longer this value.  Must be greater than 0.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)])</span><span class="o">.</span><span class="n">segmentize</span><span class="p">(</span><span class="n">max_segment_length</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">&lt;LINESTRING (0 0, 0 5, 0 10)&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span><span class="o">.</span><span class="n">segmentize</span><span class="p">(</span><span class="n">max_segment_length</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">&lt;POLYGON ((0 0, 5 0, 10 0, 10 5, 10 10, 5 10, 0 10, 0 5, 0 0))&gt;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.simplify">
+<span class="sig-name descname"><span class="pre">simplify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tolerance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preserve_topology</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.simplify" title="Link to this definition">#</a></dt>
+<dd><p>Return a simplified geometry produced by the Douglas-Peucker algorithm.</p>
+<p>Coordinates of the simplified geometry will be no more than the
+tolerance distance from the original. Unless the topology preserving
+option is used, the algorithm may produce self-intersecting or
+otherwise invalid geometries.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.svg">
+<span class="sig-name descname"><span class="pre">svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.svg" title="Link to this definition">#</a></dt>
+<dd><p>Return group of SVG path elements for the MultiPolygon geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>scale_factor</strong><span class="classifier">float</span></dt><dd><p>Multiplication factor for the SVG stroke-width.  Default is 1.</p>
+</dd>
+<dt><strong>fill_color</strong><span class="classifier">str, optional</span></dt><dd><p>Hex string for fill color. Default is to use “#66cc99” if
+geometry is valid, and “#ff3333” if invalid.</p>
+</dd>
+<dt><strong>opacity</strong><span class="classifier">float</span></dt><dd><p>Float number between 0 and 1 for color opacity. Default value is 0.6</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.symmetric_difference">
+<span class="sig-name descname"><span class="pre">symmetric_difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.symmetric_difference" title="Link to this definition">#</a></dt>
+<dd><p>Return the symmetric difference of the geometries.</p>
+<p>Refer to <cite>shapely.symmetric_difference</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.touches">
+<span class="sig-name descname"><span class="pre">touches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.touches" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometries touch, else False.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.type">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#shapely.MultiPolygon.type" title="Link to this definition">#</a></dt>
+<dd><p>Get the geometry type (deprecated).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.0: </span>Use the <a class="reference internal" href="#shapely.MultiPolygon.geom_type" title="shapely.MultiPolygon.geom_type"><code class="xref py py-attr docutils literal notranslate"><span class="pre">geom_type</span></code></a> attribute instead.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.union">
+<span class="sig-name descname"><span class="pre">union</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.union" title="Link to this definition">#</a></dt>
+<dd><p>Return the union of the geometries.</p>
+<p>Refer to <cite>shapely.union</cite> for full documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.within">
+<span class="sig-name descname"><span class="pre">within</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapely.MultiPolygon.within" title="Link to this definition">#</a></dt>
+<dd><p>Return True if geometry is within the other, else False.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.wkb">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">wkb</span></span><a class="headerlink" href="#shapely.MultiPolygon.wkb" title="Link to this definition">#</a></dt>
+<dd><p>WKB representation of the geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.wkb_hex">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">wkb_hex</span></span><a class="headerlink" href="#shapely.MultiPolygon.wkb_hex" title="Link to this definition">#</a></dt>
+<dd><p>WKB hex representation of the geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.wkt">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">wkt</span></span><a class="headerlink" href="#shapely.MultiPolygon.wkt" title="Link to this definition">#</a></dt>
+<dd><p>WKT representation of the geometry.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapely.MultiPolygon.xy">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">xy</span></span><a class="headerlink" href="#shapely.MultiPolygon.xy" title="Link to this definition">#</a></dt>
+<dd><p>Separate arrays of X and Y coordinate values.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="https://shapely.readthedocs.io/en/latest/reference/shapely.MultiLineString.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">shapely.MultiLineString</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="https://shapely.readthedocs.io/en/latest/reference/shapely.GeometryCollection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">shapely.GeometryCollection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon"><code class="docutils literal notranslate"><span class="pre">MultiPolygon</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.area"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.area</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.boundary"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.boundary</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.bounds"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.bounds</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.buffer"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.centroid"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.centroid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.contains"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.contains_properly"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.contains_properly()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.convex_hull"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.convex_hull</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.coords"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.coords</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.covered_by"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.covered_by()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.covers"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.covers()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.crosses"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.crosses()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.difference"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.difference()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.disjoint"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.disjoint()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.distance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.distance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.dwithin"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.dwithin()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.envelope"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.envelope</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.equals"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.equals()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.equals_exact"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.equals_exact()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geom_type"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geom_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geometryType"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geometryType()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.geoms"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.geoms</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.has_m"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.has_m</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.has_z"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.has_z</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.hausdorff_distance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.hausdorff_distance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.interpolate"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.interpolate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.intersection"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.intersection()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.intersects"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.intersects()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_closed"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_closed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_empty"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_empty</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_ring"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_ring</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_simple"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_simple</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.is_valid"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.is_valid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.length"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.length</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.line_interpolate_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.line_interpolate_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.line_locate_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.line_locate_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.minimum_clearance"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.minimum_clearance</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.minimum_rotated_rectangle"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.minimum_rotated_rectangle</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.normalize"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.normalize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.oriented_envelope"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.oriented_envelope</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.overlaps"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.overlaps()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.point_on_surface"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.point_on_surface()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.project"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.project()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.relate"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.relate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.relate_pattern"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.relate_pattern()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.representative_point"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.representative_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.reverse"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.reverse()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.segmentize"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.segmentize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.simplify"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.simplify()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.svg"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.svg()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.symmetric_difference"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.symmetric_difference()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.touches"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.touches()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.type"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.union"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.union()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.within"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.within()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkb"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkb</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkb_hex"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkb_hex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.wkt"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.wkt</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shapely.MultiPolygon.xy"><code class="docutils literal notranslate"><span class="pre">MultiPolygon.xy</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Author name not set
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2011-2025, Sean Gillies and Shapely contributors.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="https://shapely.readthedocs.io/en/latest/_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="https://shapely.readthedocs.io/en/latest/_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+
+<!-- Mirrored from shapely.readthedocs.io/en/latest/reference/shapely.MultiPolygon.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 02 Aug 2025 15:12:40 GMT -->
+</html>

@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.get\_direction\_col
+=====================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.get_direction_col

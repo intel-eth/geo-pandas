@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.invalid\_coverage\_edges
+============================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.invalid_coverage_edges

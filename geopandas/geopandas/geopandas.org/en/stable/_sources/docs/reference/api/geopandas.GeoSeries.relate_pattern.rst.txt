@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.relate\_pattern
+===================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.relate_pattern

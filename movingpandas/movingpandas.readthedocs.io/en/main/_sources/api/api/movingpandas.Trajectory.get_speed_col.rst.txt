@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_speed\_col
+=======================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_speed_col

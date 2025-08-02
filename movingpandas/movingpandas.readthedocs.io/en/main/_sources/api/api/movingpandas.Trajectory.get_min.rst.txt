@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_min
+================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_min

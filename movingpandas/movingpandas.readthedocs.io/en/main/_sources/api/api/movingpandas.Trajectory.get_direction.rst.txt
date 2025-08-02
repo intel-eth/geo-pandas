@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_direction
+======================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_direction

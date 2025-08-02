@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.add\_traj\_id
+===============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.add_traj_id

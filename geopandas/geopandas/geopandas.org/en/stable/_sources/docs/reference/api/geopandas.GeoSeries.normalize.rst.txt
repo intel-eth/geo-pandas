@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.normalize
+=============================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.normalize

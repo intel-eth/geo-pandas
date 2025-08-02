@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.add\_speed
+============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.add_speed

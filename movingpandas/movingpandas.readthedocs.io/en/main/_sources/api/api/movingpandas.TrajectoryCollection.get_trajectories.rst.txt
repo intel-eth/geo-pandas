@@ -1,0 +1,6 @@
+﻿movingpandas.TrajectoryCollection.get\_trajectories
+===================================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: TrajectoryCollection.get_trajectories

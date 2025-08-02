@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.intersection
+====================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.intersection

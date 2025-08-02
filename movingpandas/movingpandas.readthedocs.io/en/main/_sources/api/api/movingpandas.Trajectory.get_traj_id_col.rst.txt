@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_traj\_id\_col
+==========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_traj_id_col

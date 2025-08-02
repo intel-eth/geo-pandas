@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.is\_closed
+==============================
+
+.. currentmodule:: geopandas
+
+.. autoproperty:: GeoSeries.is_closed

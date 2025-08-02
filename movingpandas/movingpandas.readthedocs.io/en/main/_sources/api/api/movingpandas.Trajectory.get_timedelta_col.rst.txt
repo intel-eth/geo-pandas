@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_timedelta\_col
+===========================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_timedelta_col

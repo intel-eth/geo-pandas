@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.to\_mf\_json
+====================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.to_mf_json

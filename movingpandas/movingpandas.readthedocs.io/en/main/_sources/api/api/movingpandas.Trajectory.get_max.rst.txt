@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.get\_max
+================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.get_max

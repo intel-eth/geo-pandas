@@ -1,0 +1,6 @@
+﻿geopandas.GeoSeries.is\_valid\_reason
+=====================================
+
+.. currentmodule:: geopandas
+
+.. automethod:: GeoSeries.is_valid_reason

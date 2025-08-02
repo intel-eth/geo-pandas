@@ -1,0 +1,6 @@
+﻿movingpandas.Trajectory.to\_linestringm\_wkt
+============================================
+
+.. currentmodule:: movingpandas
+
+.. automethod:: Trajectory.to_linestringm_wkt
